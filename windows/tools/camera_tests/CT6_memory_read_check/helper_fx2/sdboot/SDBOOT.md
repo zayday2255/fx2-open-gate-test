@@ -3,6 +3,12 @@
 **Experimental. Firmware 1.01 only.** Read [Before you install: what this can do](#before-you-install-what-this-can-do) first.
 This page replaces the notes of the `sdboot-research` branch (`sdboot_research/`), whose hook it rebuilds.
 
+> **This is the `sdboot-loader-uptime-hook` branch.** Its hook also applies the plan at a **cold** power-on (battery out and in),
+> inside the first 60 seconds of boot; the hook on `sdboot-loader` applies only at a power-switch off-and-on. Everything else is
+> identical. This hook is built, pinned and checked offline (42 checks, `emu/emu_claim_boot.py`), and the claim code compares no
+> clocks — a claim is one O_EXCL file creation — but it **has not run on a camera**. For the camera-verified hook, use
+> `sdboot-loader`.
+
 ## Where the first attempt was stuck (short report)
 
 - The hook of the research branch (`/etc/ld.so.preload`) works: on a real FX2 it was loaded into the small programs the camera
@@ -23,7 +29,7 @@ This page replaces the notes of the `sdboot-research` branch (`sdboot_research/`
 
 | Piece | What it does |
 |---|---|
-| `fx2hook.so` | Named in `/etc/ld.so.preload`. Runs in every program the camera starts. In all but one per power-on it makes four system calls and returns. That one starts the helper, after checking every loader file against the SHA-256 list built into the hook. At a cold boot it does nothing. |
+| `fx2hook.so` | Named in `/etc/ld.so.preload`. Runs in every program the camera starts. In all but one per power-on it makes four system calls and returns. That one starts the helper, after checking every loader file against the SHA-256 list built into the hook. A warm power-on is claimed from the kernel's count of completed suspends; a cold boot is claimed only inside the first 60 seconds of uptime (fail-closed past the window). |
 | `fx2boot.sh` | The helper, run by the camera's own shell as a process of its own. It runs the kit's step libraries in the kit's order, reads each result as the kit does, and stops at the first that is not DONE. If the plan cannot be finished it puts the encoder side back to stock. It writes RAM only. |
 | `fx2cp.so` | Gives the step libraries the three coprocessor-transfer functions they take from the camera's `libsencore.so`, in a process outside the camera application. It makes the same calls with the same bytes as Sony's library (compared call by call in an emulator). |
 | `libJit_fx2_L13 / H5 / P5 / L5 / L16 / S16` | The kit's own pinned libraries, unchanged. |
@@ -156,7 +162,7 @@ Camera on STILL, fresh power-on, USB (Mass Storage) in. Each step stands on the 
 | 1 | `loader_try_readonly` | RAM only, and reads only | Then `loader_status`: `X21: read; VERDICT READY`. This shows the helper can reach the coprocessor and the application from outside. |
 | 2 | `loader_try_open_gate` | RAM only; camera memory as the kit's apply does | Then `loader_status`: five steps DONE. Unplug, set MOVIE, record: 3840x2560. A battery change undoes all of it. **Ran on a camera 2026-11-27: 3840x2560, 34 s, 816 frames, 4:2:2 10-bit, clean decode.** |
 | 2 (5.7K) | `loader_try_57k` | RAM only; the same, with the plan `og57` | `loader_status`: `L13 K5 K16 X22 S16` each DONE. Unplug, set MOVIE, record: **5760x3840** at 300 Mbps. Needs a V90 card or CFexpress Type A. A battery change undoes it. **Ran on a camera 2026-11-27: 5760x3840, 20 s, 480 frames, 300.2 Mbps, clean decode.** |
-| 3 | `loader_install_open_gate` / `loader_install_57k` | **FLASH — read the warning above** | Switch off and on (battery in, SD card in, dial on STILL), wait 20 s, `loader_status`: the log shows `fx2boot[1]` and five steps DONE (or four DONE and `X19`/`X22: NOTHING TO DO` if step 2 was still in RAM). A cold boot right after a battery pull applies nothing with this build; the first power-switch cycle applies it. |
+| 3 | `loader_install_open_gate` / `loader_install_57k` | **FLASH — read the warning above** | Switch off and on (battery in, SD card in, dial on STILL), wait 20 s, `loader_status`: the log shows `fx2boot[1]` and five steps DONE (or four DONE and `X19`/`X22: NOTHING TO DO` if step 2 was still in RAM). On this branch the first cold power-on after a battery pull also applies it (inside the first 60 s of boot; the log then shows `fx2boot[0]`). |
 | 4 | (switch off and on again, battery in) | | `loader_status`: `fx2boot[2]`, four steps DONE and `X19` (or `X22`): `NOTHING TO DO`. |
 | 5 | `loader_uninstall` | **FLASH** (removes) | `loader_status`: nothing installed. Run this before a firmware update. |
 
@@ -199,10 +205,15 @@ battery pull returns the camera to stock.
 
 ## What can go wrong, plainly
 
-- **A battery pull does not apply the patch with this build.** It is the one behaviour that does not work as it should. The hook
-  decides whether to start the helper from the kernel's count of completed suspends (`/sys/kernel/debug/suspend_stats`), and it
-  does nothing when that reads `0` — which is exactly what a cold boot (battery out and in) gives. A **power switch off and on**
-  works. Until this is changed, treat "battery out" as the way to *undo* the patch, not the way to apply it.
+- **This branch's cold-boot claim is verified offline only — it has not run on a camera.** A warm power-on claims
+  `/tmp_wbshd/fx2boot.g<n>` from the kernel's count of completed suspends (`/sys/kernel/debug/suspend_stats`), exactly as the
+  camera-verified hook on `sdboot-loader` does. A cold boot (that count is 0, or the file is absent in a private mount
+  namespace) is claimed by creating `/tmp_wbshd/fx2boot.cold` with O_EXCL, only inside the first 60 seconds of `/proc/uptime`;
+  past the window the hook does nothing (fail-closed). `fx2boot.sh` cleans the `fx2boot.g*` marks only, so `fx2boot.cold` stays
+  for the life of the battery session and is wiped by the next battery pull. The claim logic is exercised offline
+  (`emu/emu_claim_boot.py`: cold boots from 0.001 s to 2 hours of uptime, warm chains, a process without `suspend_stats`, the
+  window edge — 42 checks). One known edge, bounded by the window: a warm power-on within 60 s of a cold boot can start the
+  helper a second time (harmless — the helper's steps are idempotent).
 - Not tested on a camera: whether the camera's message library answers a process outside the application; the timing after
   power-on; the FAT partition's behaviour; whether a camera with Bluetooth and Wi-Fi off starts any program at power-on (if not,
   the hook never runs). Steps 1 and 2 exist to find these out without writing flash.

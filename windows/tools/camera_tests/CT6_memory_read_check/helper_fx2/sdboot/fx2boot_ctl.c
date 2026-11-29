@@ -97,6 +97,32 @@ MAYBE static u64 power_on_number(void)
     return v;
 }
 
+MAYBE static int uptime_readable(void)
+{
+    u8 b[16];
+    i64 fd = sys_open("/proc/uptime", O_RDONLY, 0);
+    if (fd < 0) return 0;
+    i64 n = sys_read(fd, b, sizeof b);
+    sys_close(fd);
+    return n >= 1 && b[0] >= '0' && b[0] <= '9';
+}
+
+/* Mark the current boot on the RAM disk before writing /etc/ld.so.preload so the install session's own boot never fires a surprise helper. */
+MAYBE static void mark_this_boot(void)
+{
+    i64 fd = sys_open("/tmp_wbshd/fx2boot.cold", O_WRONLY | O_CREAT, 0600);
+    if (fd >= 0) sys_close(fd);
+    u64 n = power_on_number();
+    if (n > 0) {
+        char tag[24], gpath[64];
+        utoa(n, tag);
+        if (join(gpath, sizeof gpath, "/tmp_wbshd/fx2boot.g", tag)) {
+            fd = sys_open(gpath, O_WRONLY | O_CREAT, 0600);
+            if (fd >= 0) sys_close(fd);
+        }
+    }
+}
+
 /* What /etc/ld.so.preload holds: 0 absent, 1 this loader's line, 2 anything else (printed when `show`). */
 MAYBE static int preload_state(int show)
 {
@@ -219,6 +245,11 @@ static void block_list(void)
     probe_dir("mmcblk0 partitions", "/sys/block/mmcblk0");
     probe_line("mmc_host/mmc0 present", "/sys/class/mmc_host/mmc0/device/present");
     probe_dir("/dev block names", "/dev");
+    put("power-on signals (read-only):\n");
+    probe_line("/proc/uptime", "/proc/uptime");
+    probe_line("/tmp_wbshd/fx2boot.cold", "/tmp_wbshd/fx2boot.cold");
+    probe_line("/sys/kernel/debug/suspend_stats", "/sys/kernel/debug/suspend_stats");
+    probe_dir("loader names on the RAM disk", "/tmp_wbshd");
 }
 
 static void run(void)
@@ -389,7 +420,7 @@ static void run(void)
     if (bad) put("!! the RAM copy is not complete (send the loader's files first); nothing is written\n");
     else if (s != 1) put("!! no known plan is chosen on the RAM disk (run a plan step first); nothing is written\n");
     else if (p == 2) put("!! " PRELOAD " holds something that is not this loader's line (shown above): run the uninstall step first; nothing is written\n");
-    else if (!power_on_number()) put("!! the kernel's count of suspends cannot be read or is 0: the hook would never start anything here; nothing is written\n");
+        else if (!uptime_readable()) put("!! /proc/uptime cannot be read: the hook would never start anything here; nothing is written\n");
     else {
         i64 r = sys_mkdir(FLASH, 0700);
         int ok = r == 0 || r == -EEXIST;
@@ -406,7 +437,7 @@ static void run(void)
         else if (p == 1) { put("DONE: the files of build " FX2BOOT_BUILD " are installed with plan "); put(plan); put("; " PRELOAD " already held this loader's line\n"); }
         else if (!place(PRELOAD, (const u8 *)PRELOAD_TEXT, sizeof PRELOAD_TEXT - 1, 0644) || preload_state(0) != 1)
             put("NOT DONE: " PRELOAD " could not be written; the files are on flash but nothing uses them. Run the uninstall step\n");
-        else { put("DONE: the start-up loader is INSTALLED with plan "); put(plan); put(". It is on flash: only the uninstall step removes it\n"); }
+        else { mark_this_boot(); put("DONE: the start-up loader is INSTALLED with plan "); put(plan); put(". It is on flash: only the uninstall step removes it\n"); }
     }
     out_end();
 }
@@ -418,7 +449,7 @@ static void remove_in(const char *dir, const char *name)
     if (join(path_a, sizeof path_a, dir, "/") && join(path_b, sizeof path_b, path_a, name)) sys_unlink(path_b);
 }
 static void remove_legacy(const char *dir, const char *name) { remove_in(dir, name); put("  removed "); put(dir); put("/"); put(name); put("\n"); }
-static int is_mark(const char *name) { return starts(name, "fx2boot.g") || starts(name, "fx2boot_") || streq(name, "fx2boot.busy"); }
+static int is_mark(const char *name) { return starts(name, "fx2boot.g") || starts(name, "fx2boot_") || streq(name, "fx2boot.cold") || streq(name, "fx2boot.busy"); }
 
 static void run(void)
 {

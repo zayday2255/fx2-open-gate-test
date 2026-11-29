@@ -14,6 +14,8 @@ It needs Linux (WSL), qemu-aarch64 and debugfs; no root. What is real and what i
   STAND-IN  the camera's libosal_uipc.so (model_osal.c) and the kernel's /dev/pcidma transfer (model_kernel.c); coprocessor memory is a file
          holding cpapp-b.bin and the model camera of the kit's own emulation (prepare_emu.py); /dev/mem is a file with av-cam.bin at its
          physical address; /sys/kernel/debug/suspend_stats is a file the test writes; /etc is a folder (on the camera: a FAT partition).
+  STAND-IN  /proc/uptime is the host's, so the hook's cold-boot claim (inside 60 s of boot) is refused here by design; that path is
+         covered by emu_claim_boot.py (42 checks, no qemu needed), this file covers the warm path.
   NOT TESTED HERE  anything about the camera itself: whether its message library works from a process of its own, when the coprocessor is
          ready after power-on, the FAT partition's behaviour, timing.
 Writes evidence/fx2/sdboot_emu.txt (every check) when run from the map.

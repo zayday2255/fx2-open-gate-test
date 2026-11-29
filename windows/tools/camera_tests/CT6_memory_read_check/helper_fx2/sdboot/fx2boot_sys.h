@@ -37,6 +37,9 @@ typedef long i64;
 #define SIGCHLD 17
 #define EEXIST 17
 
+#ifdef FX2BOOT_TEST_SC
+i64 sc(i64 n, i64 a, i64 b, i64 c, i64 d, i64 e, i64 f);   /* the offline harness (emu/emu_claim_boot.c) provides it */
+#else
 __attribute__((unused)) static i64 sc(i64 n, i64 a, i64 b, i64 c, i64 d, i64 e, i64 f)
 {
     register i64 x8 __asm__("x8") = n;
@@ -49,6 +52,7 @@ __attribute__((unused)) static i64 sc(i64 n, i64 a, i64 b, i64 c, i64 d, i64 e, 
     __asm__ volatile("svc 0" : "+r"(x0) : "r"(x8), "r"(x1), "r"(x2), "r"(x3), "r"(x4), "r"(x5) : "memory", "cc");
     return x0;
 }
+#endif
 
 #define sys_open(p, fl, mode) sc(NR_openat, AT_FDCWD, (i64)(p), (fl), (mode), 0, 0)
 #define sys_close(fd) sc(NR_close, (fd), 0, 0, 0, 0, 0)

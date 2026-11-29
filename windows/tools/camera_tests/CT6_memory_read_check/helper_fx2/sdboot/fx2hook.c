@@ -1,7 +1,7 @@
 /*
- * fx2hook: the start-up hook of the FX2 1.01 loader (2026-11-28). The camera's dynamic loader (glibc 2.25) reads /etc/ld.so.preload for every
- * program it starts and loads the libraries named there; this is the one named there. Its constructor runs in each such program, before the
- * program's own code.
+ * fx2hook: the start-up hook of the FX2 1.01 loader. The camera's dynamic loader (glibc 2.25) reads /etc/ld.so.preload for every program it
+ * starts and loads the libraries named there; this is the one named there. Its constructor runs in each such program, before the program's
+ * own code.
  *
  * What the camera does at power-on decides what this can do (modding/FX2_SDBOOT.md):
  *   - The camera application (im.elf) is NOT started at power-on. It is part of the memory image the firmware ships (nflasha5) and is put back
@@ -9,23 +9,28 @@
  *   - Small helper programs ARE started after every power-on (the Bluetooth start script and its tools, among others). This library is loaded
  *     into each of them. The first one after a power-on starts the loader's helper once, as a process of its own; all others return at once.
  *
- * In every program, the constructor does this and nothing else:
- *   1. reads the kernel's count of completed suspends (the first line of /sys/kernel/debug/suspend_stats). It is 0 only on a cold boot (no
- *      memory image was resumed) or when it cannot be read: then nothing more is done. It is 1 after a battery change and one more after
- *      each switch-off with the battery in: it names the power-on.
- *   2. tries to create the file /tmp_wbshd/fx2boot.g<count> (a RAM disk). Only one program per power-on can: every other gets "exists" and
- *      returns. Cost for those: four system calls, no file on flash touched.
- *   3. the one that made the file starts a child and waits the instant it takes that child to start a second one and end; the program then
- *      goes on as if nothing had happened, with no child of ours and no file descriptor of ours.
+ * Both kinds of power-on must start one helper and no more:
+ *   - Warm power-on (power switch off and on, battery in): the coprocessor steps go back to stock while /tmp_wbshd and the encoder step stay
+ *     in memory, and /sys/kernel/debug/suspend_stats increments ("success: 1", "success: 2", ...). One program creates /tmp_wbshd/fx2boot.g<n>
+ *     with O_EXCL and starts the helper; every other sees it exists and returns.
+ *   - Cold power-on (battery out and in): /tmp_wbshd starts empty and suspend_stats reads 0 (or is absent in a private mount namespace). Inside
+ *     the first 60 seconds of /proc/uptime only, one program creates /tmp_wbshd/fx2boot.cold with O_EXCL and starts the helper; fx2boot.sh
+ *     cleans fx2boot.g* only, so fx2boot.cold stays on the RAM disk for the life of the battery session (including later warm boots, preventing
+ *     processes in namespaces without suspend_stats from claiming a second run) and is wiped automatically when the battery is pulled. Past
+ *     60 seconds of uptime a cold claim is refused (fail-closed).
+ *
  * The second child belongs to nobody. It closes every descriptor it inherited, makes its own session, checks that the installed files are
  * exactly this build's (size and SHA-256 of each, from the list compiled in) and that /etc/fx2boot/off is absent, and only then runs the
  * helper script with the camera's own shell. Anything not as expected: one line in /tmp_wbshd/fx2boot.log and it ends. It writes no flash.
  *
- * No library is used and nothing is imported (build_fx2boot.sh checks). The camera's loader ignores a preload it cannot load ("cannot be
- * preloaded: ignored"), so a missing or damaged copy of this file leaves every program as it was.
+ * No library is used and nothing is imported (build_fx2boot.py checks).
+ *
+ * WARNING: a damaged or truncated copy of this file kills every program the camera starts. It is NOT ignored: the dynamic loader reads
+ * /etc/ld.so.preload before any check of ours. The installer therefore never writes it in place - it writes a second name, reads it
+ * back, checks its SHA-256, and only then renames it into position.
  */
 #include "fx2boot_sys.h"
-#include "fx2boot_manifest.h"            /* FX2BOOT_BUILD, struct fx2boot_file, fx2boot_files[] (gen_fx2boot.py) */
+#include "fx2boot_manifest.h"            /* FX2BOOT_BUILD, struct fx2boot_file, fx2boot_files[] (build_fx2boot.py) */
 
 #ifndef HOOK_DIR
 #define HOOK_DIR "/etc/fx2boot"
@@ -33,7 +38,14 @@
 #ifndef RUN_DIR
 #define RUN_DIR "/tmp_wbshd"
 #endif
-#define STATS "/sys/kernel/debug/suspend_stats"
+#ifndef STATS_PATH
+#define STATS_PATH "/sys/kernel/debug/suspend_stats"
+#endif
+#ifndef UPTIME_PATH
+#define UPTIME_PATH "/proc/uptime"
+#endif
+#define COLD_MARK RUN_DIR "/fx2boot.cold"
+#define COLD_WINDOW_MS 60000UL           /* 60 s from cold boot; past this window a cold claim does nothing */
 #define LOG RUN_DIR "/fx2boot.log"
 #define SHELL "/bin/busybox"
 #define MAX_FILE (256 * 1024)
@@ -49,13 +61,13 @@ static void say(const char *a, const char *b)
     sys_close(fd);
 }
 
-/* The number after "success: " at the start of the file; 0 when the file is not there or does not begin so. */
+/* The number after "success: " at the start of suspend_stats; 0 on a cold boot or when the file is not there. */
 static u64 power_on_number(void)
 {
     static const char want[] = "success: ";
     char b[32];
     u64 v = 0, k = sizeof want - 1;
-    i64 fd = sys_open(STATS, O_RDONLY, 0);
+    i64 fd = sys_open(STATS_PATH, O_RDONLY, 0);
     if (fd < 0) return 0;
     i64 n = sys_read(fd, b, sizeof b);
     sys_close(fd);
@@ -67,6 +79,64 @@ static u64 power_on_number(void)
         v = v * 10 + (u64)(b[k] - '0');
     }
     return v;
+}
+
+/* Milliseconds since boot from /proc/uptime ("0.87 ..."), or 0 when unreadable. Milliseconds because the first program of a cold boot can
+ * run before 1.00 s, where whole seconds would truncate to 0. */
+static u64 uptime_ms(void)
+{
+    char b[48];
+    u64 whole = 0, frac = 0;
+    int digits = 0;
+    i64 fd = sys_open(UPTIME_PATH, O_RDONLY, 0);
+    if (fd < 0) return 0;
+    i64 n = sys_read(fd, b, sizeof b);
+    sys_close(fd);
+    if (n < 1) return 0;
+    i64 i = 0;
+    for (; i < n && b[i] >= '0' && b[i] <= '9'; i++) {
+        if (whole > 100000000UL) return 0;
+        whole = whole * 10 + (u64)(b[i] - '0');
+        digits++;
+    }
+    if (digits && i < n && b[i] == '.') {
+        u64 mul = 100;
+        for (i++; i < n && b[i] >= '0' && b[i] <= '9' && mul; i++) {
+            frac += (u64)(b[i] - '0') * mul;
+            mul /= 10;
+        }
+    }
+    if (!digits) return 0;
+    u64 ms = whole * 1000UL + frac;
+    return ms ? ms : 1UL;                /* "0.00" is still a readable early boot, distinct from 0 = unreadable */
+}
+
+/* 1 when this process claims the current power-on; `tag` (at least 24 bytes) receives "0" for a cold boot or the suspend count for a warm one.
+ * Pure O_EXCL file creation - no clock subtraction and no comparison between two clocks. */
+static int claim_boot(char *tag)
+{
+    char name[64];
+    u64 n = power_on_number();
+    if (n > 0) {
+        utoa(n, tag);
+        if (!join(name, sizeof name, RUN_DIR "/fx2boot.g", tag)) return 0;
+        i64 fd = sys_open(name, O_WRONLY | O_CREAT | O_EXCL, 0600);
+        if (fd < 0) return 0;
+        sys_close(fd);
+        return 1;
+    }
+    if (sys_exists(COLD_MARK)) return 0;
+    u64 up = uptime_ms();
+    if (!up || up > COLD_WINDOW_MS) return 0;
+    i64 fd = sys_open(COLD_MARK, O_WRONLY | O_CREAT | O_EXCL, 0600);
+    if (fd < 0) return 0;
+    char ms[24];
+    utoa(up, ms);
+    sys_write(fd, ms, slen(ms));
+    sys_close(fd);
+    tag[0] = '0';
+    tag[1] = 0;
+    return 1;
 }
 
 static int installed_as_built(void)
@@ -98,20 +168,16 @@ static void helper(const char *number)
     for (;;) { }
 }
 
+#ifndef FX2HOOK_TEST_NO_CTOR
 __attribute__((constructor)) static void fx2hook(void)
 {
-    char name[64], number[24];
-    u64 n = power_on_number();
-    if (!n) return;                                                  /* a cold boot, or the count cannot be read: nothing at all */
-    utoa(n, number);
-    if (!join(name, sizeof name, RUN_DIR "/fx2boot.g", number)) return;
-    i64 fd = sys_open(name, O_WRONLY | O_CREAT | O_EXCL, 0600);
-    if (fd < 0) return;                                              /* another program has this power-on, or there is no RAM disk */
-    sys_close(fd);
+    char tag[24];
+    if (!claim_boot(tag)) return;
     i64 pid = sc(NR_clone, SIGCHLD, 0, 0, 0, 0, 0);
     if (pid == 0) {
-        if (sc(NR_clone, SIGCHLD, 0, 0, 0, 0, 0) == 0) helper(number);
+        if (sc(NR_clone, SIGCHLD, 0, 0, 0, 0, 0) == 0) helper(tag);
         sc(NR_exit_group, 0, 0, 0, 0, 0, 0);
     }
     if (pid > 0) sc(NR_wait4, pid, 0, 0, 0, 0, 0);
 }
+#endif
