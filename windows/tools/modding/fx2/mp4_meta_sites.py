@@ -71,6 +71,24 @@ SHIFTED["a1m2_400"] = 0x15C4
 # so the FX2's 3840x2560 heights come from here now: the same two sites, bytes and notes as its OTHER_BUILDS entry (ogfile2560_hs_s_fx2_v1/_v2
 # rebuild byte for byte). Checked by build/emu_mp4_meta.py --build fx2_101 --both.
 SHIFTED["fx2_101"] = -0x37B4
+# A1 4.00 (ILCE-1, 2026-11-28, modding/A1_PORT_ENCODER.md): the A7 IV's writer moved by -0x3f3c (track config 0x21ebdc, stsd entry 0x220190, PROF
+# entry 0x221e7c, tkhd 0x2221cc, profile id 0x2217c0, pixel aspect 0x221df4, level label 0x21e7d8): each function instruction for instruction
+# (the track config 150 of 160 words, the 10 others its five jump-table ADRP/ADD pairs); all nine size sites found by 32 bytes of the A7 IV's
+# context, unique, the same instructions (the A7S III's writer is the same block, at A1 + 0x5070). Checked by build/emu_mp4_meta.py --build a1_400.
+SHIFTED["a1_400"] = -0x3F3C
+# A7S III 5.01 (2026-11-28, the 4224x2816 state): the A7 IV's writer moved by +0x1134 (the A1's block + 0x5070). The two 4K heights are the sites of
+# the contributed ogfile2560_hs_s_s3_v2 (0x223cc4, 0x223d10; repo a7siii-open-gate-test, pull request 4); all nine size sites hold the A7 IV's
+# instructions there (check(), run by build_og57.py --build a7s3_501 --meta). Checked by build/emu_mp4_meta.py --build a7s3_501.
+SHIFTED["a7s3_501"] = 0x1134
+# ZV-E1 2.02 (2026-11-28, the ZV-E1's 4224x2816 state): the A7 IV's writer moved by -0x1ae04. The two 4K heights are the sites of the contributed
+# ogfile2560_hs_s_zv_v2 (0x207d8c, 0x207dd8; repo zve1-open-gate-test, pull request 2, which ran on a ZV-E1); all nine size sites hold the A7 IV's
+# instructions there (check(), run by build_og57.py --build zve1_202 --meta). Checked by build/run_og4224_emu_s3.py --build zve1_202.
+SHIFTED["zve1_202"] = -0x1AE04
+# A7R V 4.00 (ILCE-7RM5, 2026-11-29, modding/A7R5_PORT_ENCODER.md): the A7 IV's writer moved by -0x15c (track config 0x2229bc, stsd entry 0x223f70,
+# PROF entry 0x225c5c, tkhd 0x225fac, profile id 0x2255a0, pixel aspect 0x225bd4, level label 0x2225b8): the whole block 0x220000-0x228000 of the
+# A7 IV is there instruction for instruction but two log line numbers of the stsd entry (`mov w2`); all nine size sites found by 32 bytes of the
+# A7 IV's context, unique, the same instructions. Checked by build/emu_mp4_meta.py --build a7r5_400.
+SHIFTED["a7r5_400"] = -0x15C
 
 
 # A6700 2.00 (2026-11-26, modding/A6700_PORT_ENCODER.md): the same writer source in another compile (libmpr.so 3,180,832 bytes). Track config
@@ -88,6 +106,42 @@ A6700 = {"size": {"avc_h": (0x1EC1B8, 5, ("mov", "w5, #0x870"), "MP4 track heigh
                      (0x1EF874, 0, ("ldrh", "w0, [x1, #0x2a]"), "PROF profile id 0x1ef3d4, HEVC chroma code 1: width read -> the constant 3840")]}
 
 
+# FX30 6.01 (2026-11-28, the FX30's 5.7K step): all nine size sites of its writer (the FX3's relinked body 0x2c higher, see OTHER_BUILDS), read by
+# disassembly: the two 4K branches of the track config 0x21fef0 hold `mov w6, #0x870` / `mov w7, #0xf00` in the A7 IV's registers; the stsd entry
+# set-up 0x221490 and the PROF pixel aspect 0x2230b4 each hold one 7680 compare; the profile id 0x222ac0 has the A7 IV's three width loads (w3, w0,
+# w0). The 3840x2560 answer is the two heights of OTHER_BUILDS["fx30_601"], byte for byte. Checked by emu_mp4_meta.py --build fx30_601 --both.
+FULL = {"fx30_601": {"size": {"avc_h": (0x21FF68, ("mov", "w6, #0x870"), "MP4 track height, XAVC S 4K (AVC)"),
+                              "avc_w": (0x21FF6C, ("mov", "w7, #0xf00"), "MP4 track width, XAVC S 4K (AVC)"),
+                              "hevc_h": (0x2200A0, ("mov", "w6, #0x870"), "MP4 track height, XAVC HS 4K (HEVC)"),
+                              "hevc_w": (0x2200A4, ("mov", "w7, #0xf00"), "MP4 track width, XAVC HS 4K (HEVC)")},
+                     "width": [(0x221538, ("mov", "w1, #0x1e00"), "stsd entry set-up 0x221490: its 7680 compare -> 5760, so a 5760-wide entry is built (else it returns 2)"),
+                               (0x22310C, ("mov", "w0, #0x1e00"), "PROF pixel aspect 0x2230b4: its 7680 compare -> 5760 (1:1), else it returns 3")],
+                     "profile": [(0x222AEC, ("ldrh", "w3, [x1, #0x2a]"), "MOVW3", "PROF profile id 0x222ac0, AVC: width read -> the constant 3840 (the UHD ids)"),
+                                 (0x222F28, ("ldrh", "w0, [x1, #0x2a]"), "MOVW0", "PROF profile id 0x222ac0, HEVC chroma code 2: width read -> the constant 3840"),
+                                 (0x222F74, ("ldrh", "w0, [x1, #0x2a]"), "MOVW0", "PROF profile id 0x222ac0, HEVC chroma code 1: width read -> the constant 3840")]}}
+
+
+# FX3 7.02 (2026-11-28, the FX3's 4224x2816 state): the FX30's nine sites 0x2c lower (the FX30's writer is the FX3's relinked body 0x2c higher).
+# The two heights are OTHER_BUILDS["fx3_702"]'s, byte for byte; every site holds the instruction named here (check(), run by build_og57.py --meta).
+FULL["fx3_702"] = {"size": {k: (v[0] - 0x2C,) + v[1:] for k, v in FULL["fx30_601"]["size"].items()},
+                   "width": [(a - 0x2C, d, why.replace("0x221490", "0x221464").replace("0x2230b4", "0x223088")) for a, d, why in FULL["fx30_601"]["width"]],
+                   "profile": [(a - 0x2C, d, kind, why.replace("0x222ac0", "0x222a94")) for a, d, kind, why in FULL["fx30_601"]["profile"]]}
+assert (FULL["fx3_702"]["size"]["avc_h"][0], FULL["fx3_702"]["size"]["hevc_h"][0]) == (OTHER_BUILDS["fx3_702"]["avc_h"][0], OTHER_BUILDS["fx3_702"]["hevc_h"][0])
+
+
+def sites_full(width, height, build):
+    """A build whose nine sites are listed in FULL (the A7 IV's instructions and registers at its own addresses)."""
+    assert (width, height) in ((3840, 2560), (5760, 3840), (4224, 2816)), "the open-gate files of the %s kit" % build
+    t = FULL[build]
+    s = t["size"]
+    out = [(s[k][0], MOVZ_W(6, height), s[k][1], s[k][2] + f": 2160 -> {height}") for k in ("avc_h", "hevc_h")]
+    if width != 3840:
+        out += [(s[k][0], MOVZ_W(7, width), s[k][1], s[k][2] + f": 3840 -> {width}") for k in ("avc_w", "hevc_w")]
+        out += [(a, MOVZ_W(1 if "w1" in d[1] else 0, width), d, why) for a, d, why in t["width"]]
+        out += [(a, MOVZ_W(3 if kind == "MOVW3" else 0, 3840), d, why) for a, d, kind, why in t["profile"]]
+    return sorted(out)
+
+
 def sites_a6700(width, height):
     assert (width, height) in ((3840, 2560), (5760, 3840)), "the open-gate files of the A6700 kit"
     s = A6700["size"]
@@ -103,6 +157,8 @@ def sites(width, height, build="a7iv_602"):
     """[(address, new 4 bytes, expected (mnemonic, operands) of the stock instruction, note)] for a file of width x height."""
     if build == "a6700_200":
         return sites_a6700(width, height)
+    if build in FULL:
+        return sites_full(width, height, build)
     if build in SHIFTED:
         return [(a + SHIFTED[build], new, want, why) for a, new, want, why in sites(width, height)]
     if build != "a7iv_602":
@@ -110,7 +166,8 @@ def sites(width, height, build="a7iv_602"):
         s = OTHER_BUILDS[build]
         return sorted((s[k][0], MOVZ_W(6, height), s[k][1], s[k][2] + f": 2160 -> {height}") for k in ("avc_h", "hevc_h"))
     # 4672x3120: the native Super 35 file (build/build_og_s35.py, 2026-11-26); the same sites as 5760x3840 with other immediates (not run in emu_mp4_meta.py)
-    assert (width, height) in ((3840, 2560), (5760, 3840), (4672, 3120)), "the open-gate files of this project"
+    # 4224x2816: the A7S III's whole-sensor file (build/build_og_s3_native.py, 2026-11-28); the same nine sites with other immediates
+    assert (width, height) in ((3840, 2560), (5760, 3840), (4672, 3120), (4224, 2816)), "the open-gate files of this project"
     out = [(SIZE_SITES[k][0], MOVZ_W(6, height), SIZE_SITES[k][1], SIZE_SITES[k][2] + f": 2160 -> {height}") for k in ("avc_h", "hevc_h")]
     if width != 3840:
         out += [(SIZE_SITES[k][0], MOVZ_W(7, width), SIZE_SITES[k][1], SIZE_SITES[k][2] + f": 3840 -> {width}") for k in ("avc_w", "hevc_w")]

@@ -36,7 +36,10 @@ CTX, FRAME = 0x10000000, 0x10100000
 PAGE, SLOT = 0x11F000, 0xB40                         # the code page the block and its AVC branch lie in; the slot at [x29 + SLOT]
 BUILD, DESIGN, DST = "a7iv_602", "ogfile57r300m1_v3", "evidence/pipeline/ogfile57r300m1_v3_elst_emu.json"
 BUILDS = {"fx2_101": {"start": 0x11E3D8, "end": 0x11E414, "site": 0x11E40C, "table": 0x2E3898, "page": 0x11E000, "slot": 0xCA8,
-                      "design": "ogfile57r300m1_fx2_v3", "dst": "evidence/fx2/ogfile57r300m1_fx2_elst_emu.json"}}
+                      "design": "ogfile57r300m1_fx2_v3", "dst": "evidence/fx2/ogfile57r300m1_fx2_elst_emu.json"},
+          # 2026-11-28, the FX30's 5.7K step: the same block in the FX30 6.01's writer set-up (site 0x11d5e4; the AVC branch at 0x11df28, same page)
+          "fx30_601": {"start": 0x11D5B0, "end": 0x11D5EC, "site": 0x11D5E4, "table": 0x2E0BB0, "page": 0x11D000, "slot": 0xC30,
+                       "design": "ogfile57r300m1_fx30_v3", "dst": "evidence/fx30/encoder/ogfile57r300m1_fx30_elst_emu.json"}}
 
 
 def run(code_page, table, comb, rate, flag4):
@@ -54,6 +57,7 @@ def run(code_page, table, comb, rate, flag4):
     uc.reg_write(R.UC_ARM64_REG_X3, TABLE + comb * 0x1C)
     uc.reg_write(R.UC_ARM64_REG_X1, rate)                    # w1 = the frame-rate code ([x21,#0x11c], 0x11f4a0)
     uc.reg_write(R.UC_ARM64_REG_X21, CTX)
+    uc.reg_write(R.UC_ARM64_REG_X20, CTX)                    # the FX30 6.01's compile keeps the context in x20 (ldr w3, [x20, #4]); the others do not read x20 here
     uc.reg_write(R.UC_ARM64_REG_X29, FRAME)
     uc.emu_start(START, END, count=64)
     return struct.unpack("<I", uc.mem_read(FRAME + SLOT, 4))[0]

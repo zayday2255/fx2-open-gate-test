@@ -11,6 +11,23 @@
   python fx2_apply.py og2560si | og57si | putback-2560si | putback-57si (the same with XAVC S-I 4K as well)
   add --pal or --ntsc to any of these but screen / screen-putback / test1 (fifth kit, 2026-11-27): which sensor-side steps to use. Without
   either, the newest saved check says it (fx2read_v5 reads it from the camera's records), or the script asks.
+  add --dsq-menu to a form with the screen step (apply, screen, squeeze, og2560, og57, og2560si, og57si) for the De-Squeeze Display menu
+  (below), or to a put back with the screen step's put back, to put the menu back first (2026-11-29)
+  every form also takes --selftest, --replug, --movie-check (below)
+
+ONE USB CONNECTION (since 2026-11-29). Every step of a form goes to the camera in ONE service session, as fx2_batch.py (a contributor's,
+which ran on an FX2) sends its plans: one wait for the camera as a USB drive, then each pinned library in turn, each through the runner's
+own per-library body, the session stopping at the first step that is not DONE or NOTHING TO DO. An apply (and screen, and every test)
+starts that session with the read-only check: nothing is written unless it says VERDICT READY for an ILME-FX2 1.01 with every identity
+line the same and (when the steps depend on it) the NTSC/PAL family the steps were picked for. The engine is one_session.py (the A7 IV
+kit's, generalised from fx2_batch.py) with fx2_batch.py's own rules (its step texts, its judge, its simulated check, every library of
+this kit as a leftover it may delete), so on the camera a form sends what fx2_batch.py would send for the same steps. Before the live
+session the whole plan runs on the simulated camera. fx2_batch.py and its plans are unchanged.
+  --replug         the old way: each step in its own USB session, with an unplug and replug of the cable in between; it then starts only
+                   if the newest SAVED check says READY.
+  --movie-check    after an apply, screen or test: the closing read-only dump on MOVIE described below. OFF by default since 2026-11-29;
+                   --no-movie-check and the earlier --no-movie-session are accepted (they are the default now).
+  --dry-run / --selftest   each step's dry run or self-test, then the whole plan as ONE session on the simulated camera. Nothing is sent.
 
 The FX2 counterpart of fx3_apply.py (the FX3 kit, which records open gate on two FX3s). The FX2 is the A7 IV's sensor (IMX710 class)
 on the A7C II's platform, so its open-gate steps are the A7 IV kit's (its default state since 2026-11-18, true 3840x2560 files of the
@@ -26,7 +43,7 @@ checked against the FX2's own code in emulation. On FX2s set to NTSC the squeeze
   Both WORK on an FX2 set to PAL (GitHub issue 5, 2026-11-26): 3840x2560 and the squeezed 3840x2160 at 25.000 fps in XAVC S 4K, SteadyShot
   Active too. On PAL the FX2's XAVC HS 4K is 50p only, so PAL means XAVC S 4K 25p.
 
-  apply    five steps, each its own USB session: L13 raw write buffer (dmmwb4688_fx2_v1), L5 sensor side (ogsq_fx2_v1), L16 output size
+  apply    five steps (in one USB session; with --replug each its own): L13 raw write buffer (dmmwb4688_fx2_v1), L5 sensor side (ogsq_fx2_v1), L16 output size
            (outsz2560_fx2_v1), L19 encoder side with the MP4 headers (ogfile2560_hs_s_fx2_v2), S16 rear screen at 3:2 with the focus frames
            and the camera's own De-Squeeze Display set for the 3:2 picture (lcd32dsq_fx2_v1). Afterwards: XAVC HS 4K or XAVC S 4K at
            23.98p only. With --no-screen only the first four; with --no-meta the encoder step without the MP4 header heights (N19).
@@ -64,21 +81,37 @@ checked against the FX2's own code in emulation. On FX2s set to NTSC the squeeze
 There is no preview-key routine in this kit: the FX2's own De-Squeeze Display (Off, 1.3x, 2.0x on 1.01) is kept, and S16 sets its ratios
 for the 3:2 picture.
 
-The closing session (apply and screen): one read-only dump taken with the switch on MOVIE, so that the first FX2 results show the sensor
-in its full-height mode and the rear panel's type. Nothing is written in that session.
+  --dsq-menu (2026-11-29): THE DE-SQUEEZE DISPLAY MENU, the A7 IV kit's (dsqmenu_v7) ported to the FX2 as dsqmenu_fx2_v1, one more step at
+           the end (U37, after S16): MENU > Display Option > De-Squeeze Display offers 3:2, 2:1, 2.25:1, 2.39:1, 2.55:1 and, for an
+           anamorphic lens turned 90 degrees, 1.33V / 1.5V / 1.6V / 1.7V, in movie AND on stills (one setting for both previews), and it
+           can go on a custom key (movie or stills). It takes the place of Sony's three choices (Off, 1.3x, 2.0x); if Sony's setting is on
+           when a choice is made, the block sets it to Off through Sony's own commit (the Off row's, as the menu would), because while it is
+           on the coprocessor draws Sony's de-squeeze instead of these lines. That one setting stays Off after a cold boot; nothing else of
+           the camera's settings is touched. The rear screen only: the file does not change. Main-processor memory (appFw.so's menu tables, through /proc/self/mem) plus
+           a small code block that sets the preview lines S16 set up; so it needs S16 (not with --no-screen). With a put back form,
+           --dsq-menu puts the menu back first (U38); set the menu to 3:2 before that, as the screen step's put back needs the 3:2 lines.
+           Built and emulated on the FX2's own code; NOT YET RUN ON AN FX2 (the A7 IV's build with seven choices works on an A7 IV).
+
+The closing session (apply, screen and the tests, with --movie-check): one read-only dump taken with the switch on MOVIE, so that the
+results show the sensor in its full-height mode and the rear panel's type. Nothing is written in that session. Without it the script
+ends by saying what to set (and, after a test, to run dump_info on MOVIE).
 
 Rules it keeps:
-- It starts only if the newest saved read-only check of this kit says VERDICT READY.
+- An apply writes nothing unless the read-only check of this kit says VERDICT READY: the check in the same USB connection (default), or
+  with --replug the newest saved check.
 - It stops at the first step that does not end in DONE or NOTHING TO DO, and says what state that leaves.
 - Each step is one pinned library; the runner (fx2_run.py) refuses any other bytes.
-Nothing is written to a firmware file or to the camera's settings. What is written lives in the running camera's memory. A cold
+Nothing is written to a firmware file or to the camera's settings (with --dsq-menu, one exception: Sony's own De-Squeeze Display setting,
+set to Off by Sony's own code as described above). What is written lives in the running camera's memory. A cold
 boot (battery out for 10 seconds) removes it. The power switch alone does NOT (GitHub issue 5): on the FX2 it restarts the image
 processor, so the coprocessor steps (L13, L5/H5, L16, S16) are stock again, but the main processor keeps the encoder step (L19). That
 mixed state must not be used for recording: take the battery out, or run the putback, then apply again. Keep the FX2 switched on from
 the first step to the last.
 """
 import argparse
+import contextlib
 import json
+import platform
 import subprocess
 import sys
 import time
@@ -143,6 +176,20 @@ STATUS = {"test5": "Ran on an FX2: a steady picture (GitHub issue 5).",
 TARGET_FORMATS = {"og57": {"NTSC": "XAVC HS 4K or XAVC S 4K", "PAL": "XAVC S 4K"},
                   "og2560si": {"NTSC": "XAVC HS 4K, XAVC S 4K or XAVC S-I 4K", "PAL": "XAVC S 4K or XAVC S-I 4K"},
                   "og57si": {"NTSC": "XAVC HS 4K, XAVC S 4K or XAVC S-I 4K", "PAL": "XAVC S 4K or XAVC S-I 4K"}}
+# 2026-11-29 (the owner: "port our new a7iv desqueeze menu with all its options to the FX2"): the A7 IV's De-Squeeze Display menu (dsqmenu_v7:
+# nine choices, movie and stills, a custom key) ported to the FX2 1.01 as dsqmenu_fx2_v1 (modding/FX2_PORT_DSQMENU.md). U37 applies it, U38
+# puts it back. It drives the preview lines S16 sets up, so with --dsq-menu it goes last, after S16; its put back goes before S17.
+DSQ_MENU, DSQ_MENU_PUTBACK = "U37", "U38"
+MENU_LINES = (
+    "  The De-Squeeze menu: MENU > Display Option > De-Squeeze Display (movie or stills) now offers 3:2 (the whole picture), 2:1,",
+    "  2.25:1, 2.39:1, 2.55:1 (1.7x), and 1.33V / 1.5V / 1.6V / 1.7V for an anamorphic lens turned 90 degrees (bars left and right).",
+    "  One setting for both: a choice sets the movie and the stills preview. Sony's own choices (Off, 1.3x, 2.0x) are replaced while it is",
+    "  applied. If Sony's De-Squeeze Display was on (best: set it Off before the apply), the screen follows it until your first choice,",
+    "  which sets it to Off through Sony's own code (as choosing Off in Sony's menu would): that one setting stays Off after a cold boot.",
+    "  To put it on a key: Custom Key (movie or stills), page Display Option.",
+    "  A custom key stays assigned after a cold boot but then does nothing. The file does not change: the rear screen only.",
+    "  Before a put back without a cold boot: choose 3:2 in the menu, then run the put back with --dsq-menu.",
+    "  Please report: what each choice shows in movie and on stills, the custom key, and whether the focus frames sit on the subject.")
 
 
 def last_family():
@@ -323,25 +370,188 @@ def step_outcome():
     return None, None
 
 
+# ------------------------------------------------------------------ every step in ONE USB session (one_session.py, 2026-11-29)
+# fx2_batch.py had this first on this kit (it ran on an FX2: the check and five steps in 6.9 s). one_session.py generalises it, and the
+# apply runs it with fx2_batch.py's own rules, so that a form behaves on the camera as the same steps sent by fx2_batch.py:
+#   the check first, judged by fx2_batch.step_ok (this helper's header, VERDICT READY, identity lines all the same, and FAMILY);
+#   each write step DONE or NOTHING TO DO; any library of this kit (every pin, as fx2_batch.py) left on the service partition by a
+#   session that was cut off is deleted and the session goes on; on the simulated camera the check answers with fx2_batch.simulated_check().
+
+def plan_for(steps, applying):
+    """The steps of one session: an apply, screen or test starts with the read-only check, the READY gate in the same connection."""
+    return (("check",) if applying else ()) + tuple(steps)
+
+
+def engine(name="one_session"):
+    """one_session.py, fx2_batch.py and this kit's adapter: KitAdapter with fx2_batch.py's step texts and its judge for the check (and the
+    app-code steps); a write step is judged as KitAdapter does (DONE or NOTHING TO DO; an undo that did not complete always stops)."""
+    import one_session as osn
+    import fx2_batch as B
+
+    class Fx2Adapter(osn.KitAdapter):
+        def what(self, step):
+            return B.what(step)
+
+        def judge(self, step, facts):
+            if step in fx2_run.WRITE_STEPS:
+                return osn.KitAdapter.judge(self, step, facts)
+            ok, text = B.step_ok(step, facts)
+            return ok, text, False
+    return osn, B, Fx2Adapter(fx2_run.R, c, fx2_run, name=name)
+
+
+@contextlib.contextmanager
+def simulated_check(B):
+    """While the engine runs the plan on the simulated camera: the check library answers with fx2_batch.simulated_check(), as in
+    fx2_batch.simulate_batch (the canned answer has no identity lines, which the check's rule requires). fx2_run.use() hands
+    fx2_run.run_helper to the runner at each step; the runner calls it only for the simulated camera, never for a real one."""
+    real = fx2_run.run_helper
+
+    def helper(data):
+        if fx2_run.WHICH == "check":
+            return B.simulated_check(), "replayed"
+        return real(data)
+    fx2_run.run_helper = helper
+    try:
+        yield
+    finally:
+        fx2_run.run_helper = real
+        if fx2_run.R.run_helper is helper:
+            fx2_run.R.run_helper = real
+
+
+def offline(mode, plan, one):
+    """--dry-run or --selftest of each step (fx2_run.py), then (one session) the whole plan as ONE session on the simulated camera."""
+    for k in plan:
+        say()
+        say("--- %s, %s:" % (k, "what the session would send" if mode == "--dry-run" else "its self-test on the simulated camera"))
+        r = subprocess.run([sys.executable, "-I", "-B", str(RUNNER), k, mode], capture_output=True, text=True, encoding="utf8", errors="replace")
+        say(r.stdout.rstrip() or r.stderr.rstrip())
+        if r.returncode:
+            raise SystemExit("STOP: %s %s failed. Nothing was sent to any device." % (k, mode))
+    if one:
+        osn, B, ad = engine()
+        with simulated_check(B):
+            libs = osn.libraries(list(plan), ad)
+            good, bad = osn.selftest(list(plan), libs, ad)
+        say()
+        for line in good:
+            say("PASS  one session: " + line)
+        for line in bad:
+            say("FAIL  one session: " + line)
+        if bad:
+            raise SystemExit("STOP: the one-session self-test failed. Nothing was sent to any device.")
+        say("The %d steps in ONE session on the simulated camera: every check passed." % len(plan))
+    say()
+    say(("Dry run only" if mode == "--dry-run" else "Self-test only") + ": nothing was sent to any device.")
+
+
+def one_session_apply(what, plan, applying, family):
+    """Every step of the plan in ONE USB session. family: the NTSC/PAL family the check must read the camera as (None: the steps do not
+    depend on it). Returns when every step is DONE or NOTHING TO DO; otherwise says what state that leaves and stops (exit code 1)."""
+    try:
+        ready = wait_for_drive(True)
+    except KeyboardInterrupt:
+        ready = False
+    if not ready:
+        raise SystemExit("The camera did not show up as a USB drive. Nothing was sent.")
+    osn, B, ad = engine("fx2_one_session_%s" % what.replace("-", "_"))
+    R = fx2_run.R
+    say()
+    say("All %d steps in ONE USB connection (no replug)%s. Each library is the pinned one; the session stops at the first step that is"
+        % (len(plan), ", the read-only check first" if plan[0] == "check" else ""))
+    say("not DONE or NOTHING TO DO. Before it, the whole plan runs on the simulated camera, and each library passes its own refusals and self-test.")
+    known = dict(R.KNOWN_LIBS)
+    R.KNOWN_LIBS.update({pin[1]: pin[0] for pin in fx2_run.PINS.values()})   # as fx2_batch.py: any library of this kit left by a cut-off session
+    B.FAMILY = family                                  # the check in the connection must read the camera as this family (None: not asked)
+    try:
+        with simulated_check(B):
+            libs = osn.libraries(list(plan), ad)
+            res = osn.run_live(list(plan), libs, ad, FIRMWARE, first_clear=last_result_sha(),
+                               record={"model": fx2_run.MODEL, "form": what, "family": family,
+                                       "pc": {"platform": platform.platform(), "python": sys.version.split()[0]}})
+    finally:
+        B.FAMILY = None
+        R.KNOWN_LIBS.clear()
+        R.KNOWN_LIBS.update(known)
+    rec = res.get("one_session") or {}
+    say()
+    for n, e in enumerate(rec.get("steps", []), 1):
+        say("Step %d (%s): %s." % (n, e.get("step"), e.get("text")))
+    if rec.get("done") == len(plan):
+        return
+    n = rec.get("stopped_at")
+    k = plan[n - 1] if n else None
+    entry = (rec.get("steps") or [])[n - 1] if n and len(rec.get("steps") or []) >= n else {}
+    f = ((entry.get("ct6") or {}).get("result") or {}).get("s3") or {}
+    say()
+    if k is None:
+        say("STOPPED before the first step: %s. Nothing was sent." % (res.get("one_session_stop") or "see the lines above"))
+    elif k == "check":
+        say("STOPPED at the read-only check: %s. Nothing was written." % (entry.get("text") or res.get("one_session_stop")))
+        say("The check's report is in the session folder (check_s3_report.txt). If it reads the camera as the other NTSC/PAL family: set the")
+        say("camera's NTSC/PAL Selector (or give --ntsc / --pal) and run this again. If a state is applied: pull the battery for 10 seconds first.")
+    else:
+        written = rec.get("done", 0) - (1 if plan[0] == "check" else 0)
+        say("STOPPED at step %d (%s): %s." % (n, k, res.get("one_session_stop") or "see the lines above"))
+        say("The %d step(s) before it are %s, the rest are not. To be sure of the camera's state: cold boot it (battery out for 10 seconds)."
+            % (written, "applied" if applying else "put back"))
+        if k == "L13" and "nothing is written" in " ".join(f.get("problem_lines", []) + [str(f.get("outcome_line"))]):
+            say("L13 refuses while the movie memory is still laid out the stock way: cold boot with the switch on STILL, then apply again.")
+        menu_hint(k)
+        if n > 1:                                    # (with the check first, the first write is the session's second library)
+            say("If the camera does not take a second library in one session: cold boot it and run this again with --replug.")
+    say("Please send the newest folders in camera_private.")
+    raise SystemExit(1)
+
+
+def menu_hint(k):
+    """What to say when the screen step's put back or the menu step stops (--dsq-menu, 2026-11-29)."""
+    if k == "S17":
+        say("If the De-Squeeze menu (--dsq-menu) was applied in this power-on: choose 3:2 in it, then run this put back again with --dsq-menu")
+        say("  (the menu's put back U38 goes first). Or cold boot: battery out for 10 seconds.")
+    elif k == DSQ_MENU:
+        say("The steps before the menu step are applied and work without it (Sony's De-Squeeze Display stays as S16 set it).")
+    elif k == DSQ_MENU_PUTBACK:
+        say("Nothing after the menu's put back was run. To be sure of the camera's state: cold boot it (battery out for 10 seconds).")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("what", choices=sorted(STEPS))
     ap.add_argument("--dry-run", action="store_true", help="show the steps and what each would send; nothing is sent")
     ap.add_argument("--no-screen", action="store_true", help="with apply or putback: only the four open-gate steps, without the screen step")
-    ap.add_argument("--no-movie-session", action="store_true", help="with apply or screen: leave out the closing read-only session in movie mode")
+    ap.add_argument("--no-movie-check", "--no-movie-session", dest="no_movie_check", action="store_true",
+                    help="no closing read-only session (the default since 2026-11-29; accepted for the earlier launchers)")
+    ap.add_argument("--movie-check", action="store_true", help="after an apply, screen or test: the closing read-only dump on MOVIE (off by default since 2026-11-29)")
     ap.add_argument("--no-meta", action="store_true", help="with apply, og2560, og57 and the S-I forms: the encoder step without the MP4 header size (N19 / M19); the headers keep saying 3840x2160")
     ap.add_argument("--ntsc", action="store_true", help="the camera is set to NTSC (23.98p): the sensor-side steps L5 / H5")
-    ap.add_argument("--pal", action="store_true", help="the camera is set to PAL (25p): the sensor-side steps Q5 / P5 (mode 0x880)")
+    ap.add_argument("--pal", action="store_true", help="the camera is set to PAL (25p): the sensor-side steps Q5 / P5 / J5 (mode 0x880)")
+    ap.add_argument("--dsq-menu", action="store_true", help="one more step after the screen step S16: the De-Squeeze Display menu (MENU > Display Option, movie "
+                                                            "and stills) with 3:2, 2:1, 2.25:1, 2.39:1, 2.55:1, 1.33V, 1.5V, 1.6V, 1.7V and a custom "
+                                                            "key (dsqmenu_fx2_v1, U37); with a put back form: the menu's put back first (U38)")
+    ap.add_argument("--selftest", action="store_true", help="each step's self-test on the simulated camera, then the whole plan as one simulated session; nothing is sent")
+    ap.add_argument("--replug", action="store_true", help="the old way: each step in its own USB session, with an unplug and replug of the cable in between "
+                                                          "(and the newest SAVED check must say READY). Without it every step goes in ONE USB session, "
+                                                          "after the read-only check in the same session, as fx2_batch.py sends its plans (since 2026-11-29)")
     a = ap.parse_args()
+    if a.movie_check and a.no_movie_check:
+        raise SystemExit("--movie-check and --no-movie-check do not go together. Nothing was sent.")
+    if a.dry_run and a.selftest:
+        raise SystemExit("--dry-run and --selftest: choose one. Nothing was sent.")
+    movie = a.movie_check                            # FX2: off unless asked for
+    offline_mode = a.dry_run or a.selftest
     steps = STEPS[a.what]
     family = "NTSC"
-    if any(k in PAL_STEPS for k in steps):
-        if not a.dry_run and a.what in ("apply", "screen") + TESTS:
+    by_family = any(k in PAL_STEPS for k in steps)   # steps picked for NTSC or PAL: the check in the connection must read the same family
+    if by_family:
+        if not offline_mode and a.replug and a.what in ("apply", "screen") + TESTS:
             chk = last_check()                       # the READY rule comes before any question (the NTSC/PAL one below included)
             if chk is None or not chk[1]:
-                raise SystemExit("The newest saved read-only check of this kit %s. Run check_readonly first and get VERDICT READY. Nothing was sent."
+                raise SystemExit("The newest saved read-only check of this kit %s. Run check_readonly first and get VERDICT READY (or leave out "
+                                 "--replug: the check then runs in the same session). Nothing was sent."
                                  % ("does not exist" if chk is None else "(%s) does not say READY" % chk[0]))
-        family = choose_family(a, not a.dry_run)
+        family = choose_family(a, not offline_mode)
         if family == "PAL":
             steps = tuple(PAL_STEPS.get(k, k) for k in steps)
     elif a.pal and a.what in NO_PAL:
@@ -357,6 +567,15 @@ def main():
     with_screen = not a.no_screen
     if a.what in ("apply", "putback") and with_screen:
         steps = steps + STEPS["screen"] if a.what == "apply" else STEPS["screen-putback"] + steps
+    if a.dsq_menu:                                   # the De-Squeeze Display menu: after S16, or its put back before S17
+        if "S16" in steps:
+            steps = steps + (DSQ_MENU,)
+        elif "S17" in steps:
+            steps = (DSQ_MENU_PUTBACK,) + steps
+        else:
+            raise SystemExit("--dsq-menu goes with a form that has the screen step S16 (apply, screen, squeeze, og2560, og57, og2560si, og57si) or "
+                             "its put back S17 (putback, screen-putback, putback-2560, putback-57 and the S-I put backs), not with --no-screen: the "
+                             "menu drives the preview lines S16 sets up. Nothing was sent.")
     applying = a.what in ("apply", "screen") + TESTS
     closing = a.what in ("apply", "screen") + TESTS
     for k in steps:                                  # every library must be the pinned one before anything starts
@@ -364,24 +583,21 @@ def main():
         p = fx2_run.S3 / name
         if not p.is_file() or c.sha256(p.read_bytes()) != sha:
             raise SystemExit("%s is missing or is not the pinned build. Nothing was sent." % name)
-    say("FX2 1.01, %s%s: %d steps" % (a.what, " (PAL: mode 0x880, 25p)" if family == "PAL" else "", len(steps)))
-    for n, k in enumerate(steps, 1):
-        say("  %d. %s  %s  (library %s...)" % (n, k, fx2_run.WRITE_STEPS[k][2], fx2_run.WRITE_STEPS[k][1][:16]))
-    if closing and not a.no_movie_session:
+    plan = steps if a.replug else plan_for(steps, applying)
+    say("FX2 1.01, %s%s: %d steps, %s" % (a.what, " (PAL: mode 0x880, 25p)" if family == "PAL" else "", len(steps),
+                                         "each in its own USB session, with a replug in between (--replug)" if a.replug else
+                                         "all in ONE USB session" + (", after the read-only check in the same session" if plan[0] == "check" else "")))
+    for n, k in enumerate(plan, 1):
+        say("  %d. %s  %s  (library %s...)" % (n, k, fx2_run.WRITE_STEPS[k][2] if k in fx2_run.WRITE_STEPS else
+                                               "the read-only check (fx2read): identity, every site stock or target, nothing written", fx2_run.PINS[k][1][:16]))
+    if closing and movie:
         say("  then one read-only session (dump) on MOVIE: the sensor's state and the panel type for the first FX2 results. Nothing is written in it.")
-    if a.dry_run:
-        for k in steps:
-            say()
-            say("--- %s, what the session would send:" % k)
-            r = subprocess.run([sys.executable, "-I", "-B", str(RUNNER), k, "--dry-run"], capture_output=True, text=True, encoding="utf8", errors="replace")
-            say(r.stdout.rstrip() or r.stderr.rstrip())
-        say()
-        say("Dry run only: nothing was sent to any device.")
-        return
+    if offline_mode:
+        return offline("--dry-run" if a.dry_run else "--selftest", plan, one=not a.replug)
     chk = last_check()
-    if applying and (chk is None or not chk[1]):
-        raise SystemExit("The newest saved read-only check of this kit %s. Run check_readonly first and get VERDICT READY. Nothing was sent."
-                         % ("does not exist" if chk is None else "(%s) does not say READY" % chk[0]))
+    if applying and a.replug and (chk is None or not chk[1]):
+        raise SystemExit("The newest saved read-only check of this kit %s. Run check_readonly first and get VERDICT READY (or leave out --replug: "
+                         "the check then runs in the same session). Nothing was sent." % ("does not exist" if chk is None else "(%s) does not say READY" % chk[0]))
     say()
     say("This WRITES into the running camera's memory (not its firmware, not its settings).")
     if a.what in FOURTH:
@@ -403,7 +619,7 @@ def main():
             say("  TEST 6 IS A DIAGNOSTIC STEP ONLY: look at the screen, but do NOT press REC. The encoder is still set for 2,160 rows; on an FX2 a recording")
             say("  in this state froze the camera until the battery was pulled (GitHub issue 5). For clips, use og2560.")
         if family == "PAL":
-            say("  PAL: the sensor-side step is %s, made for mode 0x880 (25p); it works on an FX2 set to PAL (issue 5)." % next(k for k in steps if k[0] in "QP"))
+            say("  PAL: the sensor-side step is %s, made for mode 0x880 (25p); it works on an FX2 set to PAL (issue 5)." % next(k for k in steps if k in PAL_STEPS.values()))
     elif a.what in TESTS:
         say("This is %s of the diagnostic ladder. On the first FX2 test the whole apply worked, but MOVIE ended in a forced" % a.what)
         say("  exception and a restart. This test applies only %s, so that the result says which part the FX2 does not take." % " + ".join(steps))
@@ -416,6 +632,9 @@ def main():
         say("  Each step writes nothing unless its bytes are exactly the FX2 1.01 stock bytes.")
     else:
         say("It has to follow an apply of this kit.")
+    if DSQ_MENU in steps:
+        say("The last step (U37, --dsq-menu) adds the De-Squeeze Display menu: built and emulated on the FX2's own code, NOT YET RUN ON AN FX2.")
+        say("  It writes nothing unless every site it changes is exactly as in the FX2 1.01 file. If it stops, the steps before it stay applied.")
     say("A cold boot (battery out for 10 seconds) returns the camera to stock. The power switch alone does NOT: it puts back the image processor's")
     say("steps but keeps the encoder step, a mixed state not to record in. So KEEP THE CAMERA SWITCHED ON from now until the script says it is finished.")
     if a.what == "apply" or a.what in TESTS:
@@ -431,7 +650,9 @@ def main():
         raise SystemExit("Not %s. Nothing was sent." % FIRMWARE)
     if input("Type YES to write to the camera's memory: ").strip() != "YES":
         raise SystemExit("Not confirmed. Nothing was sent.")
-    for n, k in enumerate(steps, 1):
+    if not a.replug:
+        one_session_apply(a.what, plan, applying, family if by_family else None)
+    for n, k in enumerate(steps if a.replug else (), 1):
         if not wait_for_drive(n == 1):
             raise SystemExit("The camera did not show up as a USB drive. Stopped before step %d (%s)." % (n, k))
         say()
@@ -449,10 +670,11 @@ def main():
             say("Steps before it are %s. To be sure of the camera's state: cold boot it (battery out for 10 seconds)." % ("applied" if applying else "put back"))
             if k == "L13" and f and "nothing is written" in " ".join(f.get("problem_lines", []) + [str(f.get("outcome_line"))]):
                 say("L13 refuses while the movie memory is still laid out the stock way: cold boot with the switch on STILL, then apply again.")
+            menu_hint(k)
             say("Please send the newest folders in camera_private.")
             raise SystemExit(1)
     say()
-    say("All %d steps passed (%s)." % (len(steps), a.what))
+    say("All %d steps passed (%s)%s." % (len(steps), a.what, "" if a.replug else ", in one USB connection" + (" after the read-only check" if applying else "")))
     if a.what == "apply":
         if a.no_meta:
             say("The files' MP4 headers say 3840x2160 (--no-meta): editors may open them squeezed; a remux to 3840x2560 fixes that.")
@@ -464,12 +686,19 @@ def main():
     if "S16" in steps:
         say("The screen step: on MOVIE the 3:2 rear screen should now be filled with the whole picture at its true shape. A circle should look round.")
         say("  The viewfinder (a 4:3 panel) keeps showing the picture squeezed, as on the A7 IV.")
-        say("  De-Squeeze Display (in the menu's Display Option) now de-squeezes the 3:2 picture: 1.3x shows 1.95:1, 2.0x 3:1 (the whole frame;")
-        say("  the stock centre crop is off). The file does not change. While it is applied every 16:9 picture is shown stretched to 3:2")
-        say("  (other movie formats look wrong on the rear screen). Please report: the screen with De-Squeeze Display Off, 1.3x and 2.0x,")
-        say("  and whether the focus and tracking frames sit on the subject.")
+        if DSQ_MENU in steps:
+            for line in MENU_LINES:
+                say(line)
+            say("  While it is applied every 16:9 picture is shown stretched to 3:2 (other movie formats look wrong on the rear screen).")
+        else:
+            say("  De-Squeeze Display (in the menu's Display Option) now de-squeezes the 3:2 picture: 1.3x shows 1.95:1, 2.0x 3:1 (the whole frame;")
+            say("  the stock centre crop is off). The file does not change. While it is applied every 16:9 picture is shown stretched to 3:2")
+            say("  (other movie formats look wrong on the rear screen). Please report: the screen with De-Squeeze Display Off, 1.3x and 2.0x,")
+            say("  and whether the focus and tracking frames sit on the subject.")
+    if DSQ_MENU_PUTBACK in steps:
+        say("The De-Squeeze menu is put back: Sony's De-Squeeze Display item (Off, 1.3x, 2.0x) is back. A custom key set to it does nothing now.")
     if a.what in TESTS:
-        if a.no_movie_session:
+        if not movie:
             say(">>> Unplug USB, set %s, then run dump_info on MOVIE (after a restart too)." % MOVIE)
         else:
             movie_session(a.what, family)
@@ -487,7 +716,7 @@ def main():
         say("  Before the next test: battery out for 10 seconds, switch on with the switch on STILL.")
         return
     if closing:
-        if a.no_movie_session:
+        if not movie:
             say(">>> Unplug USB, then set %s." % MOVIE)
         else:
             movie_session(family=family)

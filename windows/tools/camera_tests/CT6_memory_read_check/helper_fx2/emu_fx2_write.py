@@ -514,6 +514,8 @@ def main():
         return m
     steps = [("outsz2560_fx2_v1", "L16", "L17"), ("fehold_fx2_v1", "F16", "F17")]     # F16/F17 (fourth kit): one code word, in the loaded image
     steps.append(("og57cp_fx2_v3", "K16", "K17"))                                     # 5.7K: four units, the 0x43f buffer row, 5760x3840
+    if (HERE / "libJit_fx2_Y16.so").is_file():
+        steps.append(("nrsoff_fx2_v1", "Y16", "Y17"))                                 # a contributor's: the CamNrOnOff byte (RAM beyond the image; Z16/Z17 until 2026-11-29)
     if (HERE / "libJit_fx2_S16.so").is_file():
         steps.append(("lcd32dsq_fx2_v1", "S16", "S17"))
     for name, s_apply, s_back in steps:
@@ -584,6 +586,53 @@ def main():
             before = mem.snapshot()
             r, t = go(path.read_bytes(), mem, {})
             ok(not r.bad and r.n_writes == 0 and changed_only(mem, before, {}), f"{label} on an FX2: nothing is written")
+
+    # ---- A16 / A17 (pull request 10 of the test repo, a contributor's step): dsq15_fx2_v1, the menu's 1.3x de-squeeze entry at 2.25:1.
+    # It stands on S16: its old bytes are S16's new bytes, and A17 puts S16's bytes back (not the camera's stock).
+    if (HERE / "libJit_fx2_A16.so").is_file() and (HERE / "libJit_fx2_S16.so").is_file():
+        sites_of = lambda dz: {int(s["ram_address"], 16) + k: pr for s in dz["sites"]
+                               for k, pr in enumerate(zip(bytes.fromhex(s["old"]), bytes.fromhex(s["new"])))}
+        da = design("dsq15_fx2_v1")
+        a_allowed, s_allowed = sites_of(da), sites_of(design("lcd32dsq_fx2_v1"))
+        A16, A17 = lib("A16"), lib("A17")
+        astate = lambda m: ("S16" if all(m.read(a, 1)[0] == o for a, (o, n) in a_allowed.items())
+                            else "new" if all(m.read(a, 1)[0] == n for a, (o, n) in a_allowed.items()) else "mixed")
+
+        def on_s16():
+            m = words_mem()
+            r_, t_s = go(lib("S16"), m, s_allowed)
+            assert not r_.bad and "DONE" in t_s
+            return m
+        mem = on_s16()
+        s16 = mem.snapshot()
+        r, t = go(A16, mem, a_allowed)
+        ok(not r.bad and "DONE" in t and astate(mem) == "new" and changed_only(mem, s16, a_allowed),
+           f"A16 (dsq15_fx2_v1) on a model holding S16: {len(da['sites'])} words new, nothing else changed ({r.n_writes} line writes)")
+        r, t = go(A16, mem, a_allowed)
+        ok(not r.bad and "NOTHING TO DO" in t and r.n_writes == 0, "A16 again: nothing to do")
+        applied16 = mem.snapshot()
+        r, t = go(lib("S17"), mem, s_allowed)
+        ok(not r.bad and r.n_writes == 0 and changed_only(mem, applied16, {}),
+           "S17 while A16 is applied: nothing is written (two of S16's words hold A16's bytes): A17 goes first")
+        r, t = go(A17, mem, a_allowed)
+        ok(not r.bad and "DONE" in t and astate(mem) == "S16" and changed_only(mem, s16, {}), "A17: S16's state again, byte for byte")
+        mem = words_mem()
+        before = mem.snapshot()
+        r, t = go(A16, mem, a_allowed)
+        ok(not r.bad and r.n_writes == 0 and changed_only(mem, before, {}), "A16 on a stock camera (no S16): nothing is written")
+        bad_guard = None
+        for g in da["guards"]:
+            mem = on_s16()
+            ga = int(g["ram_address"], 16)
+            mem.write(ga, bytes([mem.read(ga, 1)[0] ^ 1]))
+            r, t = go(A16, mem, a_allowed)
+            if r.bad or r.n_writes:
+                bad_guard = ga
+                break
+        ok(bad_guard is None, f"A16 with either of its {len(da['guards'])} guards wrong: nothing is written")
+        mem = on_s16()
+        r, t = go(A16, mem, a_allowed, lose=1)
+        ok(not r.bad and "NOT DONE" in t and astate(mem) == "S16" and changed_only(mem, s16, {}), "A16 with the first line write lost: S16's state put back")
 
     # ---- L19 / L20 / N19: encoder side
     av, lm = ex("nflasha3/av-cam.bin"), ex("nflasha15/lib/libmpr.so")

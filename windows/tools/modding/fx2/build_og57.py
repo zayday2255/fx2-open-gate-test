@@ -94,10 +94,10 @@ GOES_WITH = "dmmwb4688_v1 + ogsq_v3 (the baseline) and og57cp_v1 (output size, f
 def table(av):
     rows = []
     for k in range(NDESC):
-        o = DESC + k * 0x90
+        o = DESC + k * build_ogfile.DSIZE             # 2026-11-28 (ZV-E1): 0x88-byte descriptors there, the fields from +0x5c on 8 lower (build_ogfile.df)
         f = struct.unpack_from("<7I", av, o)
         rows.append({"k": k, "o": o, "codec": f[0], "infr": f[1], "codfr": f[2], "f0c": f[3], "cls": f[4], "chroma": f[5], "bitl": f[6],
-                     "key": struct.unpack_from("<I", av, o + 0x28)[0], "wh": struct.unpack_from("<HH", av, o + 0x7E), "core": av[o + 0x78],
+                     "key": struct.unpack_from("<I", av, o + 0x28)[0], "wh": struct.unpack_from("<HH", av, o + build_ogfile.df(0x7E)), "core": av[o + build_ogfile.df(0x78)],
                      "w38": struct.unpack_from("<II", av, o + 0x38)})
     return rows
 
@@ -187,8 +187,23 @@ ELST_BUILDS["fx2_101"] = {"site": 0x11E40C, "table": 0x2E3898,
                           "code": ([(0x11E3F8, "cmp", "w0, #1"), (0x11E3FC, "b.ne", "#0x11ed78"), (0x11E400, "sub", "w1, w1, #4"), (0x11E404, "cmp", "w1, #7"),
                                     (0x11E408, "mov", "w1, #2"), (0x11E40C, "csel", "w0, w1, w0, ls"), (0x11E410, "str", "w0, [x29, #0xca8]")],
                                    [(0x11ED74, "cbnz", "w0, #0x11e414"), (0x11ED78, "mov", "w0, #1"), (0x11ED7C, "b", "#0x11e410")])}
+# FX30 6.01 (2026-11-28, the FX30's 5.7K step): the same writer set-up in the FX3's relinked body; its HEVC branch found by the same four
+# instructions (sub/cmp/mov/csel, one hit in the whole library) at 0x11d5d8, 0x60 before the call of the track config 0x21fef0 (0x11d644); the
+# AVC branch at 0x11df28; mpr::pconv::m_vpcSt (the A7 IV's first 64 bytes, once) at 0x2e0bb0.
+ELST_BUILDS["fx30_601"] = {"site": 0x11D5E4, "table": 0x2E0BB0,
+                           "code": ([(0x11D5D0, "cmp", "w0, #1"), (0x11D5D4, "b.ne", "#0x11df2c"), (0x11D5D8, "sub", "w1, w1, #4"), (0x11D5DC, "cmp", "w1, #7"),
+                                     (0x11D5E0, "mov", "w1, #2"), (0x11D5E4, "csel", "w0, w1, w0, ls"), (0x11D5E8, "str", "w0, [x29, #0xc30]")],
+                                    [(0x11DF28, "cbnz", "w0, #0x11d5ec"), (0x11DF2C, "mov", "w0, #1"), (0x11DF30, "b", "#0x11d5e8")])}
 # the words of another build's 5.7K step (the A7C II's are the text its designs were first written with)
-SUFFIX_TEXTS = {"fx2_101": {
+SUFFIX_TEXTS = {"fx30_601": {
+    "why": ("the FX30's 5.7K open gate (2026-11-28; the owner: 'does our FX30 open gate patch have 5.7K and 300mbps mode with no B frames? If not "
+            "can we update'): the A7 IV's 5.7K encoder step ogfile57r300m1_v4 (300 Mbps on the 100M settings, M = 1 everywhere, the HEVC edit "
+            "list at 0, the MP4 headers saying 5760x3840), on the FX30's tables"),
+    "why_v3": ("the --no-meta form of the FX30's 5.7K encoder step: ogfile57r300m1_fx30_v4 without the MP4 header sites (the A7 IV's "
+               "ogfile57r300m1_v3 on the FX30's tables)"),
+    "goes_with": "og57n_fx30_v1 (the real 5760x3840 picture from the 5952x3968 window) and og57cp_fx30_v1, all in coprocessor RAM",
+    "checked": "build/emu_mp4_meta.py --build fx30_601 --both -> evidence/fx30/encoder/mp4_meta_emu_fx30_both.json"},
+                "fx2_101": {
     "why": ("the FX2's 5.7K open gate (GitHub issue 7, 2026-11-27; the owner: 'port 5.7K 300mbps from the A7iv ... for parity, PAL too'): the A7 IV's 5.7K "
             "encoder step ogfile57r300m1_v4 (M = 1 everywhere, the HEVC edit list at 0, the MP4 headers saying 5760x3840), on the FX2's tables"),
     "why_v3": ("the --no-meta form of the FX2's 5.7K encoder step (GitHub issue 7): ogfile57r300m1_fx2_v4 without the MP4 header sites (the A7 IV's "
@@ -292,12 +307,12 @@ def build(lm, av, keep_level, rate300=False, m1=False, m1all=False):
             what = f"descriptor #{r['k']} ({f['title']}, {fmt}, {RATES[r['codfr']]}, quality class {r['cls']}, key {r['key']})"
             d.add("av-cam.bin", av, "A1-desc", o + 0x38, struct.pack("<II", 2, 6), what + ": +0x38, +0x3c: 0, 1 -> 2, 6 (as every two-core descriptor of this file)",
                   struct.pack("<II", 0, 1))
-            old = av[o + 0x78:o + 0x82]
+            old = av[o + build_ogfile.df(0x78):o + build_ogfile.df(0x82)]
             assert old[0] == 0 and struct.unpack_from("<HH", old, 6) == (W0, H0)
-            d.add("av-cam.bin", av, "A1-desc", o + 0x78, b"\x02" + old[1:6] + struct.pack("<HH", W1, H1),
+            d.add("av-cam.bin", av, "A1-desc", o + build_ogfile.df(0x78), b"\x02" + old[1:6] + struct.pack("<HH", W1, H1),
                   what + f": UseCore +0x78: 0 -> 2; raster +0x7e: {W0}x{H0} -> {W1}x{H1} (the five bytes between are written as they are)", old)
             picked.append({"descriptor": r["k"], "family": fam, "format": fmt, "rate": RATES[r["codfr"]], "coding_rate_code": r["codfr"], "input_rate": r["infr"],
-                           "quality_class": r["cls"], "f0c": r["f0c"], "profile_key": r["key"], "pred_mode": av[o + 0x85]})
+                           "quality_class": r["cls"], "f0c": r["f0c"], "profile_key": r["key"], "pred_mode": av[o + build_ogfile.df(0x85)]})
             if r["key"] in done:
                 continue
             done.add(r["key"])
@@ -338,6 +353,7 @@ def build(lm, av, keep_level, rate300=False, m1=False, m1all=False):
                            "Sony's 7680-wide profiles of the same bit-rate range carry it)")
     # ---- av-cam: --m1, I and P pictures only for the 100M 4:2:2 10-bit setting of XAVC HS 4K at 23.98p
     m1_ref = None
+    assert not ((m1 or m1all) and build_ogfile.DTAIL), "--m1 / --m1all are not written for the ZV-E1's descriptor shape"
     if m1:
         assert rate300, "--m1 goes on top of the 300 Mbps design"
         m1_ref = m1_reference(av, rows, prof_off)
@@ -497,7 +513,9 @@ def main():
         GOES_WITH = "dmmwb4688_v1 + og57n_v1 (the real 5760x3840 picture) and og57cp_v3, all in coprocessor RAM, as ogfile57r300_v1"
     if SUFFIX:
         NAME = NAME[:-3] + SUFFIX + NAME[-3:]           # ogfile57r300_c2_v1, ogfile57r300m1_c2_v4
-        if not m1all:
+        if not m1all and "--why" in sys.argv:            # 2026-11-28 (A7S III 4224x2816): a raster design of another build keeps its own words
+            pass
+        elif not m1all:
             WHY = "the owner asked for a 300 Mbps variant of the 5.7K state to test (2026-11-21); this is its encoder side"
         elif BUILD in SUFFIX_TEXTS:                      # 2026-11-27: the FX2's own words
             WHY = SUFFIX_TEXTS[BUILD]["why" if META else "why_v3"]

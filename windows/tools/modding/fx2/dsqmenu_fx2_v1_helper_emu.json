@@ -1,0 +1,377 @@
+{
+ "generated_by": "camera_tests/CT6_memory_read_check/helper_pp/emu_pb_pp.py",
+ "design": "dsqmenu_fx2_v1",
+ "libraries": {
+  "36": {
+   "sha256": "8f1f86d415334e80b41521850c29fa6588df2e63cb39b90a613f136b1e6f795a",
+   "bytes": 31224
+  },
+  "37": {
+   "sha256": "e8737c57dc2afc403cdcaf638615011227081d36b2799ffbd896f46ee24058f6",
+   "bytes": 35400
+  },
+  "38": {
+   "sha256": "38c82cf261bd55cf7ba2f5da2f0e707f1de758fd5cd768b54c4c0d927ae9affb",
+   "bytes": 33792
+  }
+ },
+ "appfw_base": "0x7f50220000",
+ "checks": [
+  {
+   "check": "the model's stock memory holds every site's stock bytes (pointers = load base + their targets, tree values [418, 418, 418, 418, 418, 418, 1032, 1032])",
+   "ok": true
+  },
+  {
+   "check": "every data entry (rows, label slots, leaf) is in the RELRO mapping r--p",
+   "ok": true
+  },
+  {
+   "check": "stock camera, check: READY, nothing written: level 36",
+   "ok": true
+  },
+  {
+   "check": "stock camera, apply: DONE: level 37",
+   "ok": true
+  },
+  {
+   "check": "apply writes in the design's order: the custom-key sites (its count last), the tree values, the block (image, then its two words), the pointers in table order, the data segment (row sites, the label slots with the file's own bytes, the leaf's events, key screen and count last)",
+   "ok": true
+  },
+  {
+   "check": "the 12 label-slot writes of the apply write the file's ids (no change)",
+   "ok": true
+  },
+  {
+   "check": "each tree write went to the value of the node of its key: [1556, 1555, 1554, 1553, 1552, 1551, 34996390, 34996391]",
+   "ok": true
+  },
+  {
+   "check": "applied, the block has not made its labels yet: check PARTLY APPLIED (the label slots still the file's ids count as stock): level 36",
+   "ok": true
+  },
+  {
+   "check": "applied, apply again before the labels: the label slots written with their own bytes again, DONE: level 37",
+   "ok": true
+  },
+  {
+   "check": "applied, the block made its labels: check APPLIED, the label slots RUNTIME: level 36",
+   "ok": true
+  },
+  {
+   "check": "that state, apply: NOTHING TO DO: level 37",
+   "ok": true
+  },
+  {
+   "check": "that state, put back: DONE, the label slots back to the file's ids: level 38",
+   "ok": true
+  },
+  {
+   "check": "put back writes in the reverse order: the data segment (row sites, label slots, leaf), the pointers last to first, the tree values last to first, the custom-key sites last to first (its count first)",
+   "ok": true
+  },
+  {
+   "check": "put back leaves the block mapped (nothing may still be running in it)",
+   "ok": true
+  },
+  {
+   "check": "applied (labels not made), put back: DONE: level 38",
+   "ok": true
+  },
+  {
+   "check": "put back, check: READY again: level 36",
+   "ok": true
+  },
+  {
+   "check": "stock camera, put back: NOTHING TO DO: level 38",
+   "ok": true
+  },
+  {
+   "check": "apply after a put back: a new block, the old one stays: level 37",
+   "ok": true
+  },
+  {
+   "check": "that state, check: PARTLY APPLIED with the new block (labels the file's): level 36",
+   "ok": true
+  },
+  {
+   "check": "that state, put back: DONE: level 38",
+   "ok": true
+  },
+  {
+   "check": "only the label slots hold runtime ids (an earlier run's): check PARTLY APPLIED: level 36",
+   "ok": true
+  },
+  {
+   "check": "that state, put back: the label slots go back: level 38",
+   "ok": true
+  },
+  {
+   "check": "custom-key sites only applied, check: PARTLY APPLIED: level 36",
+   "ok": true
+  },
+  {
+   "check": "custom-key sites only applied, apply: completes: level 37",
+   "ok": true
+  },
+  {
+   "check": "custom-key sites only applied, put back: back: level 38",
+   "ok": true
+  },
+  {
+   "check": "a first-segment guard differs (the custom-key table) (check (read-only)): level 36",
+   "ok": true
+  },
+  {
+   "check": "a first-segment guard differs (the custom-key table) (apply): level 37",
+   "ok": true
+  },
+  {
+   "check": "a first-segment guard differs (the custom-key table) (put back): level 38",
+   "ok": true
+  },
+  {
+   "check": "a row's guard differs (its option number) (check (read-only)): level 36",
+   "ok": true
+  },
+  {
+   "check": "a row's guard differs (its option number) (apply): level 37",
+   "ok": true
+  },
+  {
+   "check": "a row's guard differs (its option number) (put back): level 38",
+   "ok": true
+  },
+  {
+   "check": "a custom-key site holds other bytes (check (read-only)): level 36",
+   "ok": true
+  },
+  {
+   "check": "a custom-key site holds other bytes (apply): level 37",
+   "ok": true
+  },
+  {
+   "check": "a custom-key site holds other bytes (put back): level 38",
+   "ok": true
+  },
+  {
+   "check": "a row site holds other bytes (check (read-only)): level 36",
+   "ok": true
+  },
+  {
+   "check": "a row site holds other bytes (apply): level 37",
+   "ok": true
+  },
+  {
+   "check": "a row site holds other bytes (put back): level 38",
+   "ok": true
+  },
+  {
+   "check": "a label slot holds a Sony id that is not the file's (check (read-only)): level 36",
+   "ok": true
+  },
+  {
+   "check": "a label slot holds a Sony id that is not the file's (apply): level 37",
+   "ok": true
+  },
+  {
+   "check": "a label slot holds a Sony id that is not the file's (put back): level 38",
+   "ok": true
+  },
+  {
+   "check": "the file is not mapped (check (read-only)): level 36",
+   "ok": true
+  },
+  {
+   "check": "the file is not mapped (apply): level 37",
+   "ok": true
+  },
+  {
+   "check": "the file is not mapped (put back): level 38",
+   "ok": true
+  },
+  {
+   "check": "no /proc/self/mem (check (read-only)): level 36",
+   "ok": true
+  },
+  {
+   "check": "no /proc/self/mem (apply): level 37",
+   "ok": true
+  },
+  {
+   "check": "no /proc/self/mem (put back): level 38",
+   "ok": true
+  },
+  {
+   "check": "the data segment's line is missing from the list of mappings (check (read-only)): level 36",
+   "ok": true
+  },
+  {
+   "check": "the data segment's line is missing from the list of mappings (apply): level 37",
+   "ok": true
+  },
+  {
+   "check": "the data segment's line is missing from the list of mappings (put back): level 38",
+   "ok": true
+  },
+  {
+   "check": "the data segment is mapped from another file offset (check (read-only)): level 36",
+   "ok": true
+  },
+  {
+   "check": "the data segment is mapped from another file offset (apply): level 37",
+   "ok": true
+  },
+  {
+   "check": "the data segment is mapped from another file offset (put back): level 38",
+   "ok": true
+  },
+  {
+   "check": "a pointer holds another value (the setter) (check (read-only)): level 36",
+   "ok": true
+  },
+  {
+   "check": "a pointer holds another value (the setter) (apply): level 37",
+   "ok": true
+  },
+  {
+   "check": "a pointer holds another value (the setter) (put back): level 38",
+   "ok": true
+  },
+  {
+   "check": "a borrowed row's condition already points at another function (check (read-only)): level 36",
+   "ok": true
+  },
+  {
+   "check": "a borrowed row's condition already points at another function (apply): level 37",
+   "ok": true
+  },
+  {
+   "check": "a borrowed row's condition already points at another function (put back): level 38",
+   "ok": true
+  },
+  {
+   "check": "the pointers lead to a block that is not the design's (one byte differs) (check (read-only)): level 36",
+   "ok": true
+  },
+  {
+   "check": "the pointers lead to a block that is not the design's (one byte differs) (apply): level 37",
+   "ok": true
+  },
+  {
+   "check": "the pointers lead to a block that is not the design's (one byte differs) (put back): level 38",
+   "ok": true
+  },
+  {
+   "check": "the block's own row array differs (one value) (check (read-only)): level 36",
+   "ok": true
+  },
+  {
+   "check": "the block's own row array differs (one value) (apply): level 37",
+   "ok": true
+  },
+  {
+   "check": "the block's own row array differs (one value) (put back): level 38",
+   "ok": true
+  },
+  {
+   "check": "the group tree has no node of key 1556 (check (read-only)): level 36",
+   "ok": true
+  },
+  {
+   "check": "the group tree has no node of key 1556 (apply): level 37",
+   "ok": true
+  },
+  {
+   "check": "the group tree has no node of key 1556 (put back): level 38",
+   "ok": true
+  },
+  {
+   "check": "the node of key 1556 holds another value (check (read-only)): level 36",
+   "ok": true
+  },
+  {
+   "check": "the node of key 1556 holds another value (apply): level 37",
+   "ok": true
+  },
+  {
+   "check": "the node of key 1556 holds another value (put back): level 38",
+   "ok": true
+  },
+  {
+   "check": "the event node 0x21600a6 holds another menu id (check (read-only)): level 36",
+   "ok": true
+  },
+  {
+   "check": "the event node 0x21600a6 holds another menu id (apply): level 37",
+   "ok": true
+  },
+  {
+   "check": "the event node 0x21600a6 holds another menu id (put back): level 38",
+   "ok": true
+  },
+  {
+   "check": "the first write fails: level 37",
+   "ok": true
+  },
+  {
+   "check": "the last write (the leaf's count) fails: level 37",
+   "ok": true
+  },
+  {
+   "check": "a write is reported done and changes nothing (the count): level 37",
+   "ok": true
+  },
+  {
+   "check": "a write fails and never landed: its undo needs no write: level 37",
+   "ok": true
+  },
+  {
+   "check": "a label slot's write fails at apply: all undone: level 37",
+   "ok": true
+  },
+  {
+   "check": "put back: the write fails and never landed: level 38",
+   "ok": true
+  },
+  {
+   "check": "a write fails, and the undo of the one before it fails too: level 37",
+   "ok": true
+  },
+  {
+   "check": "the third pointer write fails: level 37",
+   "ok": true
+  },
+  {
+   "check": "the last pointer (an inhibit function) write fails: level 37",
+   "ok": true
+  },
+  {
+   "check": "the block's code mapping is refused: level 37",
+   "ok": true
+  },
+  {
+   "check": "the block's data page is refused: level 37",
+   "ok": true
+  },
+  {
+   "check": "put back: the second pointer write fails: level 38",
+   "ok": true
+  },
+  {
+   "check": "put back: the last label slot's write fails and keeps failing: UNDO INCOMPLETE (its undo writes the data entry's changed bytes, the file's id, and that write fails too; the A7 IV's first-segment slots undo to what they held); every other site back to the design's, that slot keeps its runtime id, the label slots before it hold the file's ids: level 38",
+   "ok": true
+  },
+  {
+   "check": "put back: a pointer write fails after the label slots went back: the undo writes the label slots' changed bytes (the file's ids): level 38",
+   "ok": true
+  },
+  {
+   "check": "with a result already present it opens nothing else and writes nothing",
+   "ok": true
+  },
+  {
+   "check": "without the RAM disk folder it does nothing",
+   "ok": true
+  }
+ ]
+}

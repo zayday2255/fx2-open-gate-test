@@ -1,0 +1,265 @@
+{
+ "format": 1,
+ "kit": "FX2",
+ "title": "FX2 open gate (kit 1.0)",
+ "version": "1.0",
+ "subtitle": "Firmware 1.01 · memory only: a battery pull (10 seconds) returns the camera to stock; the power switch alone does not",
+ "apply": "windows/tools/camera_tests/CT6_memory_read_check/fx2_apply.py",
+ "sessions": "windows/camera_private",
+ "python": {
+  "windows": "windows/.venv/Scripts/python.exe",
+  "macos": "macos/.venv/bin/python"
+ },
+ "systems": [
+  "windows",
+  "macos"
+ ],
+ "actions": [
+  {
+   "name": "3840 x 2560 open gate (works, NTSC; PAL as the check reads)",
+   "args": [
+    "og2560"
+   ],
+   "text": "THE 3840x2560 OPEN GATE (fourth kit; WORKS on an FX2 set to NTSC, GitHub issue 5): raw write buffer, sensor step H5 (first scaler 4336x2560), output size, encoder side with the MP4 headers, rear screen. With --movie-check, one read-only dump on MOVIE afterwards. 3840x2560 clips of the whole 3:2 sensor area. XAVC HS 4K or XAVC S 4K, 23.98p (on a PAL-set camera it takes the PAL step P5: XAVC S 4K, 25p). SteadyShot Off for a first run. Start from a cold boot on STILL."
+  },
+  {
+   "name": "3840 x 2560 open gate, PAL 25p (works)",
+   "args": [
+    "og2560",
+    "--pal"
+   ],
+   "text": "THE 3840x2560 OPEN GATE FOR A PAL-SET FX2 (fifth kit; WORKS on an FX2 set to PAL, GitHub issue 5): raw write buffer, the PAL sensor step P5 (mode 0x880, 25p), output size, encoder side with the MP4 headers, rear screen. With --movie-check, one read-only dump on MOVIE afterwards. XAVC S 4K, 25p (a PAL FX2's XAVC HS 4K is 50p only). Start from a cold boot on STILL."
+  },
+  {
+   "name": "Squeezed open gate (works)",
+   "args": [
+    "squeeze"
+   ],
+   "text": "The squeezed open gate (ran on an FX2, 2026-11-26): the raw write buffer, the full-height sensor step and the rear-screen step. With --movie-check, one read-only dump on MOVIE afterwards. Records the whole 3:2 sensor area squeezed into a 3840x2160 file (stretch the height by 32/27 in the editor: 3840x2560). No output-size or encoder step. Start from a cold boot on STILL."
+  },
+  {
+   "name": "Squeezed open gate, PAL 25p (works)",
+   "args": [
+    "squeeze",
+    "--pal"
+   ],
+   "text": "The squeezed open gate for a PAL-set FX2 (fifth kit): raw write buffer, the PAL sensor step Q5 (mode 0x880, 25p), rear screen. With --movie-check, one read-only dump on MOVIE afterwards. A 3840x2160 file holding the whole 3:2 sensor area squeezed (stretch by 32/27). XAVC S 4K, 25p. Start from a cold boot on STILL. Works on an FX2 set to PAL."
+  },
+  {
+   "name": "Put back 3840 x 2560",
+   "args": [
+    "putback-2560"
+   ],
+   "text": "Put back the 3840x2560 open gate (og2560) without a cold boot: screen, encoder side, output size, sensor step, raw write buffer. NTSC or PAL as the newest check reads it (or add --pal / --ntsc)."
+  },
+  {
+   "name": "Default state (CRASHES on an FX2: use 3840 x 2560)",
+   "args": [
+    "apply"
+   ],
+   "text": "Apply the A7 IV's default state ported to the FX2: 3840x2560 open gate, MP4 headers at 3840x2560, and the 3:2 rear screen filled, with De-Squeeze Display set for it (five steps in one USB connection). ON THE FX2 THIS CRASHES ON MOVIE ENTRY (2026-11-25, 2026-11-26): use open_gate_squeezed, or the fourth kit's open_gate_3840x2560_test."
+  },
+  {
+   "name": "Default state without the screen step",
+   "args": [
+    "apply",
+    "--no-screen"
+   ],
+   "text": "Apply only the four open-gate steps (raw write buffer, sensor, output size, encoder), without the screen step."
+  },
+  {
+   "name": "Default state, MP4 headers 3840 x 2160",
+   "args": [
+    "apply",
+    "--no-meta"
+   ],
+   "text": "Apply the default state with the encoder step without the MP4 header heights: the files' MP4 headers keep saying 3840x2160."
+  },
+  {
+   "name": "Put back the default state",
+   "args": [
+    "putback"
+   ],
+   "text": "Put all five steps back to stock."
+  },
+  {
+   "name": "Put back the screen step only",
+   "args": [
+    "screen-putback"
+   ],
+   "text": "Put back only the screen step."
+  },
+  {
+   "name": "Test 1: full-height band",
+   "args": [
+    "test1"
+   ],
+   "text": "DIAGNOSTIC TEST 1 (second kit): the raw write buffer and the full-height sensor read-out with the stock 16:9 picture (the A7 IV's fhband_v1). With --movie-check, one read-only dump on MOVIE afterwards. Start from a cold boot on STILL."
+  },
+  {
+   "name": "Test 2: squeeze only",
+   "args": [
+    "test2"
+   ],
+   "text": "DIAGNOSTIC TEST 2 (second kit): the raw write buffer and the full-height sensor step only (the A7 IV's two-step squeezed baseline). With --movie-check, one read-only dump on MOVIE afterwards. Start from a cold boot on STILL."
+  },
+  {
+   "name": "Test 3: + output size",
+   "args": [
+    "test3"
+   ],
+   "text": "DIAGNOSTIC TEST 3 (third kit): test 2 plus the output size (3840x2560). With --movie-check, one read-only dump on MOVIE afterwards. Start from a cold boot on STILL."
+  },
+  {
+   "name": "Test 4: + encoder",
+   "args": [
+    "test4"
+   ],
+   "text": "DIAGNOSTIC TEST 4 (third kit): test 3 plus the encoder side (the open gate without the screen step). With --movie-check, one read-only dump on MOVIE afterwards. Start from a cold boot on STILL."
+  },
+  {
+   "name": "Test 5: real rows",
+   "args": [
+    "test5"
+   ],
+   "text": "TEST 5 (fourth kit): the raw write buffer and the sensor step H5, whose first scaler gives 4336x2560 (the A7 IV's ogh2560_v1). With --movie-check, one read-only dump on MOVIE afterwards. Expected: squeezed 3840x2160 clips, as test 2. SteadyShot Off. Start from a cold boot on STILL. NOT YET RUN ON AN FX2."
+  },
+  {
+   "name": "Test 6: real rows + output size (no REC)",
+   "args": [
+    "test6"
+   ],
+   "text": "TEST 6 (fourth kit): test 5 plus the output size (3840x2560). With --movie-check, one read-only dump on MOVIE afterwards. A DIAGNOSTIC STEP ONLY: do NOT press REC (no encoder step yet; on an FX2 a recording in this state froze the camera until the battery was pulled). SteadyShot Off. Start from a cold boot on STILL. NOT YET RUN ON AN FX2."
+  },
+  {
+   "name": "5.7K (5760 x 3840) test",
+   "args": [
+    "og57"
+   ],
+   "text": "THE 5760x3840 (5.7K) TEST: raw write buffer, the sensor step K5 (first scaler 5760x3840), four scaler units with a 30.8 MB output buffer and the output size 5760x3840 (K16), the encoder side at 300 Mbps on the 100M+ settings with I and P pictures only and the MP4 headers at 5760x3840 (K19), rear screen. With --movie-check, one read-only dump on MOVIE afterwards. XAVC HS 4K or XAVC S 4K, 23.98p; on a PAL-set camera the PAL step J5 and XAVC S 4K 25p. SteadyShot Off. A V90 SD card or CFexpress Type A. Start from a cold boot on STILL. NOT YET RUN ON AN FX2 (the A7 IV records 5760x3840 with these steps)."
+  },
+  {
+   "name": "5.7K test, PAL 25p",
+   "args": [
+    "og57",
+    "--pal"
+   ],
+   "text": "THE 5760x3840 (5.7K) TEST FOR A PAL-SET FX2: as open_gate_5760x3840_test with the PAL sensor step J5 (mode 0x880). XAVC S 4K, 25p. SteadyShot Off. A V90 SD card or CFexpress Type A. Start from a cold boot on STILL. NOT YET RUN ON AN FX2."
+  },
+  {
+   "name": "Put back 5.7K",
+   "args": [
+    "putback-57"
+   ],
+   "text": "Put back the 5760x3840 (5.7K) state without a cold boot: screen, encoder side, output side, sensor step, raw write buffer (NTSC or PAL as the newest check reads it)."
+  },
+  {
+   "name": "3840 x 2560 + XAVC S-I 4K test",
+   "args": [
+    "og2560si"
+   ],
+   "text": "THE 3840x2560 OPEN GATE WITH XAVC S-I 4K: open_gate_3840x2560_test plus one encoder step for XAVC S-I 4K (AVC intra 4:2:2 10-bit) at 3840x2560 (I19). 23.98p (PAL: 25p). Start from a cold boot on STILL. The S-I step is NOT YET RUN ON AN FX2."
+  },
+  {
+   "name": "5.7K + XAVC S-I 4K test",
+   "args": [
+    "og57si"
+   ],
+   "text": "THE 5760x3840 STATE WITH XAVC S-I 4K: open_gate_5760x3840_test plus one encoder step for XAVC S-I 4K at 5760x3840 (G19; works on an A7 IV at 24p). Start from a cold boot on STILL. NOT YET RUN ON AN FX2."
+  },
+  {
+   "name": "Put back 3840 x 2560 + S-I",
+   "args": [
+    "putback-2560si"
+   ],
+   "text": "Put back open_gate_3840x2560_si_test without a cold boot."
+  },
+  {
+   "name": "Put back 5.7K + S-I",
+   "args": [
+    "putback-57si"
+   ],
+   "text": "Put back open_gate_5760x3840_si_test without a cold boot."
+  },
+  {
+   "name": "Test 7: the fallback",
+   "args": [
+    "test7"
+   ],
+   "text": "TEST 7, THE FALLBACK (fourth kit): raw write buffer, the squeeze sensor step L5, one code word that keeps the first-scaler size (F16), output size, encoder side. With --movie-check, one read-only dump on MOVIE afterwards. Run it only if test 5 gives no picture. SteadyShot Off. Start from a cold boot on STILL. NOT YET RUN ON AN FX2."
+  }
+ ],
+ "choices": [
+  {
+   "name": "Video system",
+   "default": 0,
+   "options": [
+    {
+     "name": "As the newest check reads it, or ask",
+     "args": []
+    },
+    {
+     "name": "NTSC (23.98p)",
+     "args": [
+      "--ntsc"
+     ]
+    },
+    {
+     "name": "PAL (25p, XAVC S 4K)",
+     "args": [
+      "--pal"
+     ]
+    }
+   ]
+  }
+ ],
+ "boxes": [
+  {
+   "name": "De-Squeeze Display menu",
+   "args": [
+    "--dsq-menu"
+   ],
+   "default": false,
+   "text": "One more step after the screen step: MENU > Display Option > De-Squeeze Display with 3:2, 2:1, 2.25:1, 2.39:1, 2.55:1 (1.7x) and 1.33V / 1.5V / 1.6V / 1.7V for an anamorphic lens turned 90 degrees, in movie and on stills (one setting for both), on a custom key. It replaces Sony's Off / 1.3x / 2.0x: set Sony's to Off first (if it is on, the first choice sets it Off through Sony's own code, and that stays after a battery pull). With a put back: the menu is put back first (set it to 3:2 before). Only with the states and put backs that have the screen step (not the tests 1-7, not without the screen step). NOT YET RUN ON AN FX2."
+  },
+  {
+   "name": "Movie check after apply",
+   "args": [
+    "--movie-check"
+   ],
+   "default": false,
+   "text": "After an apply, screen step or test: one more session that only READS (a dump), with the switch on MOVIE and a replug: the sensor's state and the panel type. The put backs have none."
+  },
+  {
+   "name": "Replug between steps",
+   "args": [
+    "--replug"
+   ],
+   "default": false,
+   "text": "The old way: each step in its own USB connection, with an unplug and replug of the cable in between (the newest saved check must say READY). Off: the read-only check and every step in ONE connection, as fx2_batch.py sends them."
+  }
+ ],
+ "extra": [
+  "--no-screen",
+  "--no-meta"
+ ],
+ "modes": [
+  {
+   "name": "Self-test",
+   "args": [
+    "--selftest"
+   ]
+  },
+  {
+   "name": "Dry run",
+   "args": [
+    "--dry-run"
+   ]
+  }
+ ],
+ "before": [
+  "Pull the battery for 10 seconds, then switch on with the switch on STILL (not MOVIE or S&Q since).",
+  "APS-C/Super 35 Off, S&Q and Proxy off; USB Connection Mode: Mass Storage. On a Mac: quit Lightroom, Photos and Image Capture.",
+  "Keep the camera switched ON until the script says it is finished. Afterwards: unplug, set MOVIE."
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "design": "nrsoff_fx2_v1",
+ "build": "fx2_101",
+ "camera": "ILME-FX2 (FX2), firmware 1.01",
+ "kind": "ram_words",
+ "title": "FX2 1.01: spatial noise reduction off: the firmware's own developer switch CamNrOnOff (byte 0x1f43381), 0 to 1",
+ "artifact": "cpapp-b.bin 1.01 (ILME-FX2), RAM only: the picture calculation's flag block 0x1f43380 (beyond the image: zero from start-up)",
+ "generated_by": "a contributor's hand-written header (helper/expected_words_nrsoff_fx2_v1.h, branch sdboot-loader of ArcaneLantern/fx2-open-gate-test, 2026-11-27); this record and its checks: build/check_nrsoff_fx2.py",
+ "ported_from": "nrsoff_v1 (A7 IV 6.02, byte 0x1a39189; works on that camera, F1057 / F1058: noise x1.45, less smudging). The header's own comment says the A7 IV original has not run on a camera: that was so when the contributor wrote it",
+ "table": "flag block 0x1f43380 of the picture calculation 0x9a8142 (its data block is 0x1f431f0): +0 SHD, +1 CAMNR, +2 YAP, +3 LIM28, +4 LGA (YC commands 0x9c, 0xf6, 0xf7, 0xf8, 0xfa, written by 0x3983f8)",
+ "summary": {
+  "sites": 1,
+  "bytes": 4,
+  "effect": "CAMNRS::job_YC_CalcParam 0x3b9c14 reads the byte at each picture calculation; with 1 it leaves the stage's output bytes 0 to 11 and the half-word +0x12 at 0 (emulated), as the A7 IV's job does",
+  "difference_from_the_a7iv": "the FX2's job reads the byte itself through the block's base (the A7 IV's caller passes the value); the FX2's job also has a second switch at base + 0x1a2 (0x1f43392) with the same effect, which this design leaves alone; the guards are two code words, where the A7 IV's design guards the next flag word",
+  "not_known": "what the FX2's hardware does with the enables at 0 (no register writers were traced on the FX2); whether the host ever sends command 0xf6 (it would overwrite the byte)"
+ },
+ "status": "Not run on any FX2 (2026-11-28).",
+ "sites": [
+  {
+   "ram_address": "0x1f43380",
+   "old": "00000000",
+   "new": "00010000",
+   "note": "bytes 0x1f43380..83: SHD, CAMNR, YAP, LIM28 flags; CAMNR (0x1f43381) 0 to 1"
+  }
+ ],
+ "guards": [
+  {
+   "ram_address": "0x9a8164",
+   "bytes": "43f2f016c0f2f416",
+   "note": "MOVW / MOVT r6 = 0x1f431f0 in the calculation 0x9a8142: ties the block's address to this firmware"
+  },
+  {
+   "ram_address": "0x3b9e44",
+   "bytes": "d5e0069991f89111",
+   "note": "the job's read of the flag: (branch,) LDR r1, [sp, #0x18]; LDRB.W r1, [r1, #0x191]"
+  }
+ ]
+}

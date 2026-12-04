@@ -1,0 +1,244 @@
+{
+ "generated_by": "build/find_dsqmenu_c2.py (find_fx2)",
+ "fx2_101": {
+  "util_instance_vtable": "0x594c7b8",
+  "slots": {
+   "2": "0x1e98254",
+   "8": "0x1ead2b4",
+   "12": "0x1ead3b4",
+   "34": "0x1ea285c",
+   "53": "0x1ea3b48",
+   "59": "0x1e98b94",
+   "73": "0x1ea2940",
+   "74": "0x1ea29f4",
+   "92": "0x1ea2e14",
+   "136": "0x1ea364c",
+   "140": "0x1e9dafc",
+   "156": "0x1ea05d8",
+   "222": "0x1e9c908",
+   "224": "0x1ea0f74",
+   "250": "0x1e99efc",
+   "252": "0x1eb1440",
+   "254": "0x1eb17a8",
+   "257": "0x1eacad0",
+   "354": "0x1e9c4a4",
+   "355": "0x1e9c4fc"
+  },
+  "column_getter": "0x1accf24",
+  "column_table": "0x3fda6a0",
+  "column_default": "0x12",
+  "product_index_global": "0x5b926b0",
+  "menu_item_feature_table": "0x3a5c228",
+  "option_index": "0x4f7ac58",
+  "options": "0x1539",
+  "row_bytes": "0xb8",
+  "dsq_rows": [
+   "0xc61",
+   "0xc62",
+   "0xc63"
+  ],
+  "dsq_leaf": "0x59e1960",
+  "dsq_leaf_fields": {
+   "title": "0x21c6e17",
+   "count": "0x3",
+   "setting": "0x7ef",
+   "events": [
+    "0x20000001",
+    "0x20000001"
+   ],
+   "screens": [
+    "0x2e1",
+    "0x4bb"
+   ],
+   "callbacks": {
+    "0x58": "0x597bba8",
+    "0x70": "0x1f31abc",
+    "0x78": "0x1ee31dc",
+    "0x80": "0x1f52ce0",
+    "0x88": "0x1f671cc",
+    "0xa8": "0x1ee30fc"
+   }
+  },
+  "leaf_index": "0x4f75328",
+  "leaves": "0x593",
+  "dsq_leaf_number": "0x421",
+  "group_array": "0x3fde560",
+  "static_init": "0x19adac0",
+  "group_container": "0x7cb77b0",
+  "event_array": "0x3febf38",
+  "event_container": "0x7cb7870",
+  "event_pairs": "0x244",
+  "dsq_group": "0x415",
+  "column": "0x0",
+  "product_index": "0x0",
+  "row_fields": {
+   "text": "0x8",
+   "help": "0x10",
+   "flags": "0x20",
+   "condition_fn": "0x58",
+   "value": "0x60",
+   "setting": "0x64",
+   "inhibit_fn": "0x98",
+   "inhibit2_fn": "0xa0"
+  },
+  "dsq_setting": "0x7ef",
+  "dsq_shown_in_stock": "0x1",
+  "dsq_row_inhibit_bytes": {
+   "3169": "0x15",
+   "3170": "0x16",
+   "3171": "0x17"
+  },
+  "donor_inhibit_bytes": {
+   "1556": "0x31",
+   "1555": "0x30",
+   "1554": "0x2f",
+   "1553": "0x2e",
+   "1552": "0x2d",
+   "1551": "0x2c"
+  },
+  "angle_leaf": [
+   "0x1ad",
+   "0x59cb2a8"
+  ],
+  "donor_rows": {
+   "1556": "0x596e5d0",
+   "1555": "0x596e518",
+   "1554": "0x596e460",
+   "1553": "0x596e3a8",
+   "1552": "0x596e2f0",
+   "1551": "0x596e238"
+  },
+  "donor_group": "0x1a2",
+  "donor_setting": "0x63f",
+  "donor_events": {
+   "leaf": "0x413",
+   "at": "0x59f99c0",
+   "events": [
+    "0x21600a6",
+    "0x21600a7"
+   ],
+   "menu_id": "0x408"
+  },
+  "vfn": {
+   "leaf_of_group": "0x2",
+   "pick": "0x8",
+   "enter": "0xc",
+   "key_screen": "0x22",
+   "row_shown": "0x35",
+   "key_disabled": "0x49",
+   "grey": "0x4a",
+   "page_list": "0x5c",
+   "press_event": "0x88",
+   "event_menu_id": "0x8c",
+   "column": "0x9c",
+   "alias_check": "0xe0",
+   "ckey_list": "0xfc",
+   "ckey_check": "0x100",
+   "fn_list": "0xfe",
+   "fn_check": "0x103",
+   "availability": "0x162"
+  },
+  "ckey": {
+   "table": "0x4048738",
+   "item_bytes": "0x110",
+   "group_bytes": "0x1dcc",
+   "list_builder_slot": "0xfc",
+   "item_check_slot": "0x100",
+   "display_option": {
+    "at": "0x40c3610",
+    "menu_group": "0x39",
+    "count_at": "0x40c3618",
+    "count": "0x5",
+    "free_slot": "0x40c3b6c",
+    "copy_key_types_of": "0x40c394c",
+    "items": [
+     "0x573",
+     "0x574",
+     "0x575",
+     "0x41f",
+     "0x576"
+    ]
+   },
+   "key_types": {
+    "stills": [
+     "0x8",
+     "0x9",
+     "0xd"
+    ],
+    "movie": [
+     "0xe",
+     "0xf",
+     "0x13"
+    ]
+   },
+   "item_map_array": "0x4001bd0",
+   "dsq_data_index": "0x421"
+  },
+  "screens": {
+   "table": "0x4facde0",
+   "key_selector": "0xd4",
+   "menu_page": "0x2e1",
+   "dsq_leaf_key_screen": "0x4bb"
+  },
+  "libobj": {
+   "sys_getInstance": "0x174f7c",
+   "impl_pointer": "0x2ec9a8",
+   "text_maker": "0x1245a0"
+  },
+  "functions": {
+   "lock_ctor": "0x31a6c80",
+   "lock_dtor": "0x31a688c",
+   "notify": "0x2875e30",
+   "system_mode": "0x2be6b60",
+   "group_of": "0x1eaf17c",
+   "dsq_record": "0x2bf477c",
+   "angle_record": "0x2bf0a70",
+   "vdf_layout_wrapper": "0x385b90c",
+   "dlsym_plt": "0x1991230"
+  },
+  "cpapp": {
+   "fit_fn": "0x1f9e98",
+   "SS_shortcut": "0x1f9e9c",
+   "SF_t1": "0x1f9f00",
+   "line_A": "0x1f9eec",
+   "ratio_fn": "0x1fa328",
+   "SJ_word": "0x1fa33c",
+   "SJ_byte": "0x1fa33f",
+   "SJ_on_byte": "0x18",
+   "SK_words": [
+    "0x1fa36c",
+    "0x1fa370",
+    "0x1fa374"
+   ],
+   "SK_instructions": [
+    "0x1fa36e",
+    "0x1fa372"
+   ],
+   "line_B": [
+    "0x1fa35c",
+    "0x1fa360"
+   ],
+   "frame_tables": [
+    "0xf796d4",
+    "0xf7974c",
+    "0xf797c4"
+   ],
+   "frame_entry5": [
+    "0xf796fc",
+    "0xf79774",
+    "0xf797ec"
+   ],
+   "frame_entry8": [
+    "0xf79714",
+    "0xf7978c",
+    "0xf79804"
+   ],
+   "native_desqueeze": {
+    "calculator": "0x1fa0c0",
+    "on_check": "0x73518c",
+    "layout": "0x1fa42c",
+    "note": "with De-Squeeze Display on (code != 0) the layout takes the calculator instead of the ratio function: the block keeps Sony's own setting 0x7ef at 0 (Off)"
+   }
+  }
+ }
+}

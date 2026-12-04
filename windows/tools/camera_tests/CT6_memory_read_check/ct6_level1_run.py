@@ -23,9 +23,23 @@ or --level 3 for the level 3 build (level 1 plus twelve read-only transfers from
 buffers after an XAVC S-I HD recording), each span saved on its own as span_<n>_<block>_<address>.bin.
 --level 32 WRITES DRAM on the main processor: the hand-off fixture of --design (fixture_si_v1) into picture slot 0 of the S-I HD mode-2 buffer,
 only if slot 1 already holds the front end's picture (vcd12_ho5_v1/ho2_v1 in force and the S-I HD channel run once). Nothing else is written.
+--level 40 WRITES DRAM AND STARTS A TASK on the main processor (2026-11-29, modding/BAYER_PRODUCER.md): the per-frame producer of --design
+(prodsi_v1), which rewrites picture slot 0 of the S-I HD mode-2 buffer with a new test picture every frame the front end writes, only if slot 1
+holds the front end's picture and no other producer is alive. It ends itself (30 min at most) or with a cold boot. --level 31 --design
+cddump_prod_v1 reads its log back (read-only); camera_tests/CT6_memory_read_check/bayer_prod.py log <session> decodes it.
 --level 33 is read-only: 16 transfers from coprocessor memory, the tone-curve state (the picture-quality module's variables with the computed
 curves of its four contexts, the curve pointer table, the S-Log2 and S-Log3 source tables, the settings block; F1043, modding/TONE12_TEST.md).
 build/tone_state.py decodes it: which source table each computed curve equals, and whether the tables in memory are the firmware file's.
+--level 34 is read-only: 21 transfers from coprocessor memory, the spatial noise-reduction state (the run-time tuning tables, the picture
+calculation's flags, inputs and two output buffers, the setter arrays, the temporal override; F1053, request 79, modding/NR_TEST.md).
+build/nrs_state.py decodes it: the switch, the gain and table row in use, the register words, and every table's value at that gain.
+--level 35 is read-only: 120 transfers from coprocessor memory, the display state (the memory its display driver, display framework and
+InfraBB video code address directly; F1067, modding/TONE12_TEST.md). Two reads, with Gamma Display Assist off and on, are compared by
+camera_tests/CT6_memory_read_check/disp_compare.py to find what follows the setting.
+--level 39 is read-only: 17 transfers from coprocessor memory, the MBL state (the second movie noise-reduction stage: its CCNR / YKNR /
+box / KKNR / CP tables, the on/off byte of each box, the debug flags and the job's debug copies, the face slots, the movie settings;
+F1214, request 90, modding/NR_TEST.md). build/mbl_state.py decodes it: on/off by box, the boxes the selector can give, Soft Skin and
+Clarity, whether debug flag 0x1e is on, and (when it is) the live box, class, gain and block.
 --level 10 is read-only: 64 transfers from coprocessor memory, its kprint log (0xe0000, 128 KB, kept across a restart without power loss)
 and its boot-time log (0xc0000, 128 KB), saved as cp_kprint.bin and cp_boottime.bin in the private session folder.
 --level 12 is read-only: about 90 transfers from coprocessor memory, the state of its memory manager (reference/dmm_memory_manager.md): the page of
@@ -49,6 +63,13 @@ own process has it mapped. Each site is reported as stock, target or other; the 
 each write checked against the kernel's own view) and in libmpr.so in the camera's own process (through /proc/self/mem). --level 20 puts the stock
 bytes back. Nothing is written unless every guard is as in the file and every site holds one of the two sets of bytes; on a failure everything the
 run wrote is put back. A cold boot also undoes it.
+--level 36 is read-only and touches the main processor only: what each site of a menu design holds now in the camera's own process (im.elf),
+read through /proc/self/mem: --design dsqmenu_v2 (appFw.so: option rows, the De-Squeeze Display leaf, five relocated pointers, one std::map value,
+the code block if one is in place) or dsqlabel_v1 (one English text record). The verdict is READY, APPLIED, PARTLY APPLIED or NOT READY.
+--level 37 WRITES MAIN-PROCESSOR MEMORY (modding/DSQMENU_V2.md): those sites, through /proc/self/mem; for dsqmenu_v2 it first maps the code block
+(read+execute, plus a read+write data page) in im.elf. --level 38 puts the stock bytes back (the block stays mapped, unused). Nothing is written unless
+every guard is as in the file and every site holds one of the two sets of bytes; on a failure everything the run wrote is put back. A cold boot (battery
+out) also undoes it; the power switch does not.
 --level 8 is read-only: level 7, then what each of the 14 sites holds and five pieces of the coprocessor's working state.
 --level 7 is read-only: it follows three pointers in coprocessor memory and copies out the stored drive-parameter records of two modes.
 --level 4 is different in kind: it WRITES 64 bytes into unused padding in coprocessor memory (0xf31f00), reads them back and writes zeros back.
@@ -114,6 +135,18 @@ LIBS = {1: ("libJit_level1.so", "70b2695e917a19e05ca15f674f1260dab6e19f479bb963a
         # level 33 is read-only: the tone-curve state (the picture-quality module's variables with the four computed curves, the curve pointer
         # table, the S-Log source tables, the settings block; F1043; level 15's code, its own ranges; build/tone_state.py decodes it)
         33: ("libJit_level33.so", "c2b67fa33bc1fdf5e5e56926c5f1b61381711acba24a643a9f6c88754a2af865"),
+        # level 34 is read-only: the spatial noise-reduction state (run-time tuning tables 0x12af000+0x7000, the picture calculation's state,
+        # output buffers, toggle and debug copies, the camera context, the settings block with the setter arrays; F1053, request 79;
+        # level 15's code, its own ranges; build/nrs_state.py decodes it)
+        34: ("libJit_level34.so", "77e5ee9361aee599bc09a13f2e539c85c7486c3f151ec25ba9af4df2d99b0b0e"),
+        # level 35 is read-only: the display state (the memory the display driver, the display framework and the InfraBB video code address
+        # directly, 21 ranges, 491,520 bytes, and the camera core's context; F1067, modding/TONE12_TEST.md; level 15's code, its own
+        # ranges; build/disp_state.py holds the table and compares two reads)
+        35: ("libJit_level35.so", "ea28cd97907790a6ea7941c4e70f3d6eb75e2957990692868611111a3e087c6c"),
+        # level 39 is read-only: the MBL state (the second movie noise-reduction stage's run-time tables 0x12b6000+0x2000 and
+        # 0x149d000+0x5000, the debug flags 0x1296000, the job's debug copies 0x1a4d000+0x3000, face slots, settings, camera context and
+        # core context; F1214, request 90; level 15's code, its own ranges; build/mbl_state.py decodes it)
+        39: ("libJit_level39.so", "b8de6084709b1688ff6756f42aad14be46e3315d2f1c5afca6c7783c1da44baa"),
         # level 22 is read-only, main processor only: the VCD codec's clock word, its window registers and its program area (stage V2)
         22: ("libJit_level22.so", "ae7c5d2018a500ffbc1b157ecba8a6070d0ecb0f2a285d811f6b8bb29091c10d"),
         # level 26 is read-only, main processor only: the VCD program area as plain memory (F780), before any code of ours runs there
@@ -434,6 +467,11 @@ DESIGN_LIBS = {"fhband_v1": {5: ("libJit_level5_fhband_v1.so", "982d2ea9d8916246
                "ogfilesh25_v1": {18: ("libJit_level18_ogfilesh25_v1.so", "b681f18ec93f4be96e6fad8d6c5f8865c3cce285cb9cda50ebb9b3d7aff6f44b"),
                                  19: ("libJit_level19_ogfilesh25_v1.so", "581535d95333ee02e7f5006ae8216192668bbd34f736f0b0cf7b02cc5da15754"),
                                  20: ("libJit_level20_ogfilesh25_v1.so", "df994f5d7fe272a79551391749d491c79e2f5c901f8dbdc72f1488dd3e28b409")},
+               # ogfilesh25m1_v1 (2026-11-28; the owner: two PAL scripts, one with B frames, one without): ogfilesh25_v1 plus #428 PredMode and profile
+               # 101609 MParam 3 -> 1 and libmpr 0x11f4e0 -> mov w0,#0 (HEVC edit-list start 0, every HEVC row: PAL only). 3840x2560 state. Not run.
+               "ogfilesh25m1_v1": {18: ("libJit_level18_ogfilesh25m1_v1.so", "6552ec062d3d47679232ac8e5fc6002c9a87516811ebecefdb11f5ee2d336b3c"),
+                                   19: ("libJit_level19_ogfilesh25m1_v1.so", "183092ad9d2492663452611f85dbe4e2ebe40c8701e97e328ed1dca129d9f0fd"),
+                                   20: ("libJit_level20_ogfilesh25m1_v1.so", "4d5ad53546fc4f1bd614655ffcdfc8c58aad2699760282bb6b766a7452b2ccaf")},
                # ogfile69_v1 (2026-11-20; build/build_og57.py --raster 6912 2880): the same 209 sites for a 6912x2880 picture (2.4:1): rows for the
                # first core 1440, +0x4c 10368, Level 6. The codec's own calculation asks less memory than for 5760x3840. Not run on a camera.
                "ogfile69_v1": {18: ("libJit_level18_ogfile69_v1.so", "15bccab5d034cabaf90b153c1e288193456a57a9dc1d01c774dbc323633dcdc3"),
@@ -540,6 +578,16 @@ DESIGN_LIBS["vcd12_ho2_v1"] = {23: ("libJit_level23_vcd12_ho2_v1.so", "d76a58723
                                24: ("libJit_level24_vcd12_ho2_v1.so", "8b36185044cdb08e975f411bda2722acf21b74bb18c277f5f27c8a275a1a23d0"),
                                25: ("libJit_level25_vcd12_ho2_v1.so", "b2b9241f70ee4d880fdc1a4eeb41fe47627dc0dc76285fdb43b772867ce08389")}
 DESIGN_LIBS["fixture_si_v1"] = {32: ("libJit_level32_fixture_si_v1.so", "a22576f4edd2c8bf5113a4ca21799590cdbc7a012932d3a63a514cb78e6814c5")}
+# the per-frame producer (2026-11-29, modding/BAYER_PRODUCER.md): level 40 starts it (WRITES DRAM, STARTS A TASK), level 31 reads its log back
+DESIGN_LIBS["prodsi_v1"] = {40: ("libJit_level40_prodsi_v1.so", "e413f1c29baefdee491cf5cb79cec3c9b4ae8476ffd7cae7ec75ca92e424a075")}
+DESIGN_LIBS["cddump_prod_v1"] = {31: ("libJit_level31_cddump_prod_v1.so", "3946df2f42c0756a7dc5a7e04042fe99c702cd0812eb2a4f7be72ce1b3835435")}
+# L12 step S2 (2026-11-29, modding/L12_S2_TRANSPORT.md, F1255): the same producer with a synthetic 12-bit linear picture in the fold + guide
+# carrier (build/build_l12_prod.py; picture camera_tests/CT6_memory_read_check/l12_prod.py; its log read back by cddump_prod_v1 as above), and
+# ebccd2si_b24_v1 = ebccd2si_v1's four bytes + Sony's S-I 4K picture budget and level in the S-I HD 23.98p profile (build/build_bd12.py; S2b)
+DESIGN_LIBS["prodl12_v1"] = {40: ("libJit_level40_prodl12_v1.so", "ba3b34b7642de4190890e54ae4dcd61fbba91df7add51a6326b882a2b3ae23d8")}
+DESIGN_LIBS["ebccd2si_b24_v1"] = {18: ("libJit_level18_ebccd2si_b24_v1.so", "d3c674c75fa9d03d322de7ab3802166fa23f567fd89a5183f006487b0fdf3f57"),
+                                  19: ("libJit_level19_ebccd2si_b24_v1.so", "73aa698d65195140c958247871e89fceaafb60402f5aa188c9e91c9db87291c5"),
+                                  20: ("libJit_level20_ebccd2si_b24_v1.so", "33caf24cde41627d2760cb164634e6c84679f97c3f9ff5e18ee5ae628affeb4e")}
 DESIGN_LIBS["hello_v6"] = {27: ("libJit_level27_hello_v6.so", "ed813ee9e80b34684cc21dd8ca1e52029c682e191546c20fa04669ae20a1a7bf")}   # the first codec hardware job (V5 step 4c)
 DESIGN_LIBS["hello_v5"] = {27: ("libJit_level27_hello_v5.so", "e5a3f356bb4a10fee48537fb3c9bd95acf1d9dabcf045a4d2b22379a19274f69")}   # a read-only look at the codec block registers (V5 step 3)
 DESIGN_LIBS["hello_v4"] = {27: ("libJit_level27_hello_v4.so", "cef5863220798234df1e5f140930c1443cc360e429bbf003ddff534dc8147d48")}   # the codec CPUs' DRAM bandwidth (V5 step 2)
@@ -558,6 +606,108 @@ DESIGN_LIBS["nrsgate_v1"] = {16: ("libJit_level16_nrsgate_v1.so", "95d73dbf5be15
 # Replaces nrsgate_v1 behind open_gate_apply.py --spatial. 1 word, 1 guard. Not run.
 DESIGN_LIBS["nrsoff_v1"] = {16: ("libJit_level16_nrsoff_v1.so", "5ff2dc8e4988f00c9bf52b0d89416535705616c4506d6201a25ff9c4a608e199"),
                             17: ("libJit_level17_nrsoff_v1.so", "16d02878efff93f5a3f81dc36d521f9241e7b92a59318dc617326c5a455d641b")}
+# finecurve_v1 (2026-11-27, F1059, modding/TONE12_TEST.md stage 3, build/build_tone_words.py): the S-Log3 tone-curve source table the camera
+# uses in S-Log3 movie mode at ISO 800 (table 31, variant 6, 0xcb4cf0) becomes a window curve, four times steeper over the top of the range:
+# its 129 outputs and its maximum / minimum words. 131 words, 5 guards. Not run.
+DESIGN_LIBS["finecurve_v1"] = {16: ("libJit_level16_finecurve_v1.so", "131c8a1a1f654caa7226386f31b9da755c98416ec78e7ee177c16082b590acc4"),
+                               17: ("libJit_level17_finecurve_v1.so", "fadf6f6ccbc475e08ef75b9862c368d3658487ce769b7b17fa1185812e24e916")}
+# finecurve12_v1 (2026-11-27, after F1061): the same table with the window placed for vcd12_v5's 12-bit stream: fine code = 4 x S-Log3 code
+# - 1536 for S-Log3 codes 400 to 634, so the 12-bit file holds the 12-bit S-Log3 code itself. 131 words, 5 guards. Not run.
+DESIGN_LIBS["finecurve12_v1"] = {16: ("libJit_level16_finecurve12_v1.so", "d4edbf82283280ee8da4a8dc8f4f8d787cc756453331e7294605c32d6aa527fb"),
+                                 17: ("libJit_level17_finecurve12_v1.so", "e477c81424af0589d4b58352764a7d4d4dd0619e3c2f792063cf1bf7cdc08bd4")}
+# log12s_v1 (2026-11-27, after the S-I 4K run): the same table as a full-range S-shaped curve for the 12-bit stream: half of S-Log3's slope
+# below S-Log3 code 402, four times from 402 to 524, about four fifths above; nothing clipped. 131 words, 5 guards. Not run.
+DESIGN_LIBS["log12s_v1"] = {16: ("libJit_level16_log12s_v1.so", "db3e80e7bf039e7d3360e375bf91702d0d7020adef64589064f1eb35f070fcc5"),
+                            17: ("libJit_level17_log12s_v1.so", "efa2ae3639324e2f5abd8c620be9ea6f1b433390e96a7b23466aa03931e497f1")}
+# disp12_log12s_v1, disp12_fc12_v1 (2026-11-27, request 84's result, build/build_disp12.py): the display parameter block's table code 2
+# (Gamma Display Assist's table, output 0) becomes the assist-off set with the 12-bit curve undone, so that the assist shows a normal
+# S-Log3 picture while log12s_v1 / finecurve12_v1 is recorded. 89 words, 26 guards each; made from this camera's own block. Not run.
+DESIGN_LIBS["disp12_log12s_v1"] = {16: ("libJit_level16_disp12_log12s_v1.so", "50df64da9e06b2a7c9805224a6e9a576d11b73a9b5d18049eca42e63f6c1b83e"),
+                                   17: ("libJit_level17_disp12_log12s_v1.so", "573b43c8542485e81809a68fd8da449a4c5dd666009c609deca042cd19679aae")}
+DESIGN_LIBS["disp12_fc12_v1"] = {16: ("libJit_level16_disp12_fc12_v1.so", "72ece67287ed7c07ad5a89469ae75f22e6a86679582afa08d26252ada771e53f"),
+                                 17: ("libJit_level17_disp12_fc12_v1.so", "08286f2ed174a633f5ba8dba4aba4de3040f4c2bade053d439e2ad1f10182541")}
+# disp12_log12s_v2, disp12_fc12_v2 (2026-11-27, after request 85's first run): the same 89 words. The camera refused v1 at its guard on
+# the block's last 14 bytes ('the bytes at 0x01c6a04c are not as expected'): those are run-time values that differ between the state
+# the block was read in (dial on MOVIE) and the state it is written in (dial on STILLS). v2 guards stored data only: the assist-off
+# curves, which the camera accepted in that run, and the neighbours of the sites. 23 guards. Not run.
+DESIGN_LIBS["disp12_log12s_v2"] = {16: ("libJit_level16_disp12_log12s_v2.so", "629d12056303b31dd82c96feac59f886af020cb640623175e1228e5d3ff8b4a5"),
+                                   17: ("libJit_level17_disp12_log12s_v2.so", "75d5e66fb257a378fbee88783f3f95bc1398e52b71e1b4a504e16976c076e374")}
+DESIGN_LIBS["disp12_fc12_v2"] = {16: ("libJit_level16_disp12_fc12_v2.so", "8c0292814fb5fbb46cc184823655291a144203ea1cfe1c01b0d1a5401b74e98e"),
+                                 17: ("libJit_level17_disp12_fc12_v2.so", "e99a024e17430b28a4adc85cb53cdc2bc77ed456fc99c00d226a328da5e5fe63")}
+# log12s_v2 and disp12_log12s_v3 (2026-11-27, after request 85's second run): the full-range curve with its corners and top on the display
+# table's points (recorded codes 228.25, 721.0, 994.75 = display inputs 192, 768, 1088), and the screen table for it. With log12s_v1 the
+# upper corner lay between two display points and the screen showed a band there (the owner: 'some kind of banding in strong highlights';
+# contrast 0.57 to 2.86 times the right one around recorded code 709). 131 words / 5 guards and 89 words / 23 guards. Not run.
+DESIGN_LIBS["log12s_v2"] = {16: ("libJit_level16_log12s_v2.so", "f90f0d928a92f384814ccbdc536807010713477f1c93a547425b9549b8d6314b"),
+                            17: ("libJit_level17_log12s_v2.so", "06cdaa4b655104b195a58dfc4991c6f433ead5ae98676c594b2cb2b4dabb8c3f")}
+DESIGN_LIBS["disp12_log12s_v3"] = {16: ("libJit_level16_disp12_log12s_v3.so", "9ea04de9c8e4edf585a498ae8732af59542d56ec80e489ef849fbc8c7558c415"),
+                                   17: ("libJit_level17_disp12_log12s_v3.so", "d0dc6d818ae1e5e5d72371c427678ea8c44baca2076282896e21bcd1f167613b")}
+# disp12n_log12s_v1, disp12n_fc12_v1 (2026-11-27, MIDNIGHT, after request 86): the NATIVE screen designs. The owner: with the assist on the
+# screen is flat 'but nothing like slog3'; 'can we not use a lut to slog3 for the screen as well and let the screen just display it
+# natively?' So the 12-bit curve is undone in the display's normal path: the assist-off curves of the display parameter block (+0x5522)
+# become themselves with the curve undone, and table code 2's curves Sony's own assist of the same; no record changes. Assist OFF = the
+# normal S-Log3 screen, assist ON = the 709 view. 141 and 144 words, 11 guards. Not run.
+DESIGN_LIBS["disp12n_log12s_v1"] = {16: ("libJit_level16_disp12n_log12s_v1.so", "e8acfcfa3f1d5f3686f86cc71a5abc3c6c4c2a0d478811d430d2a4b989efca62"),
+                                    17: ("libJit_level17_disp12n_log12s_v1.so", "43147f55bd559943335be08bb4c99ea763acbee39d6be4d9f18ff37f4f25d881")}
+DESIGN_LIBS["disp12n_fc12_v1"] = {16: ("libJit_level16_disp12n_fc12_v1.so", "217be30429c005355168d1cb9c7ce62b076d9342b602e039fea32971e2eda62b"),
+                                  17: ("libJit_level17_disp12n_fc12_v1.so", "71892e116a1277cdc4f95cbf1423429bd3c9a6139790362d0543acd1923727ba")}
+# log12sh_v1, disp12n_log12sh_v1 (2026-11-27, MIDNIGHT SHADOWS): an OPTION beside the Midnight default, which stays log12s_v2 (the owner:
+# 'keep the current version as default for Midnight, dont overwrite it with newer ones ... make a Shadows version as an option'). The same
+# kind of full-range curve with the 12-bit zone in the shadows: S-Log3 codes 171.4 to 282.4 (table points 31 and 64, 4.0 to 1.95 stops under
+# 18 % grey), recorded codes 132.44 / 584.13 / 994.75 = display inputs 80 / 608 / 1088; slopes 0.897 below, 4.07 inside, 0.675 above. And
+# its native screen design. 131 words / 5 guards and 144 words / 11 guards. Not run.
+DESIGN_LIBS["log12sh_v1"] = {16: ("libJit_level16_log12sh_v1.so", "4b53f3e4404774390b54a98a334210097a980fe9b26cdff83e9c932673c70978"),
+                             17: ("libJit_level17_log12sh_v1.so", "9e48c7d3cd82e04945dbc9354c85f2f2a23ec230b641613c4e9f7440446e332e")}
+DESIGN_LIBS["disp12n_log12sh_v1"] = {16: ("libJit_level16_disp12n_log12sh_v1.so", "df5e6b2bda23dff2176a0315a655a77b8f83dabe91fb9d3120a35086c5f46b09"),
+                                     17: ("libJit_level17_disp12n_log12sh_v1.so", "9659276ce0786505d29f318742bf3b3a6a0173451b41c388e6384643816a4196")}
+# log12w_v1, disp12n_log12w_v1 (2026-11-27, MIDNIGHT WIDE): a second OPTION beside the Midnight default (which stays log12s_v2). After the
+# owner's stock-gamma test (F1146: a contrasty gamma spends about twice S-Log3's codes per stop over four stops) and their 'Yes, build it' to
+# the same shape on the S-Log3 table with the highlights kept. A wide band at 2.27 times stock: S-Log3 codes 203.3 to 492.5 (table points 41
+# and 87, 3.31 stops under to 0.96 over 18 % grey), recorded codes 146.125 / 803.125 / 994.75 = display inputs 96 / 864 / 1088; slopes 0.759
+# below, 2.272 inside, 0.481 above. And its native screen design. 131 words / 5 guards and 144 words / 11 guards. Not run.
+DESIGN_LIBS["log12w_v1"] = {16: ("libJit_level16_log12w_v1.so", "83575d54f648d093bca9581bfb0569bc9e76755cc3d5ea9ecd56af620db19fab"),
+                            17: ("libJit_level17_log12w_v1.so", "44642dd983f7e9a314623d6ec0a4f137925ff77be079d8504005143ba50337db")}
+DESIGN_LIBS["disp12n_log12w_v1"] = {16: ("libJit_level16_disp12n_log12w_v1.so", "9ba98dd3f572997b00c12287433169901033b374466659c57fb34e7ae84e1f85"),
+                                    17: ("libJit_level17_disp12n_log12w_v1.so", "01be9e74b9c883ad23a63ac5d547f4c3a26c5974fc8b14c597a1f3314d53fd4e")}
+# dsqmenu_v2 and dsqlabel_v1 (2026-11-27, build/build_dsqmenu_v2.py, F1211, modding/DSQMENU_V2.md): Sony's De-Squeeze Display item as our own
+# rear-screen preview setting (3:2 / 2:1 / 2.25:1 / 2.39:1, movie only), and its optional English label '2.25:1'. Level 36 checks (read-only),
+# 37 applies, 38 puts back; everything in im.elf through /proc/self/mem (helper/emu_pb.py).
+# 2026-11-28: rebuilt with the dsqmenu_v3 helper (a list of tree values, label slots, the first segment put back last to first); the builds that ran
+# on the camera on 2026-11-27 (request 91) were 36 b1beaeac, 37 738b0bd6, 38 6da3f727 (dsqmenu_v2) and 37 0f15b74f (dsqlabel_v1).
+DESIGN_LIBS["dsqmenu_v2"] = {36: ("libJit_level36_dsqmenu_v2.so", "a82cd5129d8f5acea5870203a715fa81ccd454f86e7dd86f250f615f429ab751"),
+                             37: ("libJit_level37_dsqmenu_v2.so", "71d8750e8c83a6195299d09ad78347dcf0f834c95468b62e9c5b469c8fd10e8d"),
+                             38: ("libJit_level38_dsqmenu_v2.so", "cacbce6d02f8b96b5cbb28547d2de7cc31f69d0683fc5c08691d166bbc129be5")}
+DESIGN_LIBS["dsqlabel_v1"] = {36: ("libJit_level36_dsqlabel_v1.so", "9bda5eb109f51da33f87518d0a66e9511544a590ad84ff215cf3a3ee061fbdfb"),
+                              37: ("libJit_level37_dsqlabel_v1.so", "41d93c8b365cc86a141e7ce96473131c5fb12ec92d49d28bce6bafeea9ec56c1"),
+                              38: ("libJit_level38_dsqlabel_v1.so", "9009a7c3a9e2f45f4ae644b41535806a04b651b6191d7bf02aea1e536d2e8961")}
+# dsqmenu_v3 (2026-11-28, build/build_dsqmenu_v3.py, F1218-F1220, modding/DSQMENU_V3.md): dsqmenu_v2 plus the four per-choice inhibit slots
+# (choices selectable), the label '2.25:1' as a runtime text record the block makes (two label slots), and the item in the movie custom-key
+# lists (table entry, borrowed key events, two event-tree values). Supersedes dsqmenu_v2 and dsqlabel_v1.
+DESIGN_LIBS["dsqmenu_v3"] = {36: ("libJit_level36_dsqmenu_v3.so", "8daca9794d7ee345a5fa20d680e0da06bed524def7f1b20ae6a10c4baf1a860c"),
+                             37: ("libJit_level37_dsqmenu_v3.so", "ab5849eac30db27065c4c0d5a25911d9be1a52177dd91574ca82f8c0e51a53ee"),
+                             38: ("libJit_level38_dsqmenu_v3.so", "41bff60a9c1ac58199f00b4dc8990efb502e4cc840e75a1aae5a2cee28736a7a")}
+# dsqmenu_v4 (2026-11-28, build/build_dsqmenu_v4.py, F1223, modding/DSQMENU_V4.md): dsqmenu_v3 with the key screen fixed (+0x24 = 0xd4, F1223) and
+# three more choices for an anamorphic lens turned 90 degrees (pillarbox, fit 2; borrowed Angle options 1645-1643). Supersedes dsqmenu_v3.
+DESIGN_LIBS["dsqmenu_v4"] = {36: ("libJit_level36_dsqmenu_v4.so", "471f527886d12e79b55a9275af580a0ba5666053a52c20e8edb3ba771ffd27fd"),
+                             37: ("libJit_level37_dsqmenu_v4.so", "2420824d66e855a297d8712edcb7e61f86a782f62d9005a40fc737fe26feead5"),
+                             38: ("libJit_level38_dsqmenu_v4.so", "d72db2c8ee1b254a6f50cb43cf3e5eaef55e857ad0d397179763475647b32191")}
+# dsqmenu_v5 (2026-11-28, build/build_dsqmenu_v5.py, F1236, modding/DSQMENU_V5.md): dsqmenu_v4 (works, F1225) with shorter turned-lens labels
+# "1.33V" / "1.5V" / "1.6V" that fit the custom key's selector column (F1235); the same sites; block magic 'DSQ5'. Supersedes dsqmenu_v4.
+DESIGN_LIBS["dsqmenu_v5"] = {36: ("libJit_level36_dsqmenu_v5.so", "5497d99c80c054d28371244fb9490feb8fbf8b0bf83d6292820652f044795070"),
+                             37: ("libJit_level37_dsqmenu_v5.so", "f9dd42ef433700dbbe78151f0deb513418cd6a771be6fdd124d369de92661dbf"),
+                             38: ("libJit_level38_dsqmenu_v5.so", "d98c03b06e962eb5b57e81d948229f45b7039e0e268811584542463b3d0f4538")}
+# dsqmenu_v6 (2026-11-29, build/build_dsqmenu_v6.py, modding/DSQMENU_V6.md; the owner: "add 1.7x (2.55:1) for horizontal and vertical desqueeze"):
+# dsqmenu_v5 plus 2.55:1 (a 1.7x lens, letterbox, n/d 20/51) and 1.7V (a 1.7x lens turned 90 degrees, pillarbox 15:17, n/d 17/15); nine choices,
+# borrowed Angle rows 1646..1641; block magic 'DSQ6'. Supersedes dsqmenu_v5.
+DESIGN_LIBS["dsqmenu_v6"] = {36: ("libJit_level36_dsqmenu_v6.so", "4417d10a680ad317ebac6014109ee37e92364ca49a9d3a80f601ed58b2a38687"),
+                             37: ("libJit_level37_dsqmenu_v6.so", "f381c169bd0893c7d5a69980dccb55122f2f69211aef516d20abf03e2a997634"),
+                             38: ("libJit_level38_dsqmenu_v6.so", "01960d26f6700014dedb16f3a142562c2c089d66e30d18f9d5531cc7f95dfb19")}
+# dsqmenu_v7 (2026-11-29, build/build_dsqmenu_v7.py, modding/DSQMENU_V7.md; the owner: "allow it to work stills mode as well"): dsqmenu_v6's
+# nine choices in movie AND on stills (one setting, both previews; the stills lines of the coprocessor's layout for a 3:2 picture), and on a
+# stills custom key too; block magic 'DSQ7'. Supersedes dsqmenu_v6.
+DESIGN_LIBS["dsqmenu_v7"] = {36: ("libJit_level36_dsqmenu_v7.so", "7963e1ac4afd7972bd2b4ef943241d43a95664bc56315fac4ff5b4c9da20bcc1"),
+                             37: ("libJit_level37_dsqmenu_v7.so", "9039edd9c097095c0af505e417f7e3340f523f112f761e35d767a0c94d7f7367"),
+                             38: ("libJit_level38_dsqmenu_v7.so", "225d4951555564bfd8a0394882bcdfb59ca02c2654ca7bbd3d98490f19b5f04a")}
 LEVEL = 1
 LIB = HERE / "helper" / LIBS[1][0]
 LIB_SHA256 = LIBS[1][1]
@@ -604,6 +754,8 @@ GUARDS = []                                        # the guard of the current se
 # the service partition, which is flash: it is still there after a cold boot, and every later step, having another library, refused to go on
 # (an FX3 tester, 2026-11-26). A file whose hash is listed here is deleted and the run goes on. Empty (this script by itself): nothing changes.
 KNOWN_LIBS = {}
+# How a stopped run says to name a file that is none of the kit's (the FX3 kit's wording; c2_level_run sets its own).
+REMOVE_HINT = "run the read-only check with --remove-library and that SHA-256"
 
 
 class Guard(c.ServiceGuard):
@@ -787,6 +939,26 @@ def check_result(data):
         done = bool(verdict) and verdict.startswith("WRITTEN: picture slot 0 holds the fixture")
         facts["level32"] = {"looks": looks, "writes": writes, "verdict": verdict, "done": done,
                             "refused": [] if done else [verdict or "no verdict line"]}
+    if LEVEL == 40:
+        part = data.split(b"== level 40:", 1)[1] if b"== level 40:" in data else b""
+        looks = {}
+        for m in re.finditer(rb"^(guard: slot 1 [YC] head|before: slot 0 [YC] head) phys (0x[0-9a-f]{16}) (\d+) bytes: "
+                             rb"(?:(\d+) samples, spare bits set in (\d+), (\d+) distinct values|(!! mmap failed))$", part, re.M):
+            looks[m.group(1).decode()] = ({"phys": m.group(2).decode(), "samples": int(m.group(4)), "spare_set": int(m.group(5)), "distinct": int(m.group(6))}
+                                          if m.group(4) else {"phys": m.group(2).decode(), "error": "mmap failed"})
+        lh = re.search(rb"^log head phys (0x[0-9a-f]{16}): (.*)$", part, re.M)
+        task = re.search(rb"^producer task (\d+) started \(clone flags 0x500, run (0x[0-9a-f]{16})\)$", part, re.M)
+        st = re.search(rb"^after (\d+) ms the log says: state ([A-Z ]+), task (-?\d+), base image (\d+) us, first whole picture (\d+) us, bytes (\d+), "
+                       rb"reason (\d+), signal (\d+)$", part, re.M)
+        v = re.search(rb"^== level 40 verdict: (.*)$", part, re.M)
+        verdict = v.group(1).decode("latin1") if v else None
+        started = bool(verdict) and verdict.startswith("STARTED: the producer runs")
+        facts["level40"] = {"looks": looks, "log_head": lh.group(2).decode("latin1") if lh else None,
+                            "mapped": b"the log read-write: yes\n" in part, "code_ok": b"code image written and read back: as built\n" in part,
+                            "task": int(task.group(1)) if task else None, "run": task.group(2).decode() if task else None,
+                            "state": ({"waited_ms": int(st.group(1)), "state": st.group(2).decode().strip(), "task": int(st.group(3)), "init_us": int(st.group(4)),
+                                       "first_write_us": int(st.group(5)), "bytes": int(st.group(6)), "reason": int(st.group(7)), "signal": int(st.group(8))} if st else None),
+                            "verdict": verdict, "started": started, "done": started, "refused": [] if started else [verdict or "no verdict line"]}
     if LEVEL == 10:
         logs = {}
         for name in (b"kprint", b"boottime"):
@@ -877,6 +1049,48 @@ def check_result(data):
                                                        "external_table_words", "colour_matrix")},
                             "contexts": {k: {f: v[f] for f in v if f not in ("outputs", "inputs")} for k, v in (dec.get("contexts") or {}).items()},
                             "decode_problems": dec.get("problems"), "report": tone_state.report(dec).split("\n")}
+        facts["_out_ranges"], facts["_out_decoded"] = ranges, dec
+    if LEVEL == 34:
+        sys.path.insert(0, str(HERE.parent.parent / "build"))
+        import nrs_state
+        ranges = nrs_state.parse_result(data)
+        part = data.split(b"== level 34:", 1)[1] if b"== level 34:" in data else b""
+        dec = nrs_state.decode(ranges)
+        facts["level34"] = {"complete": b"\nlevel 34 complete\n" in data, "released": data.count(b"\nbuffer released\n"),
+                            "problems": [m.decode() for m in re.findall(rb"^!! .*$", re.sub(rb"== cp range \w+ at 0x[0-9a-f]{8} raw (\d+) bytes follow\n(?s:.*?)\n== cp range end\n", b"", part), re.M)],
+                            "ranges": {n: {"address": "0x%08x" % a, "bytes": len(b), "sha256": c.sha256(b)} for n, (a, b) in ranges.items()},
+                            **{k: dec.get(k) for k in ("drive_mode_id", "output_size", "spatial_switch", "developer_flags", "temporal_override_0x143ca55",
+                                                       "aux", "last_computed_buffer", "apply_uses_buffer", "tables_loaded", "tables_sha256",
+                                                       "thresholds_of_row", "debug_copies_present")},
+                            "buffers": [{k: v for k, v in b.items() if k != "block_hex"} for b in dec.get("buffers", [])],
+                            "decode_problems": dec.get("problems"), "report": nrs_state.report(dec).split("\n")}
+        facts["_out_ranges"], facts["_out_decoded"] = ranges, dec
+    if LEVEL == 35:
+        sys.path.insert(0, str(HERE.parent.parent / "build"))
+        import disp_state
+        ranges = disp_state.parse_result(data)
+        part = data.split(b"== level 35:", 1)[1] if b"== level 35:" in data else b""
+        dec = disp_state.decode(ranges)
+        facts["level35"] = {"complete": b"\nlevel 35 complete\n" in data, "released": data.count(b"\nbuffer released\n"),
+                            "problems": [m.decode() for m in re.findall(rb"^!! .*$", re.sub(rb"== cp range \w+ at 0x[0-9a-f]{8} raw (\d+) bytes follow\n(?s:.*?)\n== cp range end\n", b"", part), re.M)],
+                            "ranges": {n: {"address": "0x%08x" % a, "bytes": len(b), "sha256": c.sha256(b)} for n, (a, b) in ranges.items()},
+                            **{k: dec.get(k) for k in ("drive_mode_id", "output_size", "bytes", "all_zero_ranges")},
+                            "decode_problems": dec.get("problems"), "report": disp_state.report(dec).split("\n")}
+        facts["_out_ranges"], facts["_out_decoded"] = ranges, dec
+    if LEVEL == 39:
+        sys.path.insert(0, str(HERE.parent.parent / "build"))
+        import mbl_state
+        ranges = mbl_state.parse_result(data)
+        part = data.split(b"== level 39:", 1)[1] if b"== level 39:" in data else b""
+        dec = mbl_state.decode(ranges)
+        facts["level39"] = {"complete": b"\nlevel 39 complete\n" in data, "released": data.count(b"\nbuffer released\n"),
+                            "problems": [m.decode() for m in re.findall(rb"^!! .*$", re.sub(rb"== cp range \w+ at 0x[0-9a-f]{8} raw (\d+) bytes follow\n(?s:.*?)\n== cp range end\n", b"", part), re.M)],
+                            "ranges": {n: {"address": "0x%08x" % a, "bytes": len(b), "sha256": c.sha256(b)} for n, (a, b) in ranges.items()},
+                            **{k: dec.get(k) for k in ("drive_mode_id", "output_size", "bytes", "settings_block", "soft_skin_effect", "clarity", "mode_id",
+                                                       "debug_flag_0x1e_on", "debug_copies_present", "tables_loaded", "tables_sha256", "on_off_by_box",
+                                                       "boxes_selector_a_can_give", "box_selector_b_flag_0x149e8f8", "all_zero_ranges")},
+                            "live": {k: v for k, v in (dec.get("live") or {}).items() if k != "block_copy_hex"},
+                            "decode_problems": dec.get("problems"), "report": mbl_state.report(dec).split("\n")}
         facts["_out_ranges"], facts["_out_decoded"] = ranges, dec
     if LEVEL in (13, 14):
         head = re.search(rb"^== level 1[34]: (apply|put back) the four memory-manager words of (\S+)$", data, re.M)
@@ -1101,6 +1315,42 @@ def check_result(data):
                             "libmpr_mapping": {"start": where.group(1).decode(), "end": where.group(2).decode(), "permissions": where.group(3).decode()} if where else None,
                             "not_stock": [b" ".join(l).decode() for l in lines if l[5] in (b"DIFFERS", b"TARGET", b"OTHER")],
                             "problems": [m.decode().strip() for m in re.findall(rb"^.*!! .*$", part, re.M)]}
+    if LEVEL in (36, 37, 38):
+        head = re.search(rb"^== level (?:36|37|38): (check \(read-only\)|apply|put back) the sites of (\S+) in (\S+)$", data, re.M)
+        part = data[head.start():] if head else b""
+        ents = re.findall(rb"^  (seg0|data) (site|guard) (0x[0-9a-f]+) (\d+) (SAME|DIFFERS|STOCK|TARGET|OTHER) ([0-9a-f]*)$", part, re.M)
+        ptrs = re.findall(rb"^  ptr (0x[0-9a-f]+) (0x[0-9a-f]+) (STOCK|TARGET \(the block\)|OTHER)$", part, re.M)
+        trees = re.findall(rb"^  tree (0x[0-9a-f]+) key (\d+) node (0x[0-9a-f]+) value (-?\d+) (STOCK|TARGET|OTHER)$", part, re.M)
+        labels = re.findall(rb"^  seg0 label (0x[0-9a-f]+) (\d+) (FILE|RUNTIME|OTHER) ([0-9a-f]*)$", part, re.M)
+        blk = re.search(rb"^block (?:in place|made) at (0x[0-9a-f]+)(?:, data (0x[0-9a-f]+): staged (\d+) gets (\d+) commits (\d+) last (\d+)"
+                        rb"(?: label (\d+) id (0x[0-9a-f]+))?)?", part, re.M)
+        where = re.search(rb"^(\S+) mapped at (0x[0-9a-f]+)-(0x[0-9a-f]+) (\S+)$", part, re.M)
+        verdict = re.search(rb"^== level 36 verdict: (READY|APPLIED|PARTLY APPLIED|NOT READY): ", part, re.M)
+        tally = lambda kind: {w.lower(): sum(1 for e in ents if e[1] == kind and e[4] == w.encode()) for w in (("STOCK", "TARGET", "OTHER") if kind == b"site" else ("SAME", "DIFFERS"))}
+        facts["level3638"] = {"verb": head.group(1).decode() if head else None, "design": head.group(2).decode() if head else None,
+                              "library": head.group(3).decode() if head else None,
+                              "mapping": {"start": where.group(2).decode(), "end": where.group(3).decode(), "permissions": where.group(4).decode()} if where else None,
+                              "sites": tally(b"site"), "guards": tally(b"guard"),
+                              "pointers": {w: sum(1 for q in ptrs if q[2].startswith(w.upper().encode())) for w in ("stock", "target", "other")},
+                              "trees": [{"container": c.decode(), "key": int(k), "node": n.decode(), "value": int(v), "state": s.decode()} for c, k, n, v, s in trees],
+                              "labels": {w.lower(): sum(1 for q in labels if q[2] == w.encode()) for w in ("FILE", "RUNTIME", "OTHER")},
+                              "block": ({"at": blk.group(1).decode(), "data": blk.group(2).decode() if blk.group(2) else None,
+                                         "counters": [int(blk.group(k)) for k in (3, 4, 5, 6)] if blk.group(2) else None,
+                                         "label": int(blk.group(7)) if blk.group(7) else None, "label_id": blk.group(8).decode() if blk.group(8) else None}
+                                        if blk else None),
+                              "block_made": b"\nblock made at " in part,
+                              "verdict": verdict.group(1).decode() if verdict else None,
+                              "checks_passed": b"\nchecks passed: every guard is as in the file, " in part,
+                              "written": len(re.findall(rb"^(?:seg0 site|seg0 label|data site|ptr|tree node) 0x[0-9a-f]+: written and read back$", part, re.M)),
+                              "done": b"\nDONE: every site holds the target bytes (" in part, "nothing_to_do": b"\nNOTHING TO DO: " in part,
+                              "undone": b"\nNOT DONE: a step failed; every site this run touched was put back\n" in part,
+                              "undo_incomplete": b"UNDO INCOMPLETE" in part,
+                              "put_back_by_the_undo": len(re.findall(rb"^undo .*: put back$", part, re.M)),
+                              "refused": [m.decode() for m in re.findall(rb"^(!! .*(?:nothing is written|see the lines above))$", part, re.M)],
+                              "not_stock": [b" ".join(e).decode() for e in ents if e[4] in (b"DIFFERS", b"TARGET", b"OTHER")]
+                                           + [b" ".join(q).decode() for q in ptrs if not q[2].startswith(b"STOCK")]
+                                           + ["label " + b" ".join(q).decode() for q in labels if q[2] != b"FILE"],
+                              "problems": [m.decode().strip() for m in re.findall(rb"^.*!! .*$", part, re.M)]}
     if LEVEL == 23:
         head = re.search(rb"^== level 23: the codec firmware sites of (\S+), read-only$", data, re.M)
         part = data[head.start():] if head else b""
@@ -1232,8 +1482,8 @@ def body_run(session, camera, lib):
         raise c.StopTest("a libJit.so is already on the service partition (%d bytes, %s). Nothing was written. %s"
                          % (len(data), "it is this script's library from an earlier run" if ours else "it is NOT this script's library",
                             "Use --remove-only." if ours else "It is left alone." if not KNOWN_LIBS else
-                            "It is none of this kit's libraries (SHA-256 %s) and is left alone. To delete it, run the read-only check with --remove-library and that SHA-256."
-                            % c.sha256(data)))
+                            "It is none of this kit's libraries (SHA-256 %s) and is left alone. To delete it, %s."
+                            % (c.sha256(data), REMOVE_HINT)))
     there, old = read(camera, RESULT_PATH)
     if there and CLEAR_SHA and c.sha256(old) == CLEAR_SHA:          # --clear-result: it is a result already saved here; delete it and go on
         session.say("An earlier result is on the RAM disk and is the one already saved here (%d bytes). Deleting it." % len(old))
@@ -1301,6 +1551,18 @@ def body_run(session, camera, lib):
                     % (len(f["log_entries"]), " (" + "; ".join(f["log_folder_error"]) + ")" if f["log_folder_error"] else "", f["klog_bytes"], f["klog_nonzero"],
                        "; reported: " + "; ".join(f["klog_problems"]) if f["klog_problems"] else ""))
         session.say("  /log entries: %s" % ", ".join(f["log_entries"][:64]))
+    if LEVEL == 40:
+        f = facts["level40"]
+        session.say("Level 40 (%s): %s" % (DESIGN, f["verdict"] or "MISSING"))
+        for name, lk in f["looks"].items():
+            session.say("  %-22s %s %s" % (name, lk["phys"], ("spare bits set in %d of %d samples, %d distinct values" % (lk["spare_set"], lk["samples"], lk["distinct"]))
+                                           if "samples" in lk else "mmap failed"))
+        session.say("  log head: %s" % f["log_head"])
+        if f["task"]:
+            st = f["state"] or {}
+            session.say("  producer task %d (run %s): state %s after %s ms; base image %s us, first whole picture %s us, %s bytes written"
+                        % (f["task"], f["run"], st.get("state"), st.get("waited_ms"), st.get("init_us"), st.get("first_write_us"), st.get("bytes")))
+            session.say("  It now runs on its own: record in XAVC S-I HD; read its log any time with --level 31 --design cddump_prod_v1 (read-only).")
     if LEVEL == 32:
         f = facts["level32"]
         session.say("Level 32 (%s): %s" % (DESIGN, f["verdict"] or "MISSING"))
@@ -1342,6 +1604,25 @@ def body_run(session, camera, lib):
         session.say("Level 33: %s; %d ranges copied (%s)%s" % ("complete" if f["complete"] else "NOT complete", len(f["ranges"]),
                                                               ", ".join("%s %d bytes" % (n, r["bytes"]) for n, r in f["ranges"].items()),
                                                               "; reported: " + "; ".join(f["problems"]) if f["problems"] else ""))
+        for line in f["report"]:
+            session.say("  " + line)
+    if LEVEL == 34:
+        f = facts["level34"]
+        session.say("Level 34: %s; %d ranges copied (%s)%s" % ("complete" if f["complete"] else "NOT complete", len(f["ranges"]),
+                                                              ", ".join("%s %d bytes" % (n, r["bytes"]) for n, r in f["ranges"].items()),
+                                                              "; reported: " + "; ".join(f["problems"]) if f["problems"] else ""))
+        for line in f["report"]:
+            session.say("  " + line)
+    if LEVEL == 35:
+        f = facts["level35"]
+        session.say("Level 35: %s; %d ranges copied%s" % ("complete" if f["complete"] else "NOT complete", len(f["ranges"]),
+                                                         "; reported: " + "; ".join(f["problems"]) if f["problems"] else ""))
+        for line in f["report"]:
+            session.say("  " + line)
+    if LEVEL == 39:
+        f = facts["level39"]
+        session.say("Level 39: %s; %d ranges copied%s" % ("complete" if f["complete"] else "NOT complete", len(f["ranges"]),
+                                                         "; reported: " + "; ".join(f["problems"]) if f["problems"] else ""))
         for line in f["report"]:
             session.say("  " + line)
     if LEVEL == 21:
@@ -1390,6 +1671,36 @@ def body_run(session, camera, lib):
                        f["as_expected"], f["already"], f["written"], "; reported: " + "; ".join(f["problems"]) if f["problems"] else ""))
         if f["undo_incomplete"]:
             session.say("!! THE UNDO DID NOT COMPLETE: THE CODEC FIRMWARE COPY MAY BE PARTLY CHANGED. Cold boot the camera now (battery out for 10 seconds) before anything else.")
+    if LEVEL in (36, 37, 38):
+        f = facts["level3638"]
+        s_, g_, p_, w = f["sites"], f["guards"], f["pointers"], f["mapping"]
+        if LEVEL == 36:
+            state = "verdict %s" % (f["verdict"] or "MISSING")
+        else:
+            state = ("DONE: every site holds the target bytes" if f["done"] else "nothing to do: every site already held the target bytes" if f["nothing_to_do"]
+                     else "NOT DONE, and everything touched was put back" if f["undone"] else "REFUSED before any write" if f["refused"] else "NOT DONE")
+        session.say("Level %d (%s, %s in %s%s): %s. Guards %d as in the file, %d not; sites %d stock, %d target, %d other%s%s%s"
+                    % (LEVEL, f["verb"], f["design"], f["library"], " at %s-%s %s" % (w["start"], w["end"], w["permissions"]) if w else " (NOT MAPPED)", state,
+                       g_["same"], g_["differs"], s_["stock"], s_["target"], s_["other"],
+                       "; pointers %d stock, %d to the block, %d other" % (p_["stock"], p_["target"], p_["other"]) if sum(p_.values()) else "",
+                       "; tree values %s" % ", ".join("%d (%s)" % (x["value"], x["state"]) for x in f["trees"]) if f["trees"] else "",
+                       "; %d written and read back" % f["written"] if LEVEL != 36 else ""))
+        if f["block"]:
+            b = f["block"]
+            session.say("  code block %s at %s%s%s" % ("made" if f["block_made"] else "in place", b["at"],
+                        ", data %s: staged %d, menu reads %d, commits %d, last state %d" % (b["data"], *b["counters"]) if b["counters"] else "",
+                        "; label %s%s" % ({0: "not made yet (the menu has not called the block)", 1: "made", 2: "not made: libObj not found or not the 6.02 code",
+                                           3: "not made: libObj made no record", 4: "not made: row 3275 not as expected", 5: "not written: /proc/self/mem",
+                                           9: "being made"}.get(b["label"], "code %d" % b["label"]),
+                                          " (text id %s)" % b["label_id"] if b["label"] == 1 else "") if b.get("label") is not None else ""))
+        if sum(f["labels"].values()):
+            session.say("  label slots: %d with the file's text, %d with a runtime text id, %d other" % (f["labels"]["file"], f["labels"]["runtime"], f["labels"]["other"]))
+        for line in f["not_stock"][:24]:
+            session.say(("  not stock: " if LEVEL == 36 else "  not stock before the writes: ") + line)
+        if f["problems"]:
+            session.say("  reported: " + "; ".join(f["problems"][:8]))
+        if f["undo_incomplete"]:
+            session.say("!! THE UNDO DID NOT COMPLETE: MAIN-PROCESSOR MEMORY MAY BE PARTLY CHANGED. Cold boot the camera now (battery out for 10 seconds) before anything else.")
     if LEVEL in (19, 20):
         f = facts["level1920"]
         state = ("DONE: every site holds the target bytes" if f["done"] else "nothing to do: every site already held the target bytes" if f["nothing_to_do"]
@@ -1565,6 +1876,9 @@ def canned_result():
     return out + lead + b"%d\n" % (len(out) + len(lead))
 
 
+EMU40 = {}                                                  # level 40's emulated result by library hash (the producer's base image takes a while)
+
+
 def run_helper(data):
     """What loading the uploaded bytes produces: the real AArch64 code in Unicorn if it is installed, else a canned text."""
     try:
@@ -1592,6 +1906,15 @@ def run_helper(data):
     if LEVEL == 28:
         files["/dev/mem"] = b""
         cp = emu_built.frame_model()[1]                    # the four model rings with one entry of each filled in, and the file's tables
+    if LEVEL == 35:
+        files["/dev/mem"] = b""
+        cp = emu_built.disp_model()[1]                     # an address pattern, with the camera core's drive mode in the context
+    if LEVEL == 39:
+        files["/dev/mem"] = b""
+        cp = emu_built.mbl_model()[1]                      # an address pattern, with settings, on/off bytes, debug flag 0x1e on and a debug copy
+    if LEVEL == 34:
+        files["/dev/mem"] = b""
+        cp = emu_built.nrs_model()[1]                      # the spatial stage's state with known flags, aux, buffers, setters and one table
     if LEVEL == 33:
         files["/dev/mem"] = b""
         cp = emu_built.tone_model()[1]                     # S-Log3 variant 6 computed in contexts 0 and CAM, S-Log2 in LV, and the file's tables
@@ -1646,6 +1969,22 @@ def run_helper(data):
         t_ld = emu_built.mp_ld_table(DESIGN)
         if t_ld:                                           # MP_LD (dsqmenu_v1): the process also holds appFw.so's r--p mapping, as the camera's im.elf does
             own[lbase + emu_built.LD_VA] = emu_built.ld_memory((c.EXTRACTED / lfile).read_bytes(), t_ld)
+    if LEVEL == 40:                                        # the constructor and the producer task it starts, in one model (helper/emu_prod.py)
+        import emu_prod
+        key = c.sha256(data)
+        if key not in EMU40:
+            m = emu_prod.Machine(data, emu_prod.Camera(rec=())).go(until_s=504)
+            if m.bad:
+                raise AssertionError("emulated helper: " + m.bad)
+            EMU40[key] = m.result().encode("latin1")
+        return EMU40[key], "emulated"
+    if LEVEL in (36, 37, 38):                              # im.elf's memory as the camera showed it, stock (helper/emu_pb.py)
+        import emu_pb
+        files["/proc/self/mem"] = b""
+        run = emu_pb.PbRun(data, LEVEL, files, dirs, emu_pb.camera(DESIGN)).go()
+        if run.bad:
+            raise AssertionError("emulated helper: " + run.bad)
+        return run.writes[emu_built.RESULT], "emulated"
     if LEVEL == 27:                                        # the joint model: the helper drives the codec model, the real MIPS stubs run in it
         files["/dev/mem"] = b""
         model = (emu_built.CodecModel(scratch=True, steps_per_ms=200000) if DESIGN == "hello_v4" else emu_built.CodecModel(regs=True) if DESIGN == "hello_v5"
@@ -1860,6 +2199,23 @@ def selftest(lib):
               and f["drive_mode_id"] == "0x8c0" and "outputs" not in f["contexts"]["0"],
               "normal run, level 33: six ranges copied out and decoded: the model's inputs (S-Log3 variant 6), its three computed curves named "
               "by source table, and the tables in memory equal to the firmware file")
+    if LEVEL == 34 and sim.how == "emulated":
+        f = r["result"]["level34"]
+        check(f["complete"] and not f["problems"] and not f["decode_problems"] and len(f["ranges"]) == 8 and f["released"] == 1
+              and f["spatial_switch"] == "on (CamNrOnOff 0)" and f["aux"]["row"] == 3 and f["apply_uses_buffer"] == 1 and f["tables_loaded"] is True
+              and f["drive_mode_id"] == "0x8c0" and f["temporal_override_0x143ca55"] == 1,
+              "normal run, level 34: eight ranges copied out and decoded: the switch, the job's gain and row, the buffer in use and the tables")
+    if LEVEL == 35 and sim.how == "emulated":
+        f = r["result"]["level35"]
+        check(f["complete"] and not f["problems"] and not f["decode_problems"] and len(f["ranges"]) == 21 and f["released"] == 1
+              and f["bytes"] == 491520 and f["drive_mode_id"] == "0x8c0" and not f["all_zero_ranges"],
+              "normal run, level 35: 21 ranges of display state copied out (491,520 bytes), with the camera core's drive mode")
+    if LEVEL == 39 and sim.how == "emulated":
+        f = r["result"]["level39"]
+        check(f["complete"] and not f["problems"] and not f["decode_problems"] and len(f["ranges"]) == 9 and f["released"] == 1
+              and f["bytes"] == 69632 and f["settings_block"] == "0x11cf8b8" and f["soft_skin_effect"] == 0 and f["clarity"] == 1
+              and f["debug_flag_0x1e_on"] is True and f["live"].get("box") == 2 and f["on_off_by_box"][:2] == [1, 0] and f["tables_loaded"] is True,
+              "normal run, level 39: nine ranges of MBL state copied out (69,632 bytes) and decoded: settings, debug flag, live box, on/off bytes")
     if LEVEL == 21 and sim.how == "emulated":
         f = r["result"]["level21"]
         check(f["complete"] and not f["problems"] and not f["decode_problems"] and len(f["ranges"]) == 2 and len(f["ports"]) == 25
@@ -1902,6 +2258,13 @@ def selftest(lib):
         f = r["result"]["level23"]
         check(f["verdict"] == "READY" and f["design"] == DESIGN and len(f["copies_at"]) == 1 and f["sites"]["stock"] >= 1 and not f["sites"]["target"]
               and not f["guards"]["differs"] and not f["problems"], "normal run, level 23 (%s): one copy found, every guard as in the file, every site stock, READY" % DESIGN)
+    if LEVEL == 40 and sim.how == "emulated":
+        f = r["result"]["level40"]
+        lk = f["looks"]
+        check(f["started"] and f["mapped"] and f["code_ok"] and f["task"] and (f["state"] or {}).get("state") in ("RUNNING", "IDLE")
+              and lk["guard: slot 1 Y head"]["spare_set"] == 0 and lk["guard: slot 1 C head"]["spare_set"] == 0 and len(lk) == 4,
+              "normal run, level 40 (%s): both guards pass, everything mapped, the code image as built, the producer task started and IDLE/RUNNING, "
+              "verdict STARTED" % DESIGN)
     if LEVEL == 32 and sim.how == "emulated":
         f = r["result"]["level32"]
         lk = f["looks"]
@@ -1972,6 +2335,24 @@ def selftest(lib):
               and not f["problems"] and not f["not_stock"]
               and f["av_cam"]["same"] and f["libmpr"]["same"] == lm_guards and f["libmpr_mapping"]["permissions"] == "r-xp",
               "normal run, level 18 (%s): %d sites reported stock, every guard as in the file, the verdict is READY" % (DESIGN, n))
+    if LEVEL in (36, 37, 38) and sim.how == "emulated":
+        import json
+        dj = json.loads((HERE.parent.parent / "modding" / "designs" / (DESIGN + ".json")).read_text(encoding="utf8"))
+        n_s = sum(1 for x in dj["patches"] if x.get("kind") != "M-label")
+        n_p, n_t = len(dj.get("pointers", [])), len(dj.get("trees") or ([dj["tree"]] if dj.get("tree") else []))
+        f = r["result"]["level3638"]
+        if LEVEL == 36:
+            check(f["verdict"] == "READY" and f["design"] == DESIGN and f["sites"] == {"stock": n_s, "target": 0, "other": 0} and not f["guards"]["differs"]
+                  and f["pointers"]["stock"] == n_p and len(f["trees"]) == n_t and all(x["state"] == "STOCK" for x in f["trees"]) and not f["problems"] and not f["block"]
+                  and f["labels"]["runtime"] == f["labels"]["other"] == 0,
+                  "normal run, level 36 (%s): %d sites and %d pointers stock, every guard as in the file, no block, the verdict is READY" % (DESIGN, n_s, n_p))
+        if LEVEL == 37:
+            check(f["done"] and f["checks_passed"] and f["written"] == n_s + n_p + n_t and f["block_made"] == bool(n_p) and not f["problems"] and f["verb"] == "apply",
+                  "normal run, level 37 (%s): the checks pass, %d sites, %d pointers and %d tree values written and read back%s, done"
+                  % (DESIGN, n_s, n_p, n_t, ", the code block made" if n_p else ""))
+        if LEVEL == 38:
+            check(f["nothing_to_do"] and f["checks_passed"] is False and not f["written"] and not f["problems"] and f["verb"] == "put back",
+                  "normal run, level 38 on a stock camera (%s): nothing to do, nothing written" % DESIGN)
     if LEVEL == 2 and sim.how == "emulated":
         check(r["result"]["level2"]["same"] == 3 and not r["result"]["level2"]["differs"], "normal run, level 2: three ranges reported equal to the update file")
     check(sim.service_writes[sent(s).index(W)][12 + 7:] == lib, "normal run: the bytes that left are the pinned library")
@@ -2048,12 +2429,15 @@ def main():
     parser.add_argument("--remove-only", action="store_true")
     parser.add_argument("--clear-result", metavar="SHA256", help="before the run, delete the helper's result file from the RAM disk, only if its SHA-256 is this (a result already saved here)")
     parser.add_argument("--clear-only", action="store_true", help="with --clear-result: only delete that file; send no library")
-    parser.add_argument("--level", type=int, choices=sorted(set(LIBS) | {13, 14, 16, 17, 18, 19, 20, 23, 24, 25, 31, 32}), default=1, help="which pinned build to use (default 1)")
+    parser.add_argument("--level", type=int, choices=sorted(set(LIBS) | {13, 14, 16, 17, 18, 19, 20, 23, 24, 25, 31, 32, 36, 37, 38, 40}), default=1, help="which pinned build to use (default 1)")
     parser.add_argument("--design", choices=["og4k_data_v1"] + sorted(DESIGN_LIBS), default="og4k_data_v1",
                         help="for levels 5, 6 and 8: whose site table (default og4k_data_v1); for levels 13 and 14: dmmwb4080_v1 or dmmwb4688_v1; "
                              "for levels 16 and 17: outsz2560_v1, og2560e4_v1, og57cp_v1, og57cp_v2, og57cp_v3, dmmslot8_v1, dmmslot8_v2 or lcdfill_v1; for level 18: ogfile2560_hs_v1, ogfile2560_s_v1, ogfile2560_hs_s_v1, ogfile2560_hs_s_v2, ogfile57_v1, ogfile57r300_v1, ogfile57r300m1_v1, ogfile57r300m1_v2, ogfile57r300m1_v3, ogfile57r300m1_v4, ogfilesi2560_v1, ogfilesi57_v1, ogfilesih57_v1, ogfilesih57p1_v1, ogfilesih57p2_v1 or ogfilesih57p3_v1; "
                              "for levels 19 and 20: ogfile2560_hs_v1, ogfile2560_hs_s_v1, ogfile2560_hs_s_v2, ogfile57_v1, ogfile57r300_v1, ogfile57r300m1_v1, ogfile57r300m1_v2, ogfile57r300m1_v3, ogfile57r300m1_v4, "
-                             "ogfilesi2560_v1, ogfilesi57_v1, ogfilesih57_v1, ogfilesih57p1_v1, ogfilesih57p2_v1 or ogfilesih57p3_v1 (the XAVC S-I 4K step, after the state's own), ogfilesh25_v1 (XAVC S 4K 4:2:2 as HEVC, after the state's own)")
+                             "ogfilesi2560_v1, ogfilesi57_v1, ogfilesih57_v1, ogfilesih57p1_v1, ogfilesih57p2_v1 or ogfilesih57p3_v1 (the XAVC S-I 4K step, after the state's own), ogfilesh25_v1 or ogfilesh25m1_v1 (XAVC S 4K 4:2:2 as HEVC, after the state's own); "
+                             "for levels 36, 37 and 38: dsqmenu_v7 (the De-Squeeze Display menu item, nine choices, in movie and on stills), "
+                             "dsqmenu_v6 (nine choices, movie only: v5 plus 2.55:1 and 1.7V for a 1.7x lens), "
+                             "dsqmenu_v5 (seven choices incl. turned-lens pillarbox, labels, a movie custom key; v4 with shorter labels), dsqmenu_v4, dsqmenu_v3, or the earlier dsqmenu_v2 / dsqlabel_v1")
     parser.add_argument("--firmware-shown")
     parser.add_argument("--library-sha256", help="the SHA-256 of the library you reviewed; must equal the pinned one")
     args = parser.parse_args()
@@ -2104,7 +2488,7 @@ def main():
                 "yes" if out.get("library_sent") else "no",
                 {False: "no (confirmed)", True: "YES", None: "not sent" if not out.get("library_sent") and not args.remove_only else "UNKNOWN"}[out.get("library_on_camera_after")]))
             print("When this test sequence is over, cold boot the camera (battery out for 10 seconds). A cold boot, or a restart, also undoes "
-                  "whatever levels 5, 13, 16 and 19 wrote: do not cold boot between the steps of one test.")
+                  "whatever levels 5, 13, 16, 19 and 37 wrote, and ends a level 40 producer: do not cold boot between the steps of one test.")
 
 
 if __name__ == "__main__":

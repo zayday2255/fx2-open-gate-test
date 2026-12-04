@@ -492,4 +492,6 @@ static void run(void)
     out_fd = -1;
 }
 
+#ifndef FX2READ_NO_CTOR                    /* rdhevc.c / s25hevc.c include this file for its helpers and have their own constructor */
 __attribute__((constructor)) static void fx2read_ctor(void) { run(); }
+#endif

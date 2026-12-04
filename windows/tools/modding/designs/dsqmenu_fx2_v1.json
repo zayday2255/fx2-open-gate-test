@@ -1,0 +1,2265 @@
+{
+ "design": "dsqmenu_fx2_v1",
+ "build": "fx2_101",
+ "camera": "ILME-FX2, firmware 1.01",
+ "title": "ILME-FX2: De-Squeeze Display as our own preview setting for movie AND stills, nine choices (3:2 / 2:1 / 2.25:1 / 2.39:1 / 2.55:1 and, for a lens turned 90 degrees, 1.33x / 1.5x / 1.6x / 1.7x vertical), selectable, on a movie or stills custom key that opens Sony's selector (the A7 IV's dsqmenu_v7 on the A7C II menu branch)",
+ "generated_by": "build/build_dsqmenu_pp.py",
+ "ported_from": "dsqmenu_v7 (A7 IV 6.02; its seven-choice movie version v4 works on that camera, F1225)",
+ "library": "appFw.so",
+ "artifact_sha256": {
+  "appFw.so": "b111be7d3cc36bd031e8a67e36d2b870d6833c1c8326a5b26b72e1b38619a17f",
+  "libObj.so": "2ef6ae63d2c9eae79be828fe7c1a86547524899017d12ffbc180adb966c73cbe",
+  "cpapp-b.bin": "eba723db657117a36d9593dacf640840aca893c0d6ee5d728de9d1996b8c5e29"
+ },
+ "menu_class_column": 0,
+ "row_bytes": 184,
+ "rw_delta": "0x10000",
+ "leaf": {
+  "number": 1057,
+  "descriptor": "0x59e1960",
+  "menu_id": 1045
+ },
+ "rows": {
+  "3169": "0x597bba8",
+  "3170": "0x597bc60",
+  "3171": "0x597bd18",
+  "1556": "0x596e5d0",
+  "1555": "0x596e518",
+  "1554": "0x596e460",
+  "1553": "0x596e3a8",
+  "1552": "0x596e2f0",
+  "1551": "0x596e238"
+ },
+ "states": {
+  "0": {
+   "name": "3:2",
+   "lens": "normal lens",
+   "fit": 0,
+   "line_b_n_d": [
+    9,
+    16
+   ],
+   "panel_rect": [
+    0,
+    0,
+    720,
+    480
+   ],
+   "frame_rect": [
+    0,
+    0,
+    640,
+    480
+   ],
+   "alias": 3169,
+   "stills": {
+    "EVF (4:3; size for illustration)": [
+     0,
+     42,
+     1024,
+     684
+    ],
+    "rear panel (3:2)": [
+     0,
+     0,
+     720,
+     480
+    ],
+    "HDMI (16:9)": [
+     150,
+     0,
+     1620,
+     1080
+    ],
+    "changed_pairs": []
+   },
+   "flagged_picture_2": [
+    [
+     0,
+     167,
+     1024,
+     434
+    ],
+    [
+     0,
+     0,
+     720,
+     480
+    ],
+    [
+     0,
+     0,
+     1920,
+     1080
+    ]
+   ]
+  },
+  "1": {
+   "name": "2:1",
+   "lens": "1.33x anamorphic",
+   "fit": 3,
+   "line_b_n_d": [
+    1,
+    2
+   ],
+   "panel_rect": [
+    0,
+    60,
+    720,
+    360
+   ],
+   "frame_rect": [
+    0,
+    60,
+    640,
+    360
+   ],
+   "alias": 3170,
+   "stills": {
+    "EVF (4:3; size for illustration)": [
+     0,
+     128,
+     1024,
+     512
+    ],
+    "rear panel (3:2)": [
+     0,
+     60,
+     720,
+     360
+    ],
+    "HDMI (16:9)": [
+     0,
+     60,
+     1920,
+     960
+    ],
+    "changed_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   },
+   "flagged_picture_2": [
+    [
+     0,
+     167,
+     1024,
+     434
+    ],
+    [
+     0,
+     87,
+     720,
+     306
+    ],
+    [
+     0,
+     0,
+     1920,
+     1080
+    ]
+   ]
+  },
+  "2": {
+   "name": "2.25:1",
+   "lens": "1.5x anamorphic",
+   "fit": 3,
+   "line_b_n_d": [
+    4,
+    9
+   ],
+   "panel_rect": [
+    0,
+    80,
+    720,
+    320
+   ],
+   "frame_rect": [
+    0,
+    80,
+    640,
+    320
+   ],
+   "alias": 3171,
+   "stills": {
+    "EVF (4:3; size for illustration)": [
+     0,
+     157,
+     1024,
+     454
+    ],
+    "rear panel (3:2)": [
+     0,
+     80,
+     720,
+     320
+    ],
+    "HDMI (16:9)": [
+     0,
+     114,
+     1920,
+     852
+    ],
+    "changed_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   },
+   "flagged_picture_2": [
+    [
+     0,
+     167,
+     1024,
+     434
+    ],
+    [
+     0,
+     87,
+     720,
+     306
+    ],
+    [
+     0,
+     0,
+     1920,
+     1080
+    ]
+   ]
+  },
+  "3": {
+   "name": "2.4:1",
+   "lens": "1.6x anamorphic",
+   "fit": 3,
+   "line_b_n_d": [
+    5,
+    12
+   ],
+   "panel_rect": [
+    0,
+    90,
+    720,
+    300
+   ],
+   "frame_rect": [
+    0,
+    90,
+    640,
+    300
+   ],
+   "alias": 1556,
+   "stills": {
+    "EVF (4:3; size for illustration)": [
+     0,
+     171,
+     1024,
+     426
+    ],
+    "rear panel (3:2)": [
+     0,
+     90,
+     720,
+     300
+    ],
+    "HDMI (16:9)": [
+     0,
+     140,
+     1920,
+     800
+    ],
+    "changed_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   },
+   "flagged_picture_2": [
+    [
+     0,
+     167,
+     1024,
+     434
+    ],
+    [
+     0,
+     87,
+     720,
+     306
+    ],
+    [
+     0,
+     0,
+     1920,
+     1080
+    ]
+   ]
+  },
+  "4": {
+   "name": "2.55:1",
+   "lens": "1.7x anamorphic",
+   "fit": 3,
+   "line_b_n_d": [
+    20,
+    51
+   ],
+   "panel_rect": [
+    0,
+    99,
+    720,
+    282
+   ],
+   "frame_rect": [
+    0,
+    99,
+    640,
+    282
+   ],
+   "alias": 1555,
+   "stills": {
+    "EVF (4:3; size for illustration)": [
+     0,
+     184,
+     1024,
+     400
+    ],
+    "rear panel (3:2)": [
+     0,
+     99,
+     720,
+     282
+    ],
+    "HDMI (16:9)": [
+     0,
+     164,
+     1920,
+     752
+    ],
+    "changed_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   },
+   "flagged_picture_2": [
+    [
+     0,
+     167,
+     1024,
+     434
+    ],
+    [
+     0,
+     87,
+     720,
+     306
+    ],
+    [
+     0,
+     0,
+     1920,
+     1080
+    ]
+   ]
+  },
+  "5": {
+   "name": "9:8 (1.33x turned)",
+   "lens": "1.33x anamorphic turned 90 degrees",
+   "fit": 2,
+   "line_b_n_d": [
+    8,
+    9
+   ],
+   "panel_rect": [
+    90,
+    0,
+    540,
+    480
+   ],
+   "frame_rect": [
+    80,
+    0,
+    480,
+    480
+   ],
+   "alias": 1554,
+   "stills": {
+    "EVF (4:3; size for illustration)": [
+     80,
+     0,
+     864,
+     768
+    ],
+    "rear panel (3:2)": [
+     90,
+     0,
+     540,
+     480
+    ],
+    "HDMI (16:9)": [
+     353,
+     0,
+     1214,
+     1080
+    ],
+    "changed_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   },
+   "flagged_picture_2": [
+    [
+     0,
+     167,
+     1024,
+     434
+    ],
+    [
+     0,
+     0,
+     720,
+     480
+    ],
+    [
+     0,
+     0,
+     1920,
+     1080
+    ]
+   ]
+  },
+  "6": {
+   "name": "1:1 (1.5x turned)",
+   "lens": "1.5x anamorphic turned 90 degrees",
+   "fit": 2,
+   "line_b_n_d": [
+    1,
+    1
+   ],
+   "panel_rect": [
+    120,
+    0,
+    480,
+    480
+   ],
+   "frame_rect": [
+    107,
+    0,
+    426,
+    480
+   ],
+   "alias": 1553,
+   "stills": {
+    "EVF (4:3; size for illustration)": [
+     128,
+     0,
+     768,
+     768
+    ],
+    "rear panel (3:2)": [
+     120,
+     0,
+     480,
+     480
+    ],
+    "HDMI (16:9)": [
+     420,
+     0,
+     1080,
+     1080
+    ],
+    "changed_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   },
+   "flagged_picture_2": [
+    [
+     0,
+     167,
+     1024,
+     434
+    ],
+    [
+     0,
+     0,
+     720,
+     480
+    ],
+    [
+     0,
+     0,
+     1920,
+     1080
+    ]
+   ]
+  },
+  "7": {
+   "name": "15:16 (1.6x turned)",
+   "lens": "1.6x anamorphic turned 90 degrees",
+   "fit": 2,
+   "line_b_n_d": [
+    16,
+    15
+   ],
+   "panel_rect": [
+    135,
+    0,
+    450,
+    480
+   ],
+   "frame_rect": [
+    120,
+    0,
+    400,
+    480
+   ],
+   "alias": 1552,
+   "stills": {
+    "EVF (4:3; size for illustration)": [
+     152,
+     0,
+     720,
+     768
+    ],
+    "rear panel (3:2)": [
+     135,
+     0,
+     450,
+     480
+    ],
+    "HDMI (16:9)": [
+     454,
+     0,
+     1012,
+     1080
+    ],
+    "changed_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   },
+   "flagged_picture_2": [
+    [
+     0,
+     167,
+     1024,
+     434
+    ],
+    [
+     0,
+     0,
+     720,
+     480
+    ],
+    [
+     0,
+     0,
+     1920,
+     1080
+    ]
+   ]
+  },
+  "8": {
+   "name": "15:17 (1.7x turned)",
+   "lens": "1.7x anamorphic turned 90 degrees",
+   "fit": 2,
+   "line_b_n_d": [
+    17,
+    15
+   ],
+   "panel_rect": [
+    149,
+    0,
+    422,
+    480
+   ],
+   "frame_rect": [
+    132,
+    0,
+    375,
+    480
+   ],
+   "alias": 1551,
+   "stills": {
+    "EVF (4:3; size for illustration)": [
+     174,
+     0,
+     676,
+     768
+    ],
+    "rear panel (3:2)": [
+     149,
+     0,
+     422,
+     480
+    ],
+    "HDMI (16:9)": [
+     484,
+     0,
+     952,
+     1080
+    ],
+    "changed_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   },
+   "flagged_picture_2": [
+    [
+     0,
+     167,
+     1024,
+     434
+    ],
+    [
+     0,
+     0,
+     720,
+     480
+    ],
+    [
+     0,
+     0,
+     1920,
+     1080
+    ]
+   ]
+  }
+ },
+ "same_as_dsqmenu_v7": "every state's rear-panel rectangle (movie and stills), EVF/HDMI stills rectangles and changed picture pairs equal modding/designs/dsqmenu_v7.json's (asserted)",
+ "lines": {
+  "A": {
+   "line": "0x1f9ec0",
+   "base_word": 11,
+   "first_word": "0x1f9eec",
+   "guards": [
+    [
+     -3,
+     "0x2003bf38"
+    ],
+    [
+     -2,
+     "0xbf004770"
+    ],
+    [
+     -1,
+     "0x3"
+    ],
+    [
+     1,
+     "0x0"
+    ]
+   ],
+   "words_per_candidate": [
+    [
+     "0x0"
+    ],
+    [
+     "0x3"
+    ],
+    [
+     "0x3"
+    ],
+    [
+     "0x3"
+    ],
+    [
+     "0x3"
+    ],
+    [
+     "0x2"
+    ],
+    [
+     "0x2"
+    ],
+    [
+     "0x2"
+    ],
+    [
+     "0x2"
+    ]
+   ]
+  },
+  "B": {
+   "line": "0x1fa340",
+   "base_word": 7,
+   "first_word": "0x1fa35c",
+   "guards": [
+    [
+     -1,
+     "0xbf0800eb"
+    ],
+    [
+     2,
+     "0x2001e007"
+    ],
+    [
+     3,
+     "0xe01f04f"
+    ]
+   ],
+   "words_per_candidate": [
+    [
+     "0xe09f04f",
+     "0x2010bf08"
+    ],
+    [
+     "0xe01f04f",
+     "0x2002bf08"
+    ],
+    [
+     "0xe04f04f",
+     "0x2009bf08"
+    ],
+    [
+     "0xe05f04f",
+     "0x200cbf08"
+    ],
+    [
+     "0xe14f04f",
+     "0x2033bf08"
+    ],
+    [
+     "0xe08f04f",
+     "0x2009bf08"
+    ],
+    [
+     "0xe01f04f",
+     "0x2001bf08"
+    ],
+    [
+     "0xe10f04f",
+     "0x200fbf08"
+    ],
+    [
+     "0xe11f04f",
+     "0x200fbf08"
+    ]
+   ]
+  },
+  "T0": {
+   "line": "0xf79700",
+   "base_word": 5,
+   "first_word": "0xf79714",
+   "guards": [
+    [
+     -1,
+     "0x1e001aa"
+    ],
+    [
+     2,
+     "0x320000"
+    ],
+    [
+     3,
+     "0x17c0280"
+    ],
+    [
+     4,
+     "0x1a0000"
+    ]
+   ],
+   "words_per_candidate": [
+    [
+     "0x0",
+     "0x1e00280"
+    ],
+    [
+     "0x3c0000",
+     "0x1680280"
+    ],
+    [
+     "0x500000",
+     "0x1400280"
+    ],
+    [
+     "0x5a0000",
+     "0x12c0280"
+    ],
+    [
+     "0x630000",
+     "0x11a0280"
+    ],
+    [
+     "0x50",
+     "0x1e001e0"
+    ],
+    [
+     "0x6b",
+     "0x1e001aa"
+    ],
+    [
+     "0x78",
+     "0x1e00190"
+    ],
+    [
+     "0x84",
+     "0x1e00177"
+    ],
+    [
+     "0x260000",
+     "0x1940280"
+    ]
+   ]
+  },
+  "T1": {
+   "line": "0xf79780",
+   "base_word": 3,
+   "first_word": "0xf7978c",
+   "guards": [
+    [
+     -1,
+     "0x1e001aa"
+    ],
+    [
+     2,
+     "0x320000"
+    ],
+    [
+     3,
+     "0x17c0280"
+    ],
+    [
+     4,
+     "0x1a0000"
+    ]
+   ],
+   "words_per_candidate": [
+    [
+     "0x0",
+     "0x1e00280"
+    ],
+    [
+     "0x3c0000",
+     "0x1680280"
+    ],
+    [
+     "0x500000",
+     "0x1400280"
+    ],
+    [
+     "0x5a0000",
+     "0x12c0280"
+    ],
+    [
+     "0x630000",
+     "0x11a0280"
+    ],
+    [
+     "0x50",
+     "0x1e001e0"
+    ],
+    [
+     "0x6b",
+     "0x1e001aa"
+    ],
+    [
+     "0x78",
+     "0x1e00190"
+    ],
+    [
+     "0x84",
+     "0x1e00177"
+    ],
+    [
+     "0x260000",
+     "0x1940280"
+    ]
+   ]
+  },
+  "T2": {
+   "line": "0xf79800",
+   "base_word": 1,
+   "first_word": "0xf79804",
+   "guards": [
+    [
+     -1,
+     "0x1e001aa"
+    ],
+    [
+     2,
+     "0x320000"
+    ],
+    [
+     3,
+     "0x17c0280"
+    ],
+    [
+     4,
+     "0x1a0000"
+    ]
+   ],
+   "words_per_candidate": [
+    [
+     "0x0",
+     "0x1e00280"
+    ],
+    [
+     "0x3c0000",
+     "0x1680280"
+    ],
+    [
+     "0x500000",
+     "0x1400280"
+    ],
+    [
+     "0x5a0000",
+     "0x12c0280"
+    ],
+    [
+     "0x630000",
+     "0x11a0280"
+    ],
+    [
+     "0x50",
+     "0x1e001e0"
+    ],
+    [
+     "0x6b",
+     "0x1e001aa"
+    ],
+    [
+     "0x78",
+     "0x1e00190"
+    ],
+    [
+     "0x84",
+     "0x1e00177"
+    ],
+    [
+     "0x260000",
+     "0x1940280"
+    ]
+   ]
+  },
+  "SS": {
+   "line": "0x1f9e80",
+   "base_word": 7,
+   "first_word": "0x1f9e9c",
+   "guards": [
+    [
+     -1,
+     "0x428a4602"
+    ],
+    [
+     1,
+     "0x20004770"
+    ],
+    [
+     2,
+     "0xd8182905"
+    ],
+    [
+     3,
+     "0xf001e8df"
+    ]
+   ],
+   "words_per_candidate": [
+    [
+     "0x2000d101"
+    ],
+    [
+     "0x2000e001"
+    ],
+    [
+     "0x2000e001"
+    ],
+    [
+     "0x2000e001"
+    ],
+    [
+     "0x2000e001"
+    ],
+    [
+     "0x2000e001"
+    ],
+    [
+     "0x2000e001"
+    ],
+    [
+     "0x2000e001"
+    ],
+    [
+     "0x2000e001"
+    ]
+   ]
+  },
+  "SF": {
+   "line": "0x1f9f00",
+   "base_word": 0,
+   "first_word": "0x1f9f00",
+   "guards": [
+    [
+     3,
+     "0x0"
+    ],
+    [
+     4,
+     "0x0"
+    ],
+    [
+     5,
+     "0x2"
+    ],
+    [
+     6,
+     "0x2"
+    ]
+   ],
+   "words_per_candidate": [
+    [
+     "0x3",
+     "0x0",
+     "0x2"
+    ],
+    [
+     "0x3",
+     "0x3",
+     "0x3"
+    ],
+    [
+     "0x3",
+     "0x3",
+     "0x3"
+    ],
+    [
+     "0x3",
+     "0x3",
+     "0x3"
+    ],
+    [
+     "0x3",
+     "0x3",
+     "0x3"
+    ],
+    [
+     "0x2",
+     "0x2",
+     "0x2"
+    ],
+    [
+     "0x2",
+     "0x2",
+     "0x2"
+    ],
+    [
+     "0x2",
+     "0x2",
+     "0x2"
+    ],
+    [
+     "0x2",
+     "0x2",
+     "0x2"
+    ]
+   ]
+  },
+  "SK": {
+   "line": "0x1fa340",
+   "base_word": 12,
+   "first_word": "0x1fa370",
+   "guards": [
+    [
+     -12,
+     "0x18341407"
+    ],
+    [
+     -1,
+     "0xf04fe003"
+    ],
+    [
+     2,
+     "0xd01b2b03"
+    ],
+    [
+     3,
+     "0xd1122b02"
+    ]
+   ],
+   "words_per_candidate": [
+    [
+     "0xf44f0e87",
+     "0x68bb7080"
+    ],
+    [
+     "0xf04f0e01",
+     "0x68bb0002"
+    ],
+    [
+     "0xf04f0e04",
+     "0x68bb0009"
+    ],
+    [
+     "0xf04f0e05",
+     "0x68bb000c"
+    ],
+    [
+     "0xf04f0e14",
+     "0x68bb0033"
+    ],
+    [
+     "0xf04f0e08",
+     "0x68bb0009"
+    ],
+    [
+     "0xf04f0e01",
+     "0x68bb0001"
+    ],
+    [
+     "0xf04f0e10",
+     "0x68bb000f"
+    ],
+    [
+     "0xf04f0e11",
+     "0x68bb000f"
+    ]
+   ]
+  },
+  "SJ": {
+   "line": "0x1fa300",
+   "base_word": 15,
+   "first_word": "0x1fa33c",
+   "guards": [
+    [
+     -3,
+     "0xd8382b05"
+    ],
+    [
+     -2,
+     "0xe03f04f"
+    ],
+    [
+     -1,
+     "0xe8df2004"
+    ]
+   ],
+   "words_per_candidate": [
+    [
+     "0x31cf003"
+    ],
+    [
+     "0x181cf003"
+    ],
+    [
+     "0x181cf003"
+    ],
+    [
+     "0x181cf003"
+    ],
+    [
+     "0x181cf003"
+    ],
+    [
+     "0x181cf003"
+    ],
+    [
+     "0x181cf003"
+    ],
+    [
+     "0x181cf003"
+    ],
+    [
+     "0x181cf003"
+    ]
+   ]
+  },
+  "ST0": {
+   "line": "0xf796c0",
+   "base_word": 15,
+   "first_word": "0xf796fc",
+   "guards": [
+    [
+     -3,
+     "0x1680280"
+    ],
+    [
+     -2,
+     "0x470000"
+    ],
+    [
+     -1,
+     "0x1520280"
+    ]
+   ],
+   "words_per_candidate": [
+    [
+     "0x0"
+    ],
+    [
+     "0x3c0000"
+    ],
+    [
+     "0x500000"
+    ],
+    [
+     "0x5a0000"
+    ],
+    [
+     "0x630000"
+    ],
+    [
+     "0x50"
+    ],
+    [
+     "0x6b"
+    ],
+    [
+     "0x78"
+    ],
+    [
+     "0x84"
+    ]
+   ]
+  },
+  "ST0b": {
+   "line": "0xf79700",
+   "base_word": 0,
+   "first_word": "0xf79700",
+   "guards": [
+    [
+     1,
+     "0x24"
+    ],
+    [
+     2,
+     "0x1e00238"
+    ],
+    [
+     3,
+     "0x6b"
+    ]
+   ],
+   "words_per_candidate": [
+    [
+     "0x1e00280"
+    ],
+    [
+     "0x1680280"
+    ],
+    [
+     "0x1400280"
+    ],
+    [
+     "0x12c0280"
+    ],
+    [
+     "0x11a0280"
+    ],
+    [
+     "0x1e001e0"
+    ],
+    [
+     "0x1e001aa"
+    ],
+    [
+     "0x1e00190"
+    ],
+    [
+     "0x1e00177"
+    ]
+   ]
+  },
+  "ST1": {
+   "line": "0xf79740",
+   "base_word": 13,
+   "first_word": "0xf79774",
+   "guards": [
+    [
+     -2,
+     "0x470000"
+    ],
+    [
+     -1,
+     "0x1520280"
+    ],
+    [
+     2,
+     "0x24"
+    ]
+   ],
+   "words_per_candidate": [
+    [
+     "0x0",
+     "0x1e00280"
+    ],
+    [
+     "0x3c0000",
+     "0x1680280"
+    ],
+    [
+     "0x500000",
+     "0x1400280"
+    ],
+    [
+     "0x5a0000",
+     "0x12c0280"
+    ],
+    [
+     "0x630000",
+     "0x11a0280"
+    ],
+    [
+     "0x50",
+     "0x1e001e0"
+    ],
+    [
+     "0x6b",
+     "0x1e001aa"
+    ],
+    [
+     "0x78",
+     "0x1e00190"
+    ],
+    [
+     "0x84",
+     "0x1e00177"
+    ]
+   ]
+  },
+  "ST2": {
+   "line": "0xf797c0",
+   "base_word": 11,
+   "first_word": "0xf797ec",
+   "guards": [
+    [
+     -2,
+     "0x470000"
+    ],
+    [
+     -1,
+     "0x1520280"
+    ],
+    [
+     2,
+     "0x24"
+    ],
+    [
+     3,
+     "0x1e00238"
+    ]
+   ],
+   "words_per_candidate": [
+    [
+     "0x0",
+     "0x1e00280"
+    ],
+    [
+     "0x3c0000",
+     "0x1680280"
+    ],
+    [
+     "0x500000",
+     "0x1400280"
+    ],
+    [
+     "0x5a0000",
+     "0x12c0280"
+    ],
+    [
+     "0x630000",
+     "0x11a0280"
+    ],
+    [
+     "0x50",
+     "0x1e001e0"
+    ],
+    [
+     "0x6b",
+     "0x1e001aa"
+    ],
+    [
+     "0x78",
+     "0x1e00190"
+    ],
+    [
+     "0x84",
+     "0x1e00177"
+    ]
+   ]
+  }
+ },
+ "lines_note": "A movie fit word (S16's site: 0 = the 3:2 state), B the ratio function's conditional constants (moveq form), T0-T2 the movie frame entries 8 (S16's sites; candidate 9 = the stock 16:9 entry), SS/SF/SK/SJ the stills lines, ST0+ST0b/ST1/ST2 the stills frame entries 5 (the first table's entry straddles two 64-byte lines: two descriptors of one word)",
+ "coprocessor_layout": {
+  "layout": "0x1fa42c",
+  "fit": "0x1f9e98",
+  "on_check": "0x73518c",
+  "calculator": "0x1fa0c0",
+  "ratio": "0x1fa328",
+  "note": "0x73518c returns 1 (calculator instead of the ratio function) when Sony's De-Squeeze record (object slot 0x798: byte 0 the code nonzero, byte 1 == 1) says on, unless the picture record's tag 0x17 byte is set, and only when the word at 0x11e1b0c + 4 (0x737cb6) or object slot 0x480 is nonzero. What those two are (possibly the movie state) is not resolved, so whether Sony's de-squeeze also takes over on stills is not known; the picture code is not tested. The block turns Sony's setting Off at every choice, in movie and on stills"
+ },
+ "aliases": [
+  3169,
+  3170,
+  3171,
+  1556,
+  1555,
+  1554,
+  1553,
+  1552,
+  1551
+ ],
+ "labels": [
+  {
+   "option": 3171,
+   "text": "2.25:1"
+  },
+  {
+   "option": 1555,
+   "text": "2.55:1"
+  },
+  {
+   "option": 1554,
+   "text": "1.33V"
+  },
+  {
+   "option": 1553,
+   "text": "1.5V"
+  },
+  {
+   "option": 1552,
+   "text": "1.6V"
+  },
+  {
+   "option": 1551,
+   "text": "1.7V"
+  }
+ ],
+ "native_desqueeze": {
+  "setting": "0x7ef",
+  "getter": "0x1ee31dc",
+  "commit": "0x1f671cc",
+  "off_alias": 3169,
+  "how": "the block's commit, in movie or stills and for one of the nine aliases only: checks the first 8 code words of Sony's getter and commit, calls the getter (lock, the model's De-Squeeze word, unlock); when nonzero calls Sony's commit with the alias of Sony's Off row (value_of(alias) = 0, then Sony's own apply 0x29e3cf4: the setting and the coprocessor command, as when Off is chosen in Sony's own menu), then the getter again; then our lines. Data page word 6 records the step (0 already Off, 1 turned Off, 2 code not as expected, 3 still on, 4 refused), word 7 counts turn-offs",
+  "why": "with Sony's De-Squeeze on, cpapp's layout 0x1fa42c takes the de-squeeze calculator 0x1fa0c0 instead of the ratio function 0x1fa328 our lines are in (0x73518c; in movie, where the feature is Sony's; on stills not known: see coprocessor_layout)"
+ },
+ "goes_with": [
+  "the default open-gate steps incl. the screen step S16 lcd32dsq_fx2_v1 (line A and the movie frame entries in the 3:2 state: the block's movie lines need it; without it the movie lines are refused, the stills lines still work)",
+  "not with dsq15_fx2_v1 (A16: Sony's own 1.3x at 2.25:1); the block turns Sony's De-Squeeze Off at every choice"
+ ],
+ "apply_order": [
+  "first segment: the custom-key item (data index, key types) and its count (last)",
+  "tree values",
+  "block",
+  "pointers: leaf rows, get/set/commit/availability, the six donor conditions, the nine inhibit functions",
+  "data segment: the row sites (text, value + setting), the label slots (the file's ids, unchanged), the leaf events +0x18/+0x1c, key screen +0x24, then the count +0x54 (last)"
+ ],
+ "put_back_order": "the data segment first (the label slots back to the file's ids), the pointers last to first, the tree values last to first, the first segment last to first (the custom-key count first); the block stays mapped. The coprocessor words the block wrote (movie and stills) stay until a menu choice of 3:2 or a cold boot: choose 3:2 before putting the screen step S16 back (S16's put back checks line A, the movie entries and its guards on SS/SF, which a non-3:2 state changes)",
+ "patches": [
+  {
+   "binary": "appFw.so",
+   "kind": "M-ckey",
+   "file_off": "0x40c3b6c",
+   "va": "0x40c3b6c",
+   "old": "00000000",
+   "new": "21040000",
+   "segment": "R-X (first PT_LOAD), VA = file offset",
+   "code": false,
+   "note": "custom-key table Display Option group: slot 5 = data index 0x421 (De-Squeeze Display)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-ckey",
+   "file_off": "0x40c3b70",
+   "va": "0x40c3b70",
+   "old": "0000000000000000000000000000",
+   "new": "0101000000010101000000010000",
+   "segment": "R-X (first PT_LOAD), VA = file offset",
+   "code": false,
+   "note": "custom-key table Display Option group: slot 5 column-0 key types = Gamma Disp. Assist Typ.'s (stills 8, 9, 0xd; movie 0xe, 0xf, 0x13)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-ckey",
+   "file_off": "0x40c3618",
+   "va": "0x40c3618",
+   "old": "05000000",
+   "new": "06000000",
+   "segment": "R-X (first PT_LOAD), VA = file offset",
+   "code": false,
+   "note": "custom-key table Display Option group: the group's item count 5 -> 6 (written last)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x595e298",
+   "va": "0x596e298",
+   "old": "170000003f060000",
+   "new": "08000000ef070000",
+   "segment": "RW (RELRO), VA = file offset + 0x10000",
+   "code": false,
+   "note": "option 1551 +0x60: value 23 -> 8, setting 0x63f -> 0x7ef"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x595e350",
+   "va": "0x596e350",
+   "old": "180000003f060000",
+   "new": "07000000ef070000",
+   "segment": "RW (RELRO), VA = file offset + 0x10000",
+   "code": false,
+   "note": "option 1552 +0x60: value 24 -> 7, setting 0x63f -> 0x7ef"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x595e408",
+   "va": "0x596e408",
+   "old": "190000003f060000",
+   "new": "06000000ef070000",
+   "segment": "RW (RELRO), VA = file offset + 0x10000",
+   "code": false,
+   "note": "option 1553 +0x60: value 25 -> 6, setting 0x63f -> 0x7ef"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x595e4c0",
+   "va": "0x596e4c0",
+   "old": "1a0000003f060000",
+   "new": "05000000ef070000",
+   "segment": "RW (RELRO), VA = file offset + 0x10000",
+   "code": false,
+   "note": "option 1554 +0x60: value 26 -> 5, setting 0x63f -> 0x7ef"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x595e578",
+   "va": "0x596e578",
+   "old": "1b0000003f060000",
+   "new": "04000000ef070000",
+   "segment": "RW (RELRO), VA = file offset + 0x10000",
+   "code": false,
+   "note": "option 1555 +0x60: value 27 -> 4, setting 0x63f -> 0x7ef"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x595e5d8",
+   "va": "0x596e5d8",
+   "old": "f98e0002",
+   "new": "95611c02",
+   "segment": "RW (RELRO), VA = file offset + 0x10000",
+   "code": false,
+   "note": "option 1556 +0x8: text -> '2.39:1'"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x595e5e0",
+   "va": "0x596e5e0",
+   "old": "2d8e0002",
+   "new": "95611c02",
+   "segment": "RW (RELRO), VA = file offset + 0x10000",
+   "code": false,
+   "note": "option 1556 +0x10: help -> '2.39:1'"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x595e630",
+   "va": "0x596e630",
+   "old": "1c0000003f060000",
+   "new": "03000000ef070000",
+   "segment": "RW (RELRO), VA = file offset + 0x10000",
+   "code": false,
+   "note": "option 1556 +0x60: value 28 -> 3, setting 0x63f -> 0x7ef"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x596bbb0",
+   "va": "0x597bbb0",
+   "old": "1a6e1c02",
+   "new": "94a00002",
+   "segment": "RW (RELRO), VA = file offset + 0x10000",
+   "code": false,
+   "note": "option 3169 +0x8: text 'Off' -> '3:2'"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x596bc68",
+   "va": "0x597bc68",
+   "old": "1c6e1c02",
+   "new": "93611c02",
+   "segment": "RW (RELRO), VA = file offset + 0x10000",
+   "code": false,
+   "note": "option 3170 +0x8: text '1.3x' -> '2:1'"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-desc",
+   "file_off": "0x59d1978",
+   "va": "0x59e1978",
+   "old": "0100002001000020",
+   "new": "a6001602a7001602",
+   "segment": "RW (RELRO), VA = file offset + 0x10000",
+   "code": false,
+   "note": "leaf 1057 +0x18/+0x1c press/release events: none -> Viewfinder Magnifi.'s (leaf 0x59f99c0, hidden in column 0)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-desc",
+   "file_off": "0x59d1984",
+   "va": "0x59e1984",
+   "old": "bb040000",
+   "new": "d4000000",
+   "segment": "RW (RELRO), VA = file offset + 0x10000",
+   "code": false,
+   "note": "leaf 1057 +0x24, the screen a key opens: 0x4bb -> 0xd4 (Sony's key selector, shooting layer)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-leaf-data",
+   "file_off": "0x59d19b4",
+   "va": "0x59e19b4",
+   "old": "03000000",
+   "new": "09000000",
+   "segment": "RW (RELRO), VA = file offset + 0x10000",
+   "code": false,
+   "note": "leaf 1057 +0x54 the row count 3 -> 9 (written last)"
+  }
+ ],
+ "label_slots": [
+  {
+   "binary": "appFw.so",
+   "kind": "M-label",
+   "file_off": "0x596bd20",
+   "va": "0x597bd20",
+   "old": "1b6e1c02",
+   "new": "runtime text id 0x01xxxxxx (written by the block)",
+   "segment": "RW (RELRO), VA = file offset + 0x10000",
+   "code": false,
+   "note": "option 3171 +0x8 (text) -> the block's runtime text record '2.25:1'; the helper only checks it and puts it back"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-label",
+   "file_off": "0x596bd28",
+   "va": "0x597bd28",
+   "old": "096e1c02",
+   "new": "runtime text id 0x01xxxxxx (written by the block)",
+   "segment": "RW (RELRO), VA = file offset + 0x10000",
+   "code": false,
+   "note": "option 3171 +0x10 (help) -> the block's runtime text record '2.25:1'; the helper only checks it and puts it back"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-label",
+   "file_off": "0x595e520",
+   "va": "0x596e520",
+   "old": "fd8e0002",
+   "new": "runtime text id 0x01xxxxxx (written by the block)",
+   "segment": "RW (RELRO), VA = file offset + 0x10000",
+   "code": false,
+   "note": "option 1555 +0x8 (text) -> the block's runtime text record '2.55:1'; the helper only checks it and puts it back"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-label",
+   "file_off": "0x595e528",
+   "va": "0x596e528",
+   "old": "2d8e0002",
+   "new": "runtime text id 0x01xxxxxx (written by the block)",
+   "segment": "RW (RELRO), VA = file offset + 0x10000",
+   "code": false,
+   "note": "option 1555 +0x10 (help) -> the block's runtime text record '2.55:1'; the helper only checks it and puts it back"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-label",
+   "file_off": "0x595e468",
+   "va": "0x596e468",
+   "old": "ff8e0002",
+   "new": "runtime text id 0x01xxxxxx (written by the block)",
+   "segment": "RW (RELRO), VA = file offset + 0x10000",
+   "code": false,
+   "note": "option 1554 +0x8 (text) -> the block's runtime text record '1.33V'; the helper only checks it and puts it back"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-label",
+   "file_off": "0x595e470",
+   "va": "0x596e470",
+   "old": "2d8e0002",
+   "new": "runtime text id 0x01xxxxxx (written by the block)",
+   "segment": "RW (RELRO), VA = file offset + 0x10000",
+   "code": false,
+   "note": "option 1554 +0x10 (help) -> the block's runtime text record '1.33V'; the helper only checks it and puts it back"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-label",
+   "file_off": "0x595e3b0",
+   "va": "0x596e3b0",
+   "old": "0f8f0002",
+   "new": "runtime text id 0x01xxxxxx (written by the block)",
+   "segment": "RW (RELRO), VA = file offset + 0x10000",
+   "code": false,
+   "note": "option 1553 +0x8 (text) -> the block's runtime text record '1.5V'; the helper only checks it and puts it back"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-label",
+   "file_off": "0x595e3b8",
+   "va": "0x596e3b8",
+   "old": "2d8e0002",
+   "new": "runtime text id 0x01xxxxxx (written by the block)",
+   "segment": "RW (RELRO), VA = file offset + 0x10000",
+   "code": false,
+   "note": "option 1553 +0x10 (help) -> the block's runtime text record '1.5V'; the helper only checks it and puts it back"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-label",
+   "file_off": "0x595e2f8",
+   "va": "0x596e2f8",
+   "old": "138f0002",
+   "new": "runtime text id 0x01xxxxxx (written by the block)",
+   "segment": "RW (RELRO), VA = file offset + 0x10000",
+   "code": false,
+   "note": "option 1552 +0x8 (text) -> the block's runtime text record '1.6V'; the helper only checks it and puts it back"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-label",
+   "file_off": "0x595e300",
+   "va": "0x596e300",
+   "old": "2d8e0002",
+   "new": "runtime text id 0x01xxxxxx (written by the block)",
+   "segment": "RW (RELRO), VA = file offset + 0x10000",
+   "code": false,
+   "note": "option 1552 +0x10 (help) -> the block's runtime text record '1.6V'; the helper only checks it and puts it back"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-label",
+   "file_off": "0x595e240",
+   "va": "0x596e240",
+   "old": "018f0002",
+   "new": "runtime text id 0x01xxxxxx (written by the block)",
+   "segment": "RW (RELRO), VA = file offset + 0x10000",
+   "code": false,
+   "note": "option 1551 +0x8 (text) -> the block's runtime text record '1.7V'; the helper only checks it and puts it back"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-label",
+   "file_off": "0x595e248",
+   "va": "0x596e248",
+   "old": "2d8e0002",
+   "new": "runtime text id 0x01xxxxxx (written by the block)",
+   "segment": "RW (RELRO), VA = file offset + 0x10000",
+   "code": false,
+   "note": "option 1551 +0x10 (help) -> the block's runtime text record '1.7V'; the helper only checks it and puts it back"
+  }
+ ],
+ "pointers": [
+  {
+   "va": "0x59e19b8",
+   "file_off": "0x59d19b8",
+   "old_target": "0x597bba8",
+   "new": {
+    "block": 4464
+   },
+   "role": "rows",
+   "note": "leaf +0x58 rows -> the block's 9-row array"
+  },
+  {
+   "va": "0x59e19d8",
+   "file_off": "0x59d19d8",
+   "old_target": "0x1ee31dc",
+   "new": {
+    "block": 168
+   },
+   "role": "getter",
+   "note": "leaf +0x78 getter"
+  },
+  {
+   "va": "0x59e19e0",
+   "file_off": "0x59d19e0",
+   "old_target": "0x1f52ce0",
+   "new": {
+    "block": 1084
+   },
+   "role": "setter",
+   "note": "leaf +0x80 setter"
+  },
+  {
+   "va": "0x59e19e8",
+   "file_off": "0x59d19e8",
+   "old_target": "0x1f671cc",
+   "new": {
+    "block": 1160
+   },
+   "role": "commit",
+   "note": "leaf +0x88 commit"
+  },
+  {
+   "va": "0x59e1a08",
+   "file_off": "0x59d1a08",
+   "old_target": "0x1ee30fc",
+   "new": {
+    "block": 64
+   },
+   "role": "availability",
+   "note": "leaf +0xa8 availability"
+  },
+  {
+   "va": "0x596e628",
+   "file_off": "0x595e628",
+   "old_target": "0x1ecf6b8",
+   "new": {
+    "block": 160
+   },
+   "role": "condition",
+   "note": "row +0x58 condition of a borrowed row -> the block's (1)"
+  },
+  {
+   "va": "0x596e570",
+   "file_off": "0x595e570",
+   "old_target": "0x1ecf698",
+   "new": {
+    "block": 160
+   },
+   "role": "condition",
+   "note": "row +0x58 condition of a borrowed row -> the block's (1)"
+  },
+  {
+   "va": "0x596e4b8",
+   "file_off": "0x595e4b8",
+   "old_target": "0x1ecf678",
+   "new": {
+    "block": 160
+   },
+   "role": "condition",
+   "note": "row +0x58 condition of a borrowed row -> the block's (1)"
+  },
+  {
+   "va": "0x596e400",
+   "file_off": "0x595e400",
+   "old_target": "0x1ecf658",
+   "new": {
+    "block": 160
+   },
+   "role": "condition",
+   "note": "row +0x58 condition of a borrowed row -> the block's (1)"
+  },
+  {
+   "va": "0x596e348",
+   "file_off": "0x595e348",
+   "old_target": "0x1ecf638",
+   "new": {
+    "block": 160
+   },
+   "role": "condition",
+   "note": "row +0x58 condition of a borrowed row -> the block's (1)"
+  },
+  {
+   "va": "0x596e290",
+   "file_off": "0x595e290",
+   "old_target": "0x1ecf618",
+   "new": {
+    "block": 160
+   },
+   "role": "condition",
+   "note": "row +0x58 condition of a borrowed row -> the block's (1)"
+  },
+  {
+   "va": "0x597bc40",
+   "file_off": "0x596bc40",
+   "old_target": "0x1ee31a4",
+   "new": {
+    "block": 64
+   },
+   "role": "inhibit",
+   "note": "row +0x98 inhibit function -> the block's availability"
+  },
+  {
+   "va": "0x597bcf8",
+   "file_off": "0x596bcf8",
+   "old_target": "0x1ee316c",
+   "new": {
+    "block": 64
+   },
+   "role": "inhibit",
+   "note": "row +0x98 inhibit function -> the block's availability"
+  },
+  {
+   "va": "0x597bdb0",
+   "file_off": "0x596bdb0",
+   "old_target": "0x1ee3134",
+   "new": {
+    "block": 64
+   },
+   "role": "inhibit",
+   "note": "row +0x98 inhibit function -> the block's availability"
+  },
+  {
+   "va": "0x596e668",
+   "file_off": "0x595e668",
+   "old_target": "0x1f01d64",
+   "new": {
+    "block": 64
+   },
+   "role": "inhibit",
+   "note": "row +0x98 inhibit function -> the block's availability"
+  },
+  {
+   "va": "0x596e5b0",
+   "file_off": "0x595e5b0",
+   "old_target": "0x1f01d9c",
+   "new": {
+    "block": 64
+   },
+   "role": "inhibit",
+   "note": "row +0x98 inhibit function -> the block's availability"
+  },
+  {
+   "va": "0x596e4f8",
+   "file_off": "0x595e4f8",
+   "old_target": "0x1f01dd4",
+   "new": {
+    "block": 64
+   },
+   "role": "inhibit",
+   "note": "row +0x98 inhibit function -> the block's availability"
+  },
+  {
+   "va": "0x596e440",
+   "file_off": "0x595e440",
+   "old_target": "0x1f01e0c",
+   "new": {
+    "block": 64
+   },
+   "role": "inhibit",
+   "note": "row +0x98 inhibit function -> the block's availability"
+  },
+  {
+   "va": "0x596e388",
+   "file_off": "0x595e388",
+   "old_target": "0x1f01e44",
+   "new": {
+    "block": 64
+   },
+   "role": "inhibit",
+   "note": "row +0x98 inhibit function -> the block's availability"
+  },
+  {
+   "va": "0x596e2d0",
+   "file_off": "0x595e2d0",
+   "old_target": "0x1f01e7c",
+   "new": {
+    "block": 64
+   },
+   "role": "inhibit",
+   "note": "row +0x98 inhibit function -> the block's availability"
+  }
+ ],
+ "trees": [
+  {
+   "container": "0x7cb77b0",
+   "key": 1556,
+   "old": 418,
+   "new": 1045,
+   "note": "option->group (keyed by alias): 1556 into De-Squeeze's group"
+  },
+  {
+   "container": "0x7cb77b0",
+   "key": 1555,
+   "old": 418,
+   "new": 1045,
+   "note": "option->group (keyed by alias): 1555 into De-Squeeze's group"
+  },
+  {
+   "container": "0x7cb77b0",
+   "key": 1554,
+   "old": 418,
+   "new": 1045,
+   "note": "option->group (keyed by alias): 1554 into De-Squeeze's group"
+  },
+  {
+   "container": "0x7cb77b0",
+   "key": 1553,
+   "old": 418,
+   "new": 1045,
+   "note": "option->group (keyed by alias): 1553 into De-Squeeze's group"
+  },
+  {
+   "container": "0x7cb77b0",
+   "key": 1552,
+   "old": 418,
+   "new": 1045,
+   "note": "option->group (keyed by alias): 1552 into De-Squeeze's group"
+  },
+  {
+   "container": "0x7cb77b0",
+   "key": 1551,
+   "old": 418,
+   "new": 1045,
+   "note": "option->group (keyed by alias): 1551 into De-Squeeze's group"
+  },
+  {
+   "container": "0x7cb7870",
+   "key": 34996390,
+   "old": 1032,
+   "new": 1045,
+   "note": "event -> menu id: the press"
+  },
+  {
+   "container": "0x7cb7870",
+   "key": 34996391,
+   "old": 1032,
+   "new": 1045,
+   "note": "event -> menu id: the release"
+  }
+ ],
+ "block": {
+  "source": "build/dsqmenu_pp/menu.c + pool.h",
+  "bytes": 6120,
+  "code_bytes": 4456,
+  "rows_off": 4464,
+  "row_bytes": 184,
+  "magic": "0x50515344",
+  "header": {
+   "base_off": 8,
+   "data_off": 16,
+   "entries_off": 24,
+   "cond_off": 48
+  },
+  "entries": {
+   "avail": 64,
+   "get": 168,
+   "set": 1084,
+   "commit": 1160,
+   "cond": 160
+  },
+  "data_page": {
+   "bytes": 4096,
+   "words": [
+    "staged",
+    "gets",
+    "commits",
+    "last state",
+    "label state",
+    "first label's id",
+    "native step",
+    "native turn-offs"
+   ],
+   "record_ptrs_off": 32
+  },
+  "pool_words": 224,
+  "descriptors": 13,
+  "sha256": "8a0efc1fa684ffaf1be1230873eaa11b5ce6d080a946f6c286e1f1a45d763703",
+  "image": "44535150010000000000000000000000000000000000000040000000a80000003c040000880400007011000009000000a0000000000000000000000000000000fe4fbfa908000090130940f9681240b9a800003528018052681200b973010094601200b908000090096c8d52080540f9c957a0720801098b00013fd6c00000b4080040b908791f121f090071e0079f1a0200001420008052fe4fc1a8c0035fd620008052c0035fd6fe0f1ef8f44f01a908000090130940f9140940f9881240b9a800003528018052881200b957010094801200b9680240b9690640b929050011690600b9680000340005005106000014200c8052070000941f240071600e00b900309f1af44f41a9fe0742f8c0035fd6ff0303d1fe3300f9fc6f07a9fa6708a9f85f09a9f6570aa9f44f0ba91900009009468252f403002a280740f92933a0720100009021b03291e0031faa1601098bc0023fd6f50300aa0100009021f03291e0031faac0023fd6f30300aa0100009021243391e0031faac0023fd6770c8052e02700f9951100b4731100b4401100b4e1b3019100008252ff6f00b9a0023fd6e02b00f9600600b408044091aa00c0d2e90300aafb031f2a1f010aeb770c8052880d005428fd62d3480d00b428154092080d00b5600c8092420082520100009021803391080780520202a072010000d44004f8b72a2d4092e8ff8352f50300aae40300aae0031faa5a01080bc81b805225cd7492410774926200805223008052010000d408008292fb031f2a1f0008eba8090054f60300aa082c4092480900b5c8020a8b096c8d52e82f00f9c957a072280740f90801098b00013fd6200100b4080040b91f0d0071fc179f1a06000014770c805250000014fb031f2a3d000014fc031f2ae023019121008052420c8052630c805270010094f803002ae0230191e1008052420c8052630c80526a0100949f860171f703002aa10000549f030071fb031f2a1413971a220000141f230071a80100541f03146b81000054fb031f2af8031f2a0a000014e0230191e1031f2ae203182ae303142a570100941f8c0171c1060054fb031f2a38008052ff220071a8000054ff02146ba10000547c0100350c0000143c01003709000014e0230191e103172ae203142ab60100941f0000717b079f1afc05003658000036740c8052e00316aa41077492e81a8052010000d4f703142ae00315aa28078052010000d4e06f40b960023fd6fb010034e8031faae92300913f6928b8081100911f0101f1a1ffff54280740f989219752e0230091a970a0720801098be923009121c1009100013fd6e003172af44f4ba9f6574aa9fe3340f9f85f49a9fa6748a9fc6f47a9ff030391c0035fd6e023019121008052e203182ae303142a380080521a0100941f8c0171c1000054fb031f2ac4ffff171f04007141faff54d2ffff1758008052e0230191e103182a420c8052e303142a0d010094180700111f17007121ffff54f8031f2a3b008052b5ffff17fe57bea9f44f01a914000090f303002a950a40f9a81240b9a800003528018052a81200b972000094a01200b97f22007188000054880a40f969060011090100b9f44f41a9fe57c2a8c0035fd6fe57bea9f44f01a908000090f403002a150940f9130940f9681240b9a800003528018052681200b95e000094601200b9e8031faa730c80521f2003d5a93600102a7968b85f01146b1301931a080500911f2500f161ffff54bf0200b97f220071a80a40b908050011a80a00b92803005408000090096c8d52080540f9c957a0720801098b00013fd6400200b4080040b908791f121f090071c1010054130000941f040071a01a00b981000054a81e40b908050011a81e00b9e003132af3feff971f00136ba00e00b9e0179f1a0400001488008052e0031f2aa81a00b9f44f41a9fe57c2a8c0035fd6fe57bea9f44f01a994398e52933b8652e8031faad43ea072d33da0721f2003d5c95b0010150000900a0000b04a210591ab0640f96b01138b6b6968b82c6968b87f010c6b21030054ab0640f96b01148b6b6968b84c6968b87f010c6b61020054081100911f8100f141feff54a80640f90801138b00013fd6a0010034a80640f9208c81520801148b00013fd6a80640f90801138b00013fd6680080521f00007100159f1a0200001440008052f44f41a9fe57c2a8c0035fd6fe0f1bf8fa6701a9f85f02a9f65703a9f44f04a9080000900821009109468252170540f9080140f92933a0720100009021f02e91e0031faa0801098b00013fd6800000b4081002111f2d40f22001005449008052f44f44a9e003092af65743a9f85f42a9fa6741a9fe0745f8c0035fd6e8031faa09000090290130910a6868b82b6968b85f010b6b41feff54081100911f7100f141ffff54094041d1e8031faa387127d1090000b029a104910a6b68b82b6968b85f010b6bc1fcff54081100911f8100f141ffff5488458f52e802a072086868f8280900b4131140f9f30800b4e8031faa1900009009000090297130912a01088b2b0740f94c3940296b010c8b6c0940b96b1140b98d7d1853bf05007184114e7a610700546c7d18534a0940b99f05007164114a7ac1060054086100911f4102f1e1fdff54600c80920100009021c02f910807805242008052010000d4c005f8b7f40300aaf58200911a00809216000090d6a23091e00313aae10316aae20315aa00033fd6087c18531f050071c10400545f0700b141000054e01600b9e00f00b9e00314aae1330091280740f9c9425fb8820080520901098b8808805223210091010000d41f1000f1a1020054e00314aa234100918808805282008052010000d41f1000f1c10100545a070091d6620091b54200915f1700f1e3fbff54290080520a0000146900805296ffff178900805294ffff17a900805292ffff17a90080520200001469008052e00314aa28078052010000d48bffff17fd7bbaa9fc6f01a9fa6702a9f85f03a9f65704a9f44f05a9880180521900009039b333912864a89bf703012a1a0840f9f303032af40300aaf603022a150140b91b1140791c1540791d114039181d4039e10315aab000009420010034600c8052f44f45a9f65744a9f85f43a9fa6742a9fc6f41a9fd7bc6a8c0035fd6e903172a88018052570b1d8b2865a89b0a15403908000090082136910b091b8b08091c8b5f0500714a859f1a6b1100916cc19fb8ec7a6cb86d0140b99f010d6b01fdff544a0500f16b21009121ffff548b0180521f0700710c7f7ed32965ab9bed03162a6e0c8052ef0308aa2b19403909879f1adf8a0171f10309aaf20317aa44114dfae0030faaf0179f1a414640b8024440b83f00026b10029f1a310600f161ffff541f020071ef010c8bc0018a1a4a0500911f8c017142014bfac3fdff547f8e017100f9ff541f8c0171c0f8ff540a7f131b16492a8be80317aaea0316aa4b4540b8290500f10b4500b8a1ffff54880640a920008052e20315aa0308805200013fd6e0f6ff35e00314aae10315aa6200009460f6ff351f07007108879f1ae94640b8ca4640b83f010a6ba1f5ff54080500f161ffff54e003132aaaffff17fe5fbda9f65701a9f44f02a9f303022af503012af40300aab6008052570c8052df1e0071e00314aae103162aa202971a630c805284ffff971f8c0171c0050054d6060011df260071c1feff5413060034f6031f2ae00314aac1008052420c8052e303132a78ffff971f8c017160040054e00314aae1008052e203152ae303132a71ffff971f8c01712003005435018052e00314aae103152a420c8052e303132a69ffff97b5060011bf36007121ffff5413050034e00314aa01018052420c8052e303132a60ffff971f8c017100010054e00314aaa1008052420c8052e303132a59ffff971f8c0171410300545600805202000014f6031f2ae003162af44f42a9f65741a9fe5fc3a8c0035fd6e00314aaa1008052420c8052e3031f2a4affff971f8c0171f6031f2a80feff54e00314aa01018052420c8052e3031f2a42ffff971f8c01715600805261f8ff54ebffff1736008052e9ffff17090840f9e8031faaeaeb03322a6928b8081100911f0101f1a1ffff54040840a9e0031f2a0308805280001fd600000000610c0000620c0000630c000014060000130600001206000011060000100600000f0600005f5a4e327578367265736d677231355265736f757263654d616e6167657231357379735f676574496e7374616e636545760000002f70726f632f73656c662f6d656d0000c00b009000d444f91f0000f1c00b009000c0269100109f9ac0035fd618bd97051b6e1c02096e1c02322e32353a3100000000000018e59605fd8e00022d8e0002322e35353a3100000000000060e49605ff8e00022d8e0002312e33335600000000000000a8e396050f8f00022d8e0002312e35560000000000000000f0e29605138f00022d8e0002312e3656000000000000000038e29605018f00022d8e0002312e375600000000000000005f5a39646d6d5f616c6c6f636a506a005f5a38646d6d5f667265656a0073656e5f646d615f7472616e73666572000000000000002f6465762f6d656d00000000c09e1f000b0409010000080040a31f0007030902110017000097f70005040a02290031008097f70003040a02290031000098f70001040a0229003100809e1f000704090145004d00009f1f000004090356005e0040a31f000c0409027900810000a31f000f03090193009900c096f7000f030901a200a8000097f70000030901b100b7004097f7000d030902c000c600c097f7000b040902d800c600fdffffff38bf0320feffffff704700bfffffffff030000000100000000000000000000000300000003000000030000000300000002000000020000000200000002000000ffffffffeb0008bf0200000007e00120030000004ff0010e4ff0090e08bf10204ff0010e08bf02204ff0040e08bf09204ff0050e08bf0c204ff0140e08bf33204ff0080e08bf09204ff0010e08bf01204ff0100e08bf0f204ff0110e08bf0f20ffffffffaa01e00102000000000032000300000080027c010400000000001a00000000008002e00100003c0080026801000050008002400100005a0080022c010000630080021a0150000000e001e0016b000000aa01e001780000009001e001840000007701e0010000260080029401ffffffff02468a42010000007047002002000000052918d803000000dfe801f001d1002001e0002001e0002001e0002001e0002001e0002001e0002001e0002001e000200300000000000000040000000000000005000000020000000600000002000000030000000000000002000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000020000000200000002000000020000000200000002000000020000000200000002000000020000000200000002000000f4ffffff07143418ffffffff03e04ff002000000032b1bd003000000022b12d1870e4ff48070bb68010e4ff00200bb68040e4ff00900bb68050e4ff00c00bb68140e4ff03300bb68080e4ff00900bb68010e4ff00100bb68100e4ff00f00bb68110e4ff00f00bb68fdffffff052b38d8feffffff4ff0030effffffff0420dfe803f01c0303f01c1803f01c1803f01c1803f01c1803f01c1803f01c1803f01c1803f01c18fdffffff80026801feffffff00004700ffffffff800252010000000000003c000000500000005a0000006300500000006b00000078000000840000000100000024000000020000003802e001030000006b0000008002e001800268018002400180022c0180021a01e001e001aa01e0019001e0017701e001feffffff00004700ffffffff800252010200000024000000000000008002e00100003c0080026801000050008002400100005a0080022c010000630080021a0150000000e001e0016b000000aa01e001780000009001e001840000007701e001feffffff00004700ffffffff800252010200000024000000030000003802e001fd7bbda9fd030091f35301a9b3a30091e00313aaa40e4b945d453494140040b9fd7bbba9fd030091f35301a9f40300aae00301aaf55b02a9f50301aaf60302aafd7bbda9fd030091f35301a9b3a300912a18fd97f403002ae00313aa589624940000000000000000610c0000610c000094a00002ffffffff0f6e1c02ffffffffbb0400000101000001000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffffffffffffffffffffffffffffbc1af3010000000000000000ef070000824a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a431ee01000000000000000000000000824a0000000000000000000000000000620c0000620c000093611c02ffffffff186e1c02ffffffffbb0400000101000001000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffffffffffffffffffffffffffffbc1af3010000000001000000ef070000824a000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006c31ee01000000000000000000000000824a0000000000000000000000000000630c0000630c00001b6e1c02ffffffff096e1c02ffffffffbb0400000101000001000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffffffffffffffffffffffffffffbc1af3010000000002000000ef070000824a000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003431ee01000000000000000000000000824a0000000000000000000000000000140600001406000095611c02ffffffff95611c02ffffffffbb0400000101000001000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffffffffffffffffffffffffffffb8f6ec010000000003000000ef070000824a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000641df001000000000000000000000000824a00000000000000000000000000001306000013060000fd8e0002ffffffff2d8e0002ffffffffbb0400000101000001000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffffffffffffffffffffffffffff98f6ec010000000004000000ef070000824a000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000009c1df001000000000000000000000000824a00000000000000000000000000001206000012060000ff8e0002ffffffff2d8e0002ffffffffbb0400000101000001000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffffffffffffffffffffffffffff78f6ec010000000005000000ef070000824a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000d41df001000000000000000000000000824a000000000000000000000000000011060000110600000f8f0002ffffffff2d8e0002ffffffffbb0400000101000001000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffffffffffffffffffffffffffff58f6ec010000000006000000ef070000824a000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c1ef001000000000000000000000000824a00000000000000000000000000001006000010060000138f0002ffffffff2d8e0002ffffffffbb0400000101000001000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffffffffffffffffffffffffffff38f6ec010000000007000000ef070000824a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000441ef001000000000000000000000000824a00000000000000000000000000000f0600000f060000018f0002ffffffff2d8e0002ffffffffbb0400000101000001000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffffffffffffffffffffffffffff18f6ec010000000008000000ef070000824a000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007c1ef001000000000000000000000000824a0000000000000000000000000000"
+ },
+ "rows_array_note": "the nine rows in the block are the file's rows with the row sites applied; their function pointers (+0x58, +0x98) hold the file's bytes (unrelocated). Sony's menu code reads only +0x00, +0x04 and +0x60 of the leaf's array (menu machine, evidence/fx2/dsqmenu_fx2_v1_menu_emu.json); the labels go into the rows the option index points at",
+ "status": "built and emulated (block: build/build_dsqmenu_pp.py; menu: build/emu_dsq_menu_c2.py design:dsqmenu_fx2_v1; helper: CT6 levels 36/37/38, helper_pp/emu_pb_pp.py); not run on a camera"
+}

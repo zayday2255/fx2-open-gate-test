@@ -1,0 +1,39 @@
+{
+ "design": "dsq15_fx2_v1",
+ "build": "fx2_101",
+ "camera": "ILME-FX2 (FX2), firmware 1.01",
+ "title": "FX2 1.01: the menu's De-Squeeze Display 1.3x entry shows 2.25:1 (a 3:2 frame through a 1.5x anamorphic lens) in place of lcd32dsq_fx2_v1's 1.95:1. Display only.",
+ "kind": "ram_words",
+ "artifact": "cpapp-b.bin 1.01 (ILME-FX2), its loaded image in coprocessor RAM: the words are in the file, the change is made in RAM only",
+ "artifact_sha256": "eba723db657117a36d9593dacf640840aca893c0d6ee5d728de9d1996b8c5e29",
+ "generated_by": "a contributor's hand-written header (helper/expected_words_dsq15_fx2_v1.h, pull request 10 of ArcaneLantern/fx2-open-gate-test, merged 2026-11-28); this record was made from that header, not the header from this record",
+ "stands_on": "lcd32dsq_fx2_v1 (S16): each site's old bytes are S16's new bytes, so A16 refuses unless S16 is applied, and A17 puts back S16's bytes, not the camera's stock",
+ "summary": "Two immediates of the de-squeeze ratio code for code 1 (1.3x), 16:9 picture: mov.w sb, #d at 0x1fa162 and mov.w sl, #n at 0x1fa166. S16 sets d 39 / n 20 (1.95:1); this sets d 9 / n 4 (2.25:1 = 3:2 x 1.5).",
+ "status": "The contributor reports that A16 on top of S16 ran on their FX2 on 2026-11-27 and showed the 2.25:1 preview (the comment in fx2_batch.py). Not run by the kit's author.",
+ "sites": [
+  {
+   "ram_address": "0x1fa164",
+   "old": "27094ff0",
+   "new": "09094ff0",
+   "note": "d 39 -> 9"
+  },
+  {
+   "ram_address": "0x1fa168",
+   "old": "140a03e0",
+   "new": "040a03e0",
+   "note": "n 20 -> 4"
+  }
+ ],
+ "guards": [
+  {
+   "ram_address": "0x1fa158",
+   "bytes": "4ff01a094ff00f0a08e04ff0",
+   "note": "the code before the two immediates, as in the file (one of S16's guards)"
+  },
+  {
+   "ram_address": "0x1fa16c",
+   "bytes": "4ff002094ff0010a",
+   "note": "the code after them, as in the file (one of S16's guards)"
+  }
+ ]
+}

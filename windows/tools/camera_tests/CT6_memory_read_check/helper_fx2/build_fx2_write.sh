@@ -63,6 +63,14 @@ for L in 16 17; do
   "${CC[@]}" -DLEVEL=$L '-DWORDS_H="expected_words_lcd32dsq_fx2_v1.h"' readcheck.c "$SEN" -o "$H/libJit_fx2_S$L.so"
   # F16/F17 (fourth kit, the fallback): fehold_fx2_v1, one code word of the resize set-up
   "${CC[@]}" -DLEVEL=$L '-DWORDS_H="expected_words_fehold_fx2_v1.h"' readcheck.c "$SEN" -o "$H/libJit_fx2_F$L.so"
+  # A16/A17 (pull request 10 of the test repo, a contributor's step; folded in 2026-11-28): dsq15_fx2_v1, the 1.3x de-squeeze entry at
+  # 2.25:1, on top of S16. The header is the contributor's (hand-written, not from gen_fx2_write.py). The pinned A16 / A17 were built from
+  # the readcheck.c of the repo's commit ccfae57 and rebuild byte for byte from it; today's readcheck.c gives other bytes, as for every step.
+  "${CC[@]}" -DLEVEL=$L '-DWORDS_H="expected_words_dsq15_fx2_v1.h"' readcheck.c "$SEN" -o "$H/libJit_fx2_A$L.so"
+  # Y16/Y17 (a contributor's step, taken in 2026-11-28 after build/check_nrsoff_fx2.py): nrsoff_fx2_v1, the A7 IV's nrsoff_v1 at the FX2's
+  # address (CamNrOnOff, byte 0x1f43381). Hand-written header; the pinned libraries rebuild byte for byte from the repo's commit ccfae57.
+  # Named Z16/Z17 until 2026-11-29; the public repo's pull request 18 gave Z16/Z17 to og6144tcp_fx2_v1 (the recipes below).
+  "${CC[@]}" -DLEVEL=$L '-DWORDS_H="expected_words_nrsoff_fx2_v1.h"' readcheck.c "$SEN" -o "$H/libJit_fx2_Y$L.so"
 done
 for L in 19 20; do
   "${CC[@]}" -DLEVEL=$L '-DMP_H="expected_mp_ogfile2560_hs_s_fx2_v2.h"' -DAVCAM_PHYS=0x401000000UL readcheck.c -o "$H/libJit_fx2_L$L.so"
@@ -77,5 +85,27 @@ for L in 19 20; do
   "${CC[@]}" -DLEVEL=$L '-DMP_H="expected_mp_ogfilesi57_fx2_v1.h"' -DAVCAM_PHYS=0x401000000UL readcheck.c -o "$H/libJit_fx2_G$L.so"
 done
 "${CC[@]}" -DLEVEL=19 '-DMP_H="expected_mp_ogfile57r300m1_fx2_v3.h"' -DAVCAM_PHYS=0x401000000UL readcheck.c -o "$H/libJit_fx2_M19.so"
+# Pull request 18 of the public repo (a contributor's, merged 2026-11-29): open gate beyond 5.7K on PAL (../og_beyond57k/README.md). One letter per
+# size: V 5760x4224, X 6144x3968, Z 6144x4096, T 6528x4224, D 6528x4288; 5/6 sensor side (mode 0x880), 16/17 output words, 19/20 encoder side.
+# The headers are the contributor's (og_beyond57k/make_og_headers.py). The pinned libraries were built from the readcheck.c of the repo's commit
+# ccfae57 and rebuild byte for byte from it with this compiler and these flags (checked 2026-11-29); today's readcheck.c gives other bytes.
+for spec in "V og4224n880 og4224cp ogfile4224" "X og6144n880 og6144cp ogfile6144" "Z og6144tn880 og6144tcp ogfile6144t" "T og6528mn880 og6528mcp ogfile6528m" "D og6528gn880 og6528gcp ogfile6528g"; do
+  set -- $spec
+  for L in 5 6; do
+    "${CC[@]}" -DLEVEL=$L "-DSITES_H=\"expected_sites_$2_fx2_v1.h\"" "-DDESIGN_LABEL=\"$2_fx2_v1\"" -DIMAGER=0x1750860UL -DCTRL_DRVPARAM=0x6acU -DREC=0x170U \
+      readcheck.c "$SEN" -o "$H/libJit_fx2_$1$L.so"
+  done
+  for L in 16 17; do "${CC[@]}" -DLEVEL=$L "-DWORDS_H=\"expected_words_$3_fx2_v1.h\"" readcheck.c "$SEN" -o "$H/libJit_fx2_$1$L.so"; done
+  for L in 19 20; do "${CC[@]}" -DLEVEL=$L "-DMP_H=\"expected_mp_$4_fx2_v1.h\"" -DAVCAM_PHYS=0x401000000UL readcheck.c -o "$H/libJit_fx2_$1$L.so"; done
+done
 cd "$H"
-for N in L13 L14 L5 L6 B5 B6 H5 H6 Q5 Q6 P5 P6 K5 K6 J5 J6 K16 K17 L16 L17 F16 F17 L19 L20 N19 K19 K20 M19 I19 I20 G19 G20 S16 S17; do echo "$(sha256sum libJit_fx2_$N.so | cut -d' ' -f1) $(stat -c %s libJit_fx2_$N.so) $N"; done
+# Pull request 19 of the public repo (merged 2026-11-29): HEVC at 25p on PAL (../hevc25p.md). rdhevc.c / s25hevc.c include fx2read.c (built
+# with FX2READ_NO_CTOR) and change one instruction of appFw.so's code; -DHS_MODE=1 applies, 0 puts back. They rebuild byte for byte (2026-11-29).
+"${CC[@]}" -DDUMP=0 -DHS_MODE=1 rdhevc.c "$SEN" -o "$H/libJit_fx2_rdD.so"
+"${CC[@]}" -DDUMP=0 -DHS_MODE=0 rdhevc.c "$SEN" -o "$H/libJit_fx2_rdE.so"
+"${CC[@]}" -DDUMP=0 -DHS_MODE=1 s25hevc.c "$SEN" -o "$H/libJit_fx2_s25D.so"
+"${CC[@]}" -DDUMP=0 -DHS_MODE=0 s25hevc.c "$SEN" -o "$H/libJit_fx2_s25E.so"
+for N in L13 L14 L5 L6 B5 B6 H5 H6 Q5 Q6 P5 P6 K5 K6 J5 J6 K16 K17 L16 L17 F16 F17 L19 L20 N19 K19 K20 M19 I19 I20 G19 G20 S16 S17 A16 A17 Y16 Y17 \
+         V5 V6 V16 V17 V19 V20 X5 X6 X16 X17 X19 X20 Z5 Z6 Z16 Z17 Z19 Z20 T5 T6 T16 T17 T19 T20 D5 D6 D16 D17 D19 D20 rdD rdE s25D s25E; do
+  echo "$(sha256sum libJit_fx2_$N.so | cut -d' ' -f1) $(stat -c %s libJit_fx2_$N.so) $N"
+done

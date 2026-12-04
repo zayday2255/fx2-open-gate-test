@@ -35,7 +35,17 @@ CONSTS = {"a7iv_602": (0x4293C8, 874, 0x143C734, 0x50), "a7s3_501": (0x40AF34, 9
           # A6700 2.00 (2026-11-26, A6700 port): the ZV-E1's 0x4aadd8 (= A7C II 0x4b7354) at 0x4ab69c (match_thumb exact from both;
           # diff_consts 289 of 295 aligned: relocated targets and the base 0x19964c4 -> 0x199ec2c), the same 922 bytes to its pop at 0x4aba34.
           # Table at base + 0x50 = 0x199ec7c (modding/A6700_PORT_DMM_SIZE.md).
-          "a6700_200": (0x4AB69C, 922, 0x199EC2C, 0x50)}
+          "a6700_200": (0x4AB69C, 922, 0x199EC2C, 0x50),
+          # A1 4.00 (2026-11-28, A1 port): NOT the A1 II's 0x501834 (match_thumb / match_seed from it: no hit) but the A7S III's 0x40af34
+          # relinked at 0x4224d4 (match_thumb exact, one hit; match_seed 130 votes; diff_consts 290 of 294 aligned: relocated targets, the
+          # base 0x13ec260 -> 0x14b76c8, the byte 0x14a5a95 -> 0x1572284, and `movs r0, #1` where the A7S III has #0 at 0x42252a), the same
+          # 904 bytes to the next function 0x42285c. Table at base + 0x4c = 0x14b7714 (modding/A1_PORT_DMM_SIZE.md).
+          "a1_400": (0x4224D4, 904, 0x14B76C8, 0x4C),
+          # A7R V 4.00 (2026-11-29, A7R V port): the A7 IV's 0x4293c8 (= FX30 0x4644bc) relinked at 0x499534 (match_thumb exact, one hit, from
+          # both; match_seed 134 votes; diff_consts 268 of 275 aligned: relocated targets, the base 0x143c734 -> 0x1915b30 and the fields
+          # after +0x120 0x10 bytes earlier), 0x37e bytes to its pop at 0x4998b0. NOT the A7C II's / A1 II's 8192-wide form although the body
+          # has 8K modes. Table at base + 0x50 = 0x1915b80, the A7 IV's 16 entries (modding/A7R5_PORT_DMM_SIZE.md).
+          "a7r5_400": (0x499534, 0x37E, 0x1915B30, 0x50)}
 
 
 def table(build):

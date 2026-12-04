@@ -1,0 +1,1735 @@
+{
+ "generated_by": "build/build_dsqmenu_pp.py --build fx2_101",
+ "block_bytes": 6120,
+ "code_bytes": 4456,
+ "frame_rects": [
+  [
+   0,
+   0,
+   640,
+   480
+  ],
+  [
+   0,
+   60,
+   640,
+   360
+  ],
+  [
+   0,
+   80,
+   640,
+   320
+  ],
+  [
+   0,
+   90,
+   640,
+   300
+  ],
+  [
+   0,
+   99,
+   640,
+   282
+  ],
+  [
+   80,
+   0,
+   480,
+   480
+  ],
+  [
+   107,
+   0,
+   426,
+   480
+  ],
+  [
+   120,
+   0,
+   400,
+   480
+  ],
+  [
+   132,
+   0,
+   375,
+   480
+  ]
+ ],
+ "geometry": {
+  "0": {
+   "movie_rear_720x480": [
+    0,
+    0,
+    720,
+    480
+   ],
+   "movie_fit": 0,
+   "stills": {
+    "EVF (4:3; size for illustration)": [
+     0,
+     42,
+     1024,
+     684
+    ],
+    "rear panel (3:2)": [
+     0,
+     0,
+     720,
+     480
+    ],
+    "HDMI (16:9)": [
+     150,
+     0,
+     1620,
+     1080
+    ],
+    "changed_pairs": []
+   },
+   "flagged_picture_2": [
+    [
+     0,
+     167,
+     1024,
+     434
+    ],
+    [
+     0,
+     0,
+     720,
+     480
+    ],
+    [
+     0,
+     0,
+     1920,
+     1080
+    ]
+   ]
+  },
+  "1": {
+   "movie_rear_720x480": [
+    0,
+    60,
+    720,
+    360
+   ],
+   "movie_fit": 3,
+   "stills": {
+    "EVF (4:3; size for illustration)": [
+     0,
+     128,
+     1024,
+     512
+    ],
+    "rear panel (3:2)": [
+     0,
+     60,
+     720,
+     360
+    ],
+    "HDMI (16:9)": [
+     0,
+     60,
+     1920,
+     960
+    ],
+    "changed_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   },
+   "flagged_picture_2": [
+    [
+     0,
+     167,
+     1024,
+     434
+    ],
+    [
+     0,
+     87,
+     720,
+     306
+    ],
+    [
+     0,
+     0,
+     1920,
+     1080
+    ]
+   ]
+  },
+  "2": {
+   "movie_rear_720x480": [
+    0,
+    80,
+    720,
+    320
+   ],
+   "movie_fit": 3,
+   "stills": {
+    "EVF (4:3; size for illustration)": [
+     0,
+     157,
+     1024,
+     454
+    ],
+    "rear panel (3:2)": [
+     0,
+     80,
+     720,
+     320
+    ],
+    "HDMI (16:9)": [
+     0,
+     114,
+     1920,
+     852
+    ],
+    "changed_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   },
+   "flagged_picture_2": [
+    [
+     0,
+     167,
+     1024,
+     434
+    ],
+    [
+     0,
+     87,
+     720,
+     306
+    ],
+    [
+     0,
+     0,
+     1920,
+     1080
+    ]
+   ]
+  },
+  "3": {
+   "movie_rear_720x480": [
+    0,
+    90,
+    720,
+    300
+   ],
+   "movie_fit": 3,
+   "stills": {
+    "EVF (4:3; size for illustration)": [
+     0,
+     171,
+     1024,
+     426
+    ],
+    "rear panel (3:2)": [
+     0,
+     90,
+     720,
+     300
+    ],
+    "HDMI (16:9)": [
+     0,
+     140,
+     1920,
+     800
+    ],
+    "changed_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   },
+   "flagged_picture_2": [
+    [
+     0,
+     167,
+     1024,
+     434
+    ],
+    [
+     0,
+     87,
+     720,
+     306
+    ],
+    [
+     0,
+     0,
+     1920,
+     1080
+    ]
+   ]
+  },
+  "4": {
+   "movie_rear_720x480": [
+    0,
+    99,
+    720,
+    282
+   ],
+   "movie_fit": 3,
+   "stills": {
+    "EVF (4:3; size for illustration)": [
+     0,
+     184,
+     1024,
+     400
+    ],
+    "rear panel (3:2)": [
+     0,
+     99,
+     720,
+     282
+    ],
+    "HDMI (16:9)": [
+     0,
+     164,
+     1920,
+     752
+    ],
+    "changed_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   },
+   "flagged_picture_2": [
+    [
+     0,
+     167,
+     1024,
+     434
+    ],
+    [
+     0,
+     87,
+     720,
+     306
+    ],
+    [
+     0,
+     0,
+     1920,
+     1080
+    ]
+   ]
+  },
+  "5": {
+   "movie_rear_720x480": [
+    90,
+    0,
+    540,
+    480
+   ],
+   "movie_fit": 2,
+   "stills": {
+    "EVF (4:3; size for illustration)": [
+     80,
+     0,
+     864,
+     768
+    ],
+    "rear panel (3:2)": [
+     90,
+     0,
+     540,
+     480
+    ],
+    "HDMI (16:9)": [
+     353,
+     0,
+     1214,
+     1080
+    ],
+    "changed_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   },
+   "flagged_picture_2": [
+    [
+     0,
+     167,
+     1024,
+     434
+    ],
+    [
+     0,
+     0,
+     720,
+     480
+    ],
+    [
+     0,
+     0,
+     1920,
+     1080
+    ]
+   ]
+  },
+  "6": {
+   "movie_rear_720x480": [
+    120,
+    0,
+    480,
+    480
+   ],
+   "movie_fit": 2,
+   "stills": {
+    "EVF (4:3; size for illustration)": [
+     128,
+     0,
+     768,
+     768
+    ],
+    "rear panel (3:2)": [
+     120,
+     0,
+     480,
+     480
+    ],
+    "HDMI (16:9)": [
+     420,
+     0,
+     1080,
+     1080
+    ],
+    "changed_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   },
+   "flagged_picture_2": [
+    [
+     0,
+     167,
+     1024,
+     434
+    ],
+    [
+     0,
+     0,
+     720,
+     480
+    ],
+    [
+     0,
+     0,
+     1920,
+     1080
+    ]
+   ]
+  },
+  "7": {
+   "movie_rear_720x480": [
+    135,
+    0,
+    450,
+    480
+   ],
+   "movie_fit": 2,
+   "stills": {
+    "EVF (4:3; size for illustration)": [
+     152,
+     0,
+     720,
+     768
+    ],
+    "rear panel (3:2)": [
+     135,
+     0,
+     450,
+     480
+    ],
+    "HDMI (16:9)": [
+     454,
+     0,
+     1012,
+     1080
+    ],
+    "changed_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   },
+   "flagged_picture_2": [
+    [
+     0,
+     167,
+     1024,
+     434
+    ],
+    [
+     0,
+     0,
+     720,
+     480
+    ],
+    [
+     0,
+     0,
+     1920,
+     1080
+    ]
+   ]
+  },
+  "8": {
+   "movie_rear_720x480": [
+    149,
+    0,
+    422,
+    480
+   ],
+   "movie_fit": 2,
+   "stills": {
+    "EVF (4:3; size for illustration)": [
+     174,
+     0,
+     676,
+     768
+    ],
+    "rear panel (3:2)": [
+     149,
+     0,
+     422,
+     480
+    ],
+    "HDMI (16:9)": [
+     484,
+     0,
+     952,
+     1080
+    ],
+    "changed_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   },
+   "flagged_picture_2": [
+    [
+     0,
+     167,
+     1024,
+     434
+    ],
+    [
+     0,
+     0,
+     720,
+     480
+    ],
+    [
+     0,
+     0,
+     1920,
+     1080
+    ]
+   ]
+  }
+ },
+ "coprocessor_layout": {
+  "layout": "0x1fa42c",
+  "fit": "0x1f9e98",
+  "on_check": "0x73518c",
+  "calculator": "0x1fa0c0",
+  "ratio": "0x1fa328",
+  "note": "0x73518c returns 1 (calculator instead of the ratio function) when Sony's De-Squeeze record (object slot 0x798: byte 0 the code nonzero, byte 1 == 1) says on, unless the picture record's tag 0x17 byte is set, and only when the word at 0x11e1b0c + 4 (0x737cb6) or object slot 0x480 is nonzero. What those two are (possibly the movie state) is not resolved, so whether Sony's de-squeeze also takes over on stills is not known; the picture code is not tested. The block turns Sony's setting Off at every choice, in movie and on stills"
+ },
+ "cases": [
+  {
+   "case": "get, movie, movie 3:2 / stills 2.4:1: returns the movie state 0, nothing written, Sony's setting not touched",
+   "ok": true
+  },
+  {
+   "case": "get, stills, stills 3:2 / movie 2.4:1: returns the stills state 0, nothing written",
+   "ok": true
+  },
+  {
+   "case": "get, movie, movie 2:1 / stills 2.55:1: returns the movie state 1, nothing written, Sony's setting not touched",
+   "ok": true
+  },
+  {
+   "case": "get, stills, stills 2:1 / movie 2.55:1: returns the stills state 1, nothing written",
+   "ok": true
+  },
+  {
+   "case": "get, movie, movie 2.25:1 / stills 9:8 (1.33x turned): returns the movie state 2, nothing written, Sony's setting not touched",
+   "ok": true
+  },
+  {
+   "case": "get, stills, stills 2.25:1 / movie 9:8 (1.33x turned): returns the stills state 2, nothing written",
+   "ok": true
+  },
+  {
+   "case": "get, movie, movie 2.4:1 / stills 1:1 (1.5x turned): returns the movie state 3, nothing written, Sony's setting not touched",
+   "ok": true
+  },
+  {
+   "case": "get, stills, stills 2.4:1 / movie 1:1 (1.5x turned): returns the stills state 3, nothing written",
+   "ok": true
+  },
+  {
+   "case": "get, movie, movie 2.55:1 / stills 15:16 (1.6x turned): returns the movie state 4, nothing written, Sony's setting not touched",
+   "ok": true
+  },
+  {
+   "case": "get, stills, stills 2.55:1 / movie 15:16 (1.6x turned): returns the stills state 4, nothing written",
+   "ok": true
+  },
+  {
+   "case": "get, movie, movie 9:8 (1.33x turned) / stills 15:17 (1.7x turned): returns the movie state 5, nothing written, Sony's setting not touched",
+   "ok": true
+  },
+  {
+   "case": "get, stills, stills 9:8 (1.33x turned) / movie 15:17 (1.7x turned): returns the stills state 5, nothing written",
+   "ok": true
+  },
+  {
+   "case": "get, movie, movie 1:1 (1.5x turned) / stills 3:2: returns the movie state 6, nothing written, Sony's setting not touched",
+   "ok": true
+  },
+  {
+   "case": "get, stills, stills 1:1 (1.5x turned) / movie 3:2: returns the stills state 6, nothing written",
+   "ok": true
+  },
+  {
+   "case": "get, movie, movie 15:16 (1.6x turned) / stills 2:1: returns the movie state 7, nothing written, Sony's setting not touched",
+   "ok": true
+  },
+  {
+   "case": "get, stills, stills 15:16 (1.6x turned) / movie 2:1: returns the stills state 7, nothing written",
+   "ok": true
+  },
+  {
+   "case": "get, movie, movie 15:17 (1.7x turned) / stills 2.25:1: returns the movie state 8, nothing written, Sony's setting not touched",
+   "ok": true
+  },
+  {
+   "case": "get, stills, stills 15:17 (1.7x turned) / movie 2.25:1: returns the stills state 8, nothing written",
+   "ok": true
+  },
+  {
+   "case": "get while a value is staged (stills): the staged value (6), no coprocessor access",
+   "ok": true
+  },
+  {
+   "case": "set(5) on stills: stages 5",
+   "ok": true
+  },
+  {
+   "case": "set(9): ignored (9 states)",
+   "ok": true
+  },
+  {
+   "case": "commit(3169), movie, both from 3:2 to 3:2: movie and stills lines both at 3:2, nothing written; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3170), movie, both from 3:2 to 2:1: movie and stills lines both at 2:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3171), movie, both from 3:2 to 2.25:1: movie and stills lines both at 2.25:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1556), movie, both from 3:2 to 2.4:1: movie and stills lines both at 2.4:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1555), movie, both from 3:2 to 2.55:1: movie and stills lines both at 2.55:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1554), movie, both from 3:2 to 9:8 (1.33x turned): movie and stills lines both at 9:8 (1.33x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1553), movie, both from 3:2 to 1:1 (1.5x turned): movie and stills lines both at 1:1 (1.5x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1552), movie, both from 3:2 to 15:16 (1.6x turned): movie and stills lines both at 15:16 (1.6x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1551), movie, both from 3:2 to 15:17 (1.7x turned): movie and stills lines both at 15:17 (1.7x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3169), movie, both from 2:1 to 3:2: movie and stills lines both at 3:2, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3170), movie, both from 2:1 to 2:1: movie and stills lines both at 2:1, nothing written; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3171), movie, both from 2:1 to 2.25:1: movie and stills lines both at 2.25:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1556), movie, both from 2:1 to 2.4:1: movie and stills lines both at 2.4:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1555), movie, both from 2:1 to 2.55:1: movie and stills lines both at 2.55:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1554), movie, both from 2:1 to 9:8 (1.33x turned): movie and stills lines both at 9:8 (1.33x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1553), movie, both from 2:1 to 1:1 (1.5x turned): movie and stills lines both at 1:1 (1.5x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1552), movie, both from 2:1 to 15:16 (1.6x turned): movie and stills lines both at 15:16 (1.6x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1551), movie, both from 2:1 to 15:17 (1.7x turned): movie and stills lines both at 15:17 (1.7x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3169), movie, both from 2.25:1 to 3:2: movie and stills lines both at 3:2, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3170), movie, both from 2.25:1 to 2:1: movie and stills lines both at 2:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3171), movie, both from 2.25:1 to 2.25:1: movie and stills lines both at 2.25:1, nothing written; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1556), movie, both from 2.25:1 to 2.4:1: movie and stills lines both at 2.4:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1555), movie, both from 2.25:1 to 2.55:1: movie and stills lines both at 2.55:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1554), movie, both from 2.25:1 to 9:8 (1.33x turned): movie and stills lines both at 9:8 (1.33x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1553), movie, both from 2.25:1 to 1:1 (1.5x turned): movie and stills lines both at 1:1 (1.5x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1552), movie, both from 2.25:1 to 15:16 (1.6x turned): movie and stills lines both at 15:16 (1.6x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1551), movie, both from 2.25:1 to 15:17 (1.7x turned): movie and stills lines both at 15:17 (1.7x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3169), movie, both from 2.4:1 to 3:2: movie and stills lines both at 3:2, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3170), movie, both from 2.4:1 to 2:1: movie and stills lines both at 2:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3171), movie, both from 2.4:1 to 2.25:1: movie and stills lines both at 2.25:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1556), movie, both from 2.4:1 to 2.4:1: movie and stills lines both at 2.4:1, nothing written; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1555), movie, both from 2.4:1 to 2.55:1: movie and stills lines both at 2.55:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1554), movie, both from 2.4:1 to 9:8 (1.33x turned): movie and stills lines both at 9:8 (1.33x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1553), movie, both from 2.4:1 to 1:1 (1.5x turned): movie and stills lines both at 1:1 (1.5x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1552), movie, both from 2.4:1 to 15:16 (1.6x turned): movie and stills lines both at 15:16 (1.6x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1551), movie, both from 2.4:1 to 15:17 (1.7x turned): movie and stills lines both at 15:17 (1.7x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3169), movie, both from 2.55:1 to 3:2: movie and stills lines both at 3:2, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3170), movie, both from 2.55:1 to 2:1: movie and stills lines both at 2:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3171), movie, both from 2.55:1 to 2.25:1: movie and stills lines both at 2.25:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1556), movie, both from 2.55:1 to 2.4:1: movie and stills lines both at 2.4:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1555), movie, both from 2.55:1 to 2.55:1: movie and stills lines both at 2.55:1, nothing written; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1554), movie, both from 2.55:1 to 9:8 (1.33x turned): movie and stills lines both at 9:8 (1.33x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1553), movie, both from 2.55:1 to 1:1 (1.5x turned): movie and stills lines both at 1:1 (1.5x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1552), movie, both from 2.55:1 to 15:16 (1.6x turned): movie and stills lines both at 15:16 (1.6x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1551), movie, both from 2.55:1 to 15:17 (1.7x turned): movie and stills lines both at 15:17 (1.7x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3169), movie, both from 9:8 (1.33x turned) to 3:2: movie and stills lines both at 3:2, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3170), movie, both from 9:8 (1.33x turned) to 2:1: movie and stills lines both at 2:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3171), movie, both from 9:8 (1.33x turned) to 2.25:1: movie and stills lines both at 2.25:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1556), movie, both from 9:8 (1.33x turned) to 2.4:1: movie and stills lines both at 2.4:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1555), movie, both from 9:8 (1.33x turned) to 2.55:1: movie and stills lines both at 2.55:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1554), movie, both from 9:8 (1.33x turned) to 9:8 (1.33x turned): movie and stills lines both at 9:8 (1.33x turned), nothing written; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1553), movie, both from 9:8 (1.33x turned) to 1:1 (1.5x turned): movie and stills lines both at 1:1 (1.5x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1552), movie, both from 9:8 (1.33x turned) to 15:16 (1.6x turned): movie and stills lines both at 15:16 (1.6x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1551), movie, both from 9:8 (1.33x turned) to 15:17 (1.7x turned): movie and stills lines both at 15:17 (1.7x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3169), movie, both from 1:1 (1.5x turned) to 3:2: movie and stills lines both at 3:2, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3170), movie, both from 1:1 (1.5x turned) to 2:1: movie and stills lines both at 2:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3171), movie, both from 1:1 (1.5x turned) to 2.25:1: movie and stills lines both at 2.25:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1556), movie, both from 1:1 (1.5x turned) to 2.4:1: movie and stills lines both at 2.4:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1555), movie, both from 1:1 (1.5x turned) to 2.55:1: movie and stills lines both at 2.55:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1554), movie, both from 1:1 (1.5x turned) to 9:8 (1.33x turned): movie and stills lines both at 9:8 (1.33x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1553), movie, both from 1:1 (1.5x turned) to 1:1 (1.5x turned): movie and stills lines both at 1:1 (1.5x turned), nothing written; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1552), movie, both from 1:1 (1.5x turned) to 15:16 (1.6x turned): movie and stills lines both at 15:16 (1.6x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1551), movie, both from 1:1 (1.5x turned) to 15:17 (1.7x turned): movie and stills lines both at 15:17 (1.7x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3169), movie, both from 15:16 (1.6x turned) to 3:2: movie and stills lines both at 3:2, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3170), movie, both from 15:16 (1.6x turned) to 2:1: movie and stills lines both at 2:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3171), movie, both from 15:16 (1.6x turned) to 2.25:1: movie and stills lines both at 2.25:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1556), movie, both from 15:16 (1.6x turned) to 2.4:1: movie and stills lines both at 2.4:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1555), movie, both from 15:16 (1.6x turned) to 2.55:1: movie and stills lines both at 2.55:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1554), movie, both from 15:16 (1.6x turned) to 9:8 (1.33x turned): movie and stills lines both at 9:8 (1.33x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1553), movie, both from 15:16 (1.6x turned) to 1:1 (1.5x turned): movie and stills lines both at 1:1 (1.5x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1552), movie, both from 15:16 (1.6x turned) to 15:16 (1.6x turned): movie and stills lines both at 15:16 (1.6x turned), nothing written; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1551), movie, both from 15:16 (1.6x turned) to 15:17 (1.7x turned): movie and stills lines both at 15:17 (1.7x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3169), movie, both from 15:17 (1.7x turned) to 3:2: movie and stills lines both at 3:2, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3170), movie, both from 15:17 (1.7x turned) to 2:1: movie and stills lines both at 2:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3171), movie, both from 15:17 (1.7x turned) to 2.25:1: movie and stills lines both at 2.25:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1556), movie, both from 15:17 (1.7x turned) to 2.4:1: movie and stills lines both at 2.4:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1555), movie, both from 15:17 (1.7x turned) to 2.55:1: movie and stills lines both at 2.55:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1554), movie, both from 15:17 (1.7x turned) to 9:8 (1.33x turned): movie and stills lines both at 9:8 (1.33x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1553), movie, both from 15:17 (1.7x turned) to 1:1 (1.5x turned): movie and stills lines both at 1:1 (1.5x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1552), movie, both from 15:17 (1.7x turned) to 15:16 (1.6x turned): movie and stills lines both at 15:16 (1.6x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1551), movie, both from 15:17 (1.7x turned) to 15:17 (1.7x turned): movie and stills lines both at 15:17 (1.7x turned), nothing written; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3169), stills, both from 3:2 to 3:2: movie and stills lines both at 3:2, nothing written; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3170), stills, both from 3:2 to 2:1: movie and stills lines both at 2:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3171), stills, both from 3:2 to 2.25:1: movie and stills lines both at 2.25:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1556), stills, both from 3:2 to 2.4:1: movie and stills lines both at 2.4:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1555), stills, both from 3:2 to 2.55:1: movie and stills lines both at 2.55:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1554), stills, both from 3:2 to 9:8 (1.33x turned): movie and stills lines both at 9:8 (1.33x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1553), stills, both from 3:2 to 1:1 (1.5x turned): movie and stills lines both at 1:1 (1.5x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1552), stills, both from 3:2 to 15:16 (1.6x turned): movie and stills lines both at 15:16 (1.6x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1551), stills, both from 3:2 to 15:17 (1.7x turned): movie and stills lines both at 15:17 (1.7x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3169), stills, both from 2:1 to 3:2: movie and stills lines both at 3:2, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3170), stills, both from 2:1 to 2:1: movie and stills lines both at 2:1, nothing written; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3171), stills, both from 2:1 to 2.25:1: movie and stills lines both at 2.25:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1556), stills, both from 2:1 to 2.4:1: movie and stills lines both at 2.4:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1555), stills, both from 2:1 to 2.55:1: movie and stills lines both at 2.55:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1554), stills, both from 2:1 to 9:8 (1.33x turned): movie and stills lines both at 9:8 (1.33x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1553), stills, both from 2:1 to 1:1 (1.5x turned): movie and stills lines both at 1:1 (1.5x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1552), stills, both from 2:1 to 15:16 (1.6x turned): movie and stills lines both at 15:16 (1.6x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1551), stills, both from 2:1 to 15:17 (1.7x turned): movie and stills lines both at 15:17 (1.7x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3169), stills, both from 2.25:1 to 3:2: movie and stills lines both at 3:2, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3170), stills, both from 2.25:1 to 2:1: movie and stills lines both at 2:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3171), stills, both from 2.25:1 to 2.25:1: movie and stills lines both at 2.25:1, nothing written; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1556), stills, both from 2.25:1 to 2.4:1: movie and stills lines both at 2.4:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1555), stills, both from 2.25:1 to 2.55:1: movie and stills lines both at 2.55:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1554), stills, both from 2.25:1 to 9:8 (1.33x turned): movie and stills lines both at 9:8 (1.33x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1553), stills, both from 2.25:1 to 1:1 (1.5x turned): movie and stills lines both at 1:1 (1.5x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1552), stills, both from 2.25:1 to 15:16 (1.6x turned): movie and stills lines both at 15:16 (1.6x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1551), stills, both from 2.25:1 to 15:17 (1.7x turned): movie and stills lines both at 15:17 (1.7x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3169), stills, both from 2.4:1 to 3:2: movie and stills lines both at 3:2, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3170), stills, both from 2.4:1 to 2:1: movie and stills lines both at 2:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3171), stills, both from 2.4:1 to 2.25:1: movie and stills lines both at 2.25:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1556), stills, both from 2.4:1 to 2.4:1: movie and stills lines both at 2.4:1, nothing written; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1555), stills, both from 2.4:1 to 2.55:1: movie and stills lines both at 2.55:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1554), stills, both from 2.4:1 to 9:8 (1.33x turned): movie and stills lines both at 9:8 (1.33x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1553), stills, both from 2.4:1 to 1:1 (1.5x turned): movie and stills lines both at 1:1 (1.5x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1552), stills, both from 2.4:1 to 15:16 (1.6x turned): movie and stills lines both at 15:16 (1.6x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1551), stills, both from 2.4:1 to 15:17 (1.7x turned): movie and stills lines both at 15:17 (1.7x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3169), stills, both from 2.55:1 to 3:2: movie and stills lines both at 3:2, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3170), stills, both from 2.55:1 to 2:1: movie and stills lines both at 2:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3171), stills, both from 2.55:1 to 2.25:1: movie and stills lines both at 2.25:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1556), stills, both from 2.55:1 to 2.4:1: movie and stills lines both at 2.4:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1555), stills, both from 2.55:1 to 2.55:1: movie and stills lines both at 2.55:1, nothing written; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1554), stills, both from 2.55:1 to 9:8 (1.33x turned): movie and stills lines both at 9:8 (1.33x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1553), stills, both from 2.55:1 to 1:1 (1.5x turned): movie and stills lines both at 1:1 (1.5x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1552), stills, both from 2.55:1 to 15:16 (1.6x turned): movie and stills lines both at 15:16 (1.6x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1551), stills, both from 2.55:1 to 15:17 (1.7x turned): movie and stills lines both at 15:17 (1.7x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3169), stills, both from 9:8 (1.33x turned) to 3:2: movie and stills lines both at 3:2, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3170), stills, both from 9:8 (1.33x turned) to 2:1: movie and stills lines both at 2:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3171), stills, both from 9:8 (1.33x turned) to 2.25:1: movie and stills lines both at 2.25:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1556), stills, both from 9:8 (1.33x turned) to 2.4:1: movie and stills lines both at 2.4:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1555), stills, both from 9:8 (1.33x turned) to 2.55:1: movie and stills lines both at 2.55:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1554), stills, both from 9:8 (1.33x turned) to 9:8 (1.33x turned): movie and stills lines both at 9:8 (1.33x turned), nothing written; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1553), stills, both from 9:8 (1.33x turned) to 1:1 (1.5x turned): movie and stills lines both at 1:1 (1.5x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1552), stills, both from 9:8 (1.33x turned) to 15:16 (1.6x turned): movie and stills lines both at 15:16 (1.6x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1551), stills, both from 9:8 (1.33x turned) to 15:17 (1.7x turned): movie and stills lines both at 15:17 (1.7x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3169), stills, both from 1:1 (1.5x turned) to 3:2: movie and stills lines both at 3:2, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3170), stills, both from 1:1 (1.5x turned) to 2:1: movie and stills lines both at 2:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3171), stills, both from 1:1 (1.5x turned) to 2.25:1: movie and stills lines both at 2.25:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1556), stills, both from 1:1 (1.5x turned) to 2.4:1: movie and stills lines both at 2.4:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1555), stills, both from 1:1 (1.5x turned) to 2.55:1: movie and stills lines both at 2.55:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1554), stills, both from 1:1 (1.5x turned) to 9:8 (1.33x turned): movie and stills lines both at 9:8 (1.33x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1553), stills, both from 1:1 (1.5x turned) to 1:1 (1.5x turned): movie and stills lines both at 1:1 (1.5x turned), nothing written; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1552), stills, both from 1:1 (1.5x turned) to 15:16 (1.6x turned): movie and stills lines both at 15:16 (1.6x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1551), stills, both from 1:1 (1.5x turned) to 15:17 (1.7x turned): movie and stills lines both at 15:17 (1.7x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3169), stills, both from 15:16 (1.6x turned) to 3:2: movie and stills lines both at 3:2, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3170), stills, both from 15:16 (1.6x turned) to 2:1: movie and stills lines both at 2:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3171), stills, both from 15:16 (1.6x turned) to 2.25:1: movie and stills lines both at 2.25:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1556), stills, both from 15:16 (1.6x turned) to 2.4:1: movie and stills lines both at 2.4:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1555), stills, both from 15:16 (1.6x turned) to 2.55:1: movie and stills lines both at 2.55:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1554), stills, both from 15:16 (1.6x turned) to 9:8 (1.33x turned): movie and stills lines both at 9:8 (1.33x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1553), stills, both from 15:16 (1.6x turned) to 1:1 (1.5x turned): movie and stills lines both at 1:1 (1.5x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1552), stills, both from 15:16 (1.6x turned) to 15:16 (1.6x turned): movie and stills lines both at 15:16 (1.6x turned), nothing written; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1551), stills, both from 15:16 (1.6x turned) to 15:17 (1.7x turned): movie and stills lines both at 15:17 (1.7x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3169), stills, both from 15:17 (1.7x turned) to 3:2: movie and stills lines both at 3:2, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3170), stills, both from 15:17 (1.7x turned) to 2:1: movie and stills lines both at 2:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(3171), stills, both from 15:17 (1.7x turned) to 2.25:1: movie and stills lines both at 2.25:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1556), stills, both from 15:17 (1.7x turned) to 2.4:1: movie and stills lines both at 2.4:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1555), stills, both from 15:17 (1.7x turned) to 2.55:1: movie and stills lines both at 2.55:1, one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1554), stills, both from 15:17 (1.7x turned) to 9:8 (1.33x turned): movie and stills lines both at 9:8 (1.33x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1553), stills, both from 15:17 (1.7x turned) to 1:1 (1.5x turned): movie and stills lines both at 1:1 (1.5x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1552), stills, both from 15:17 (1.7x turned) to 15:16 (1.6x turned): movie and stills lines both at 15:16 (1.6x turned), one layout request; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1551), stills, both from 15:17 (1.7x turned) to 15:17 (1.7x turned): movie and stills lines both at 15:17 (1.7x turned), nothing written; Sony's setting was Off (not committed)",
+   "ok": true
+  },
+  {
+   "case": "commit(1555) in movie with movie 2.25:1 and stills 3:2: both at 2.55:1, one layout request",
+   "ok": true
+  },
+  {
+   "case": "commit(1555) in stills with movie 2.25:1 and stills 3:2: both at 2.55:1, one layout request",
+   "ok": true
+  },
+  {
+   "case": "commit(3169) in movie with movie 2.4:1 and stills 2:1: both at 3:2, one layout request",
+   "ok": true
+  },
+  {
+   "case": "commit(3169) in stills with movie 2.4:1 and stills 2:1: both at 3:2, one layout request",
+   "ok": true
+  },
+  {
+   "case": "commit(1553) in movie with movie 3:2 and stills 2.25:1: both at 1:1 (1.5x turned), one layout request",
+   "ok": true
+  },
+  {
+   "case": "commit(1553) in stills with movie 3:2 and stills 2.25:1: both at 1:1 (1.5x turned), one layout request",
+   "ok": true
+  },
+  {
+   "case": "commit(3170) in movie with movie 2:1 and stills 15:17 (1.7x turned): both at 2:1, one layout request",
+   "ok": true
+  },
+  {
+   "case": "commit(3170) in stills with movie 2:1 and stills 15:17 (1.7x turned): both at 2:1, one layout request",
+   "ok": true
+  },
+  {
+   "case": "commit(3171) in movie with movie 2.4:1 and stills 2.4:1: both at 2.25:1, one layout request",
+   "ok": true
+  },
+  {
+   "case": "commit(3171) in stills with movie 2.4:1 and stills 2.4:1: both at 2.25:1, one layout request",
+   "ok": true
+  },
+  {
+   "case": "turning the stills de-squeeze on (3:2 -> 2.39:1): SF and SK before the switches SJ then SS (last)",
+   "ok": true
+  },
+  {
+   "case": "turning it off (2.39:1 -> 3:2): the switches SS then SJ first, every stills word stock afterwards",
+   "ok": true
+  },
+  {
+   "case": "2.39:1 -> 1.6V: fits 3,3,3 -> 2,2,2 and SK n/d 16/15; the switches stay on",
+   "ok": true
+  },
+  {
+   "case": "movie 3:2 -> 2.55:1: line A fit 3 and line B moveq 20/51 (the conditional form kept), the three movie entries (0, 99, 640, 282)",
+   "ok": true
+  },
+  {
+   "case": "commit in playback (system mode 4): refused, nothing read, Sony's setting not touched",
+   "ok": true
+  },
+  {
+   "case": "commit(3168) on stills, not one of ours: refused (0), nothing read, Sony's setting not touched",
+   "ok": true
+  },
+  {
+   "case": "commit(3172) on stills, not one of ours: refused (0), nothing read, Sony's setting not touched",
+   "ok": true
+  },
+  {
+   "case": "commit(1550) on stills, not one of ours: refused (0), nothing read, Sony's setting not touched",
+   "ok": true
+  },
+  {
+   "case": "commit(1557) on stills, not one of ours: refused (0), nothing read, Sony's setting not touched",
+   "ok": true
+  },
+  {
+   "case": "commit(0) on stills, not one of ours: refused (0), nothing read, Sony's setting not touched",
+   "ok": true
+  },
+  {
+   "case": "avail: 0 in movie and on stills, 1 in playback (4) and in other modes (0, 6)",
+   "ok": true
+  },
+  {
+   "case": "cond (the borrowed rows' condition): 1, no call, nothing read or made",
+   "ok": true
+  },
+  {
+   "case": "stills, without the screen step (line A 3 and the movie entries stock): the stills lines are written (1), the movie lines untouched",
+   "ok": true
+  },
+  {
+   "case": "the same in movie: refused (0) for movie, nothing of the movie lines written, the stills lines written",
+   "ok": true
+  },
+  {
+   "case": "line A not as line B's state (fit 3 with a turned-lens line B): movie refused, nothing of A/B/T written",
+   "ok": true
+  },
+  {
+   "case": "a guard of line A not as expected: movie refused, A, B and the movie entries unchanged",
+   "ok": true
+  },
+  {
+   "case": "a guard of line B not as expected: movie refused, A, B and the movie entries unchanged",
+   "ok": true
+  },
+  {
+   "case": "a guard of movie entry T0 not as expected: that entry unchanged, the other two and A/B written",
+   "ok": true
+  },
+  {
+   "case": "a guard of movie entry T1 not as expected: that entry unchanged, the other two and A/B written",
+   "ok": true
+  },
+  {
+   "case": "a guard of movie entry T2 not as expected: that entry unchanged, the other two and A/B written",
+   "ok": true
+  },
+  {
+   "case": "a guard of SS not as expected (stills): no stills word written (every stills line checked first); movie written all the same; returns 0",
+   "ok": true
+  },
+  {
+   "case": "a guard of SF not as expected (stills): no stills word written (every stills line checked first); movie written all the same; returns 0",
+   "ok": true
+  },
+  {
+   "case": "a guard of SK not as expected (stills): no stills word written (every stills line checked first); movie written all the same; returns 0",
+   "ok": true
+  },
+  {
+   "case": "a guard of SJ not as expected (stills): no stills word written (every stills line checked first); movie written all the same; returns 0",
+   "ok": true
+  },
+  {
+   "case": "stills constants SK in no known state: stills untouched, get shows 0 (3:2)",
+   "ok": true
+  },
+  {
+   "case": "a half-written earlier attempt (stills 2.39:1 with the shortcut still off): the next choice finishes it (switches on)",
+   "ok": true
+  },
+  {
+   "case": "the write of the line holding B and SK fails (2:1 -> 1.33V, stills): returns 0; line A left at the target (fit 2, as lcdcycle leaves it), B and SK still 2:1's, SF written (2, 2, 2), the switches unchanged, one layout request",
+   "ok": true
+  },
+  {
+   "case": "_Z9dmm_allocjPj fails: commit returns 0, nothing changed, nothing left mapped or open",
+   "ok": true
+  },
+  {
+   "case": "sen_dma_transfer fails: commit returns 0, nothing changed, nothing left mapped or open",
+   "ok": true
+  },
+  {
+   "case": "alloc fails: commit returns 0, nothing changed, nothing left mapped or open",
+   "ok": true
+  },
+  {
+   "case": "a write is lost (read back differs): commit returns 0",
+   "ok": true
+  },
+  {
+   "case": "stills 3:2 -> 1.5V: the first table's entry 5, which straddles two 64-byte lines, holds (107, 0, 426, 480) in both halves; B's line also holds SK, T0's line ST0b: each written without undoing the other",
+   "ok": true
+  },
+  {
+   "case": "movie, Sony's De-Squeeze on (1.3x): Sony's getter, then Sony's commit(3169) (its Off row), then getter again, all before the first coprocessor access; then the lines; native 1, natives 1",
+   "ok": true
+  },
+  {
+   "case": "stills, Sony's De-Squeeze on (1.3x): Sony's getter, then Sony's commit(3169) (its Off row), then getter again, all before the first coprocessor access; then the lines; native 1, natives 1",
+   "ok": true
+  },
+  {
+   "case": "Sony's De-Squeeze on (2.0x) and the choice is the state the lines hold already: Sony's commit(Off) all the same, nothing written",
+   "ok": true
+  },
+  {
+   "case": "Sony's commit leaves it on: native 3, our lines written all the same",
+   "ok": true
+  },
+  {
+   "case": "Sony's getter not the file's code: neither called (native 2), our lines written all the same",
+   "ok": true
+  },
+  {
+   "case": "Sony's commit not the file's code: neither called (native 2), our lines written all the same",
+   "ok": true
+  },
+  {
+   "case": "avail, get, set and cond never call Sony's getter or commit",
+   "ok": true
+  },
+  {
+   "case": "labels (first call, on stills): the 6 records ['2.25:1', '2.55:1', '1.33V', '1.5V', '1.6V', '1.7V'] in order, each RecordPtr in the data page, each id into its row's text and help (data segment) through /proc/self/mem",
+   "ok": true
+  },
+  {
+   "case": "labels: later calls make nothing",
+   "ok": true
+  },
+  {
+   "case": "labels: one row not as expected: state 4, no record made, nothing written",
+   "ok": true
+  },
+  {
+   "case": "labels: the rows hold an earlier block's runtime ids: replaced by new ones (state 1)",
+   "ok": true
+  },
+  {
+   "case": "labels: the second record cannot be made: state 3, avail still answers (0 in movie), no descriptor left open",
+   "ok": true
+  },
+  {
+   "case": "labels: libObj not the expected code: state 2, avail still answers (0 in movie), no descriptor left open",
+   "ok": true
+  },
+  {
+   "case": "labels: dlsym does not find sys_getInstance: state 2, avail still answers (0 in movie), no descriptor left open",
+   "ok": true
+  },
+  {
+   "case": "labels: the resource manager is not set up: state 3, avail still answers (0 in movie), no descriptor left open",
+   "ok": true
+  },
+  {
+   "case": "labels: its table is null: state 3, avail still answers (0 in movie), no descriptor left open",
+   "ok": true
+  },
+  {
+   "case": "labels: the maker returns an id of another kind: state 3, avail still answers (0 in movie), no descriptor left open",
+   "ok": true
+  },
+  {
+   "case": "labels: /proc/self/mem cannot be opened: state 5, avail still answers (0 in movie), no descriptor left open",
+   "ok": true
+  },
+  {
+   "case": "labels: the write is short: state 5, avail still answers (0 in movie), no descriptor left open",
+   "ok": true
+  },
+  {
+   "case": "labels: the second record fails: the first row written, the others the file's",
+   "ok": true
+  }
+ ]
+}

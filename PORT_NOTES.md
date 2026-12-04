@@ -270,6 +270,91 @@ and their putbacks; app 0.7.
 **Not known:** anything of it on an FX2; the request word +0x88 a real recording sends (the emulation uses 3, the 4K path that records); 5.7K
 with SteadyShot Active; in-camera playback of 5.7K (never on the A7 IV); 3840 × 2560 S-I (not run on the A7 IV either; 5.7K S-I was, F1014).
 
+## The De-Squeeze Display menu: kit 1.0 (2026-11-29; built and emulated, not yet run on an FX2)
+
+The A7 IV's `dsqmenu_v7` (nine choices, movie and stills, one setting for both, a custom key) is ported as **`dsqmenu_fx2_v1`**: step
+**U37**, put back **U38**. Its full write-up is `windows/tools/modding/fx2/FX2_PORT_DSQMENU.md`.
+
+**The menu branch.** The FX2's appFw.so has the A7C II's menu code, not the A7 IV's:
+- the option rows (0xb8 bytes) and the leaves are in the data segment (RELRO), not in the first segment;
+- the column comes from the product index: the FX2 is index 0, so menu_item 25 and column 0.
+
+Sony's own De-Squeeze Display is shown in column 0 (leaf 1057, rows 3169–3171: Off / 1.3x / 2.0x, setting 0x7ef). The design replaces its
+three rows with nine:
+- rows 3169–3171 and six donor rows (1556..1551 of the hidden Angle leaf), re-labelled: value 0..8, setting 0x7ef, group 1045 in the
+  start-up option map;
+- the leaf's row pointer goes to a nine-row copy inside the block, its get / set / commit / availability pointers go to the block, and its
+  count goes from 3 to 9;
+- the custom key: slot 5 of the Display Option group (data index 0x421, the key types of Gamma Disp. Assist Typ.); the key opens the
+  selector, screen 0xd4;
+- the events: Viewfinder Magnifi.'s pair, a leaf that is hidden on the FX2, mapped to menu id 1045.
+
+The six new texts (2.25:1, 2.55:1, 1.33V, 1.5V, 1.6V, 1.7V) are runtime text records, made through libObj as on the A7 IV.
+
+| Kind | Count |
+|---|---:|
+| first-segment sites (custom keys) | 3 |
+| data-segment sites | 13 |
+| label slots | 12 |
+| relocated pointers | 20 |
+| start-up map values | 8 |
+
+**The block** is 6,120 bytes, the same code as v7 with this build's constants. On each choice it writes the coprocessor's preview lines
+through Sony's own DMA, then asks for a new layout, as v7 does.
+- Movie: the fit word 0x1f9eec, which the screen step S16 also sets; the ratio constants 0x1fa35c / 0x1fa360, in this branch's
+  conditional form; frame entry 8 of the three frame tables.
+- Stills: the shortcut 0x1f9e9c, picture 1's fits 0x1f9f00.., picture 5's constants 0x1fa370 / 0x1fa374, picture 1's tbb byte
+  0x1fa33f, frame entry 5.
+
+The FX2's own fit function (0x1f9e98) and ratio function (0x1fa328) were run in Unicorn for every state: every rear-panel, EVF and HDMI
+rectangle equals the A7 IV's. The 3:2 state is exactly S16's, so the menu needs S16. Without S16 the block refuses the movie lines and
+writes nothing there.
+
+**Sony's own De-Squeeze is set to Off.** While setting 0x7ef is on, the layout (0x1fa42c) uses Sony's de-squeeze calculator 0x1fa0c0
+instead of the ratio function, which would hide the new lines. So at each choice the block works in this order:
+1. It checks the first eight code words of Sony's getter (0x1ee31dc) and commit (0x1f671cc).
+2. It calls the getter.
+3. If the setting is on, it calls Sony's commit with the Off row (3169), as Sony's menu does when Off is picked.
+4. It calls the getter again.
+5. It writes the lines.
+
+The menu machine runs the real block in the camera's own menu code. There it called Sony's real getter and Sony's real commit(3169),
+which gave value 0 and called Sony's apply with 0. That apply needs run-time objects and was stood in. Whether the coprocessor follows
+at once is a camera question. The setting stays Off after a battery pull, because Sony's commit stores it.
+
+**The helper:** the A7 IV helper's levels 36–38, from the same `readcheck.c` with `-DPB_H=helper_pp/expected_pb_dsqmenu_fx2_v1.h`
+(written by `helper_pp/gen_pb_pp.py`).
+
+| Library | Bytes | SHA-256 |
+|---|---:|---|
+| U37 (apply) | 35,400 | `e8737c57` |
+| U38 (put back) | 33,792 | `38c82cf2` |
+
+The published `helper/readcheck.c` is the map's with the research-only levels 39 and 40 cut out. The publish builds U37 and U38 again from
+it and checks them byte for byte. Because the label slots are in the data segment here, a second U37 before the first menu use says DONE
+rather than NOTHING TO DO. That is harmless.
+
+**Checks, all passing:**
+
+| Check | Result |
+|---|---|
+| the block, emulated | 245 cases |
+| the menu machine (the camera's own menu code with the design and the real block) | 18 checks |
+| the earlier menu study, A7C II and FX2 | 19 / 19 each |
+| the library checks | 25, 27, 26 |
+| the helper on a model of the camera application | 89 checks |
+| the kit: `--dsq-menu` forms as dry runs (one simulated session each), the refused forms, the app's checks | pass |
+
+**Put back.** U38 restores every menu site and leaves the block mapped. The preview lines stay at the last choice, so **choose 3:2
+first**: S17, the screen step's put back, checks those lines and refuses any other state.
+
+**Not known:**
+- anything of it on an FX2;
+- whether this branch shows the texts written into the rows (it does on the A7 IV);
+- Sony's apply with Off, and the coprocessor's response to it;
+- whether Sony's de-squeeze also takes over on stills (two conditions of 0x73518c are unresolved; the block sets it Off in both modes);
+- the frame widgets on the rear panel, as for S16.
+
 ## What the FX2 is
 
 - **The sensor is the A7 IV's.**

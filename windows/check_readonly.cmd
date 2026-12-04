@@ -1,7 +1,10 @@
 @echo off
+set "VERSION=1.0"
+title FX2 open gate check - kit %VERSION%
 rem FX2 (firmware 1.01): read-only check of the open-gate sites. Verdict READY / NOT READY.
 rem READ-ONLY: nothing in the camera's memory or settings is changed. Extra options are passed on, e.g.  --dry-run  --selftest
 cd /d "%~dp0"
+echo ==== FX2 open gate check (read-only), kit %VERSION% ====
 if not exist ".venv\Scripts\python.exe" (
   echo Python environment missing: run setup.cmd first.
   pause

@@ -116,28 +116,117 @@ WRITE_STEPS = {
     "S17": ("libJit_fx2_S17.so", "34075aa0bf39d67ca5623bc0913599fd3c2ada3916bb2ba99d63bc214339b0d8", "put back the screen words lcd32dsq_fx2_v1"),
     # LOCAL (2026-11-27, not from the kit author): the A7 IV kit's nrsoff_v1 at the FX2's address (helper/expected_words_nrsoff_fx2_v1.h:
     # CamNrOnOff 0x1f43381, guarded by the code that reads it). Same level 16/17 code as S16. Not run on any camera.
-    "Z16": ("libJit_fx2_Z16.so", "5500ad1164c29d1c18e04208c328d9941502dd1a773eca8f0b389f0e622193ea", "LOCAL: spatial noise reduction off nrsoff_fx2_v1 (the camera's own switch CamNrOnOff, byte 0x1f43381, 0 to 1)"),
-    "Z17": ("libJit_fx2_Z17.so", "baf783cce46f43146fdf756a79f5d398ab7cfd73be1667f8855dc244bd34e57e", "LOCAL: put back spatial noise reduction (nrsoff_fx2_v1)"),
+    # Letter Y since 2026-11-29: it was Z16 / Z17, but the public repo's pull request 18 gave Z16 / Z17 to og6144tcp_fx2_v1 (below),
+    # and the public meaning wins. Same libraries, same bytes, only the file names changed.
+    "Y16": ("libJit_fx2_Y16.so", "5500ad1164c29d1c18e04208c328d9941502dd1a773eca8f0b389f0e622193ea", "LOCAL: spatial noise reduction off nrsoff_fx2_v1 (the camera's own switch CamNrOnOff, byte 0x1f43381, 0 to 1)"),
+    "Y17": ("libJit_fx2_Y17.so", "baf783cce46f43146fdf756a79f5d398ab7cfd73be1667f8855dc244bd34e57e", "LOCAL: put back spatial noise reduction (nrsoff_fx2_v1)"),
     # LOCAL (2026-11-27): the menu's De-Squeeze Display 1.3x shows 2.25:1 (a 3:2 frame through a 1.5x anamorphic lens) instead of S16's
     # 1.95:1 (helper/expected_words_dsq15_fx2_v1.h). On top of S16 only (its stock bytes are S16's). Display only. Not run on any camera.
     "A16": ("libJit_fx2_A16.so", "cd6f420299a297aab6c2df3665e3b799946615a4220f42d5a4f04e87d1119886", "LOCAL: De-Squeeze Display 1.3x entry shows 2.25:1 for 1.5x anamorphic lenses (dsq15_fx2_v1, on top of S16)"),
     "A17": ("libJit_fx2_A17.so", "f190f3c211b501d1ea8291439d2092b254c5be7a4be8844450eaafe1e0ac4764", "LOCAL: put back S16's 1.3x shape (1.95:1)"),
-    # LOCAL (2026-11-27) SD-boot test: these WRITE TO FLASH (/setting), not RAM — the first persistent write in this kit. Delivered by the
-    # same guarded Jiritsu path (SHA-pin, one write + deletes, auto-removed), but what the loaded library does (write /setting) the packet
-    # guard cannot police. Recovery: V17, or delete /setting/mode/preload over USB service mode, or a stock firmware update. See FX2_Report/sdboot_test/RUNBOOK.md.
-    "V16": ("libJit_fx2_V16.so", "8c4236211ab1927ecabd0a705db9497309c67e677d2b7b51443e60e55c6f8758", "LOCAL/FLASH: install milestone-1 process-aware preload (marks which processes ld.so.preload loads into, esp. im.elf)"),
-    "V17": ("libJit_fx2_V17.so", "c3f42e5f7b3d7290b9a517ac1570e24bbc5209318c59b14e3125e84fa0228092", "LOCAL/FLASH: remove /etc/ld.so.preload and every /etc fx2* marker (getdents cleanup) + /setting"),
-    "V18": ("libJit_fx2_V18.so", "7119d7ee914eab9b9d2659837cbd8372d02f1f54e46a91033e4ccd994c8aa9eb", "LOCAL: read /etc/fx2_preload_ran and report whether the /etc/ld.so.preload fired (read-only)"),
-    "V20": ("libJit_fx2_V20.so", "2615ed910db1bf1803e69b3cd39b4be1ffff1b458161162922e74818d6f4c3ac", "LOCAL: list /etc processes that loaded the preload (read-only, getdents)"),
-    "V24": ("libJit_fx2_V24.so", "5f9e95e6f8d09c20e14b0926f577a1a8203ff4da364ca40a61df077c099b0663", "LOCAL: im.elf maps - bytes + lib/ld/marker presence (read-only)"),
-    "V23": ("libJit_fx2_V23.so", "06701a5abb75e786d29163111701b32a12326f5e80d88da9777cd8c935a0111d", "LOCAL: scan im.elf /proc/self/maps for the preload marker - read-only"),
-    "V22": ("libJit_fx2_V22.so", "09b3905827db7ed418a4e0efcca832bf8a3204b877c11a0fd86d2214fa597369", "LOCAL: read im.elf AT_SECURE (auxv) + LD_/GLIBC env - read-only"),
-    "V21": ("libJit_fx2_V21.so", "370c8eb7d3f4bef5559b10c50442629ddeba7a4f931a95406a45c661e60cc055", "LOCAL: live /proc probe of a running im.elf (ns/mnt, root, caps) - read-only, per maccer_acer"),
-    "V19": ("libJit_fx2_V19.so", "cd3dec720feae11a99207c5f3ae4dfd1181d98dbdddd853d299a19f4373fffcd", "LOCAL: diagnostic - report which processes the preload loaded into (any/im.elf/bootin/sen)"),
+    # Pull request 18 of the public repo (a contributor's, merged 2026-11-29; folded into the map the same day, libraries and headers byte for byte):
+    # Open gate beyond 5.7K on a PAL FX2 (mode 0x880, XAVC S 4K 25p), og_beyond57k/README.md. Each size: sensor records (5/6), the output
+    # words (16/17: output size and, from 6144x4096 up, the three key-0x5f2 output units enlarged), the encoder (19/20). PAL only.
+    # 5760x4224 (ran on a PAL FX2 2026-11-28)
+    "V5": ("libJit_fx2_V5.so", "113f545bd3d37307991852713e4e32fc79765e9ce7a28e7a03a7b6babca78235", "apply the sensor side og4224n880_fx2_v1 (PAL 0x880: 5.7K cells and stored record, first-stage records 5760x4224)"),
+    "V6": ("libJit_fx2_V6.so", "3127f1c06236823eb1e44feb089703d15d1b51f346b877115a5ca29749987304", "put back the sensor side og4224n880_fx2_v1"),
+    "V16": ("libJit_fx2_V16.so", "e585ce955b07f78693c83c5066877c7cbc7220edfc72407eecb623d8c22b7230", "apply the output side og4224cp_fx2_v1 (og57cp_fx2_v3 with the output size 5760x4224: same 30.8 MB unit)"),
+    "V17": ("libJit_fx2_V17.so", "532bba8fc77e336272d19b7a552babcd2c0c3de87d1d5bc0cdae370504683427", "put back the output side og4224cp_fx2_v1"),
+    "V19": ("libJit_fx2_V19.so", "d7ee30470bc96afd2a2f23fa7ce88b2dcf26789488e99f701d3e2bfb57126dd0", "apply the encoder side ogfile4224_fx2_v1 (5.7K encoder with raster heights 4224, first-core rows 2112, MP4 height 4224)"),
+    "V20": ("libJit_fx2_V20.so", "28c4a16884a01e854279d510eabb3d7afb876763dc27cd68f0e69492b51d8375", "put back the encoder side ogfile4224_fx2_v1"),
+    # 6144x3968 (ran on a PAL FX2 2026-11-28)
+    "X5": ("libJit_fx2_X5.so", "94227037a63826752085edca7f1073ac8f9567afed6d0281834b4454ec7f13b4", "apply the sensor side og6144n880_fx2_v1 (PAL 0x880: first-stage records 6144x3968, colpad 10, rowpad 6)"),
+    "X6": ("libJit_fx2_X6.so", "3e7c94b25c5c1132e0502bdfdb2f1234429e41d18ee27b3c2c675b49a640c196", "put back the sensor side og6144n880_fx2_v1"),
+    "X16": ("libJit_fx2_X16.so", "04a2a62125eb2fbff51561c8e5280d0ae575dda514e3874eb54af77cf7f50d4a", "apply the output side og6144cp_fx2_v1 (output size 6144x3968, same 30.8 MB unit)"),
+    "X17": ("libJit_fx2_X17.so", "5bc163305c4ebea792d55b13372312ad7b0c603ba8c3fbd613aa2c27045a2490", "put back the output side og6144cp_fx2_v1"),
+    "X19": ("libJit_fx2_X19.so", "bffb6b855cbbd3fef7e9e562ed253c5b262ac7678ae1af4d5a655c6b63f9695f", "apply the encoder side ogfile6144_fx2_v1 (raster 6144x3968, +0x4c 9216, first-core rows 1984, MP4 size 6144x3968)"),
+    "X20": ("libJit_fx2_X20.so", "1adf8b908b5c943b120ffcee8787fd9206d8c2b970f9e582b8f83ba9c1e6c97c", "put back the encoder side ogfile6144_fx2_v1"),
+    # 6144x4096 (ran on a PAL FX2 2026-11-28)
+    "Z5": ("libJit_fx2_Z5.so", "a56a81e88d55f79ffdd4b3da16b5d9c56b2eedb6f52a43e3b15d79dd3f6c1c61", "apply the sensor side og6144tn880_fx2_v1 (PAL 0x880: first-stage records 6144x4096, square pixels)"),
+    "Z6": ("libJit_fx2_Z6.so", "fe8405a99199ff165af60a16c8c40b9f08a9964a66c940e90f2a046906b79fe4", "put back the sensor side og6144tn880_fx2_v1"),
+    "Z16": ("libJit_fx2_Z16.so", "df908c6afbf67d902231550bf61840bb225157cf45ea1477bab5ceb1d8160d61", "apply the output side og6144tcp_fx2_v1 (output size 6144x4096, output unit 32,505,856 B instead of 30,824,400)"),
+    "Z17": ("libJit_fx2_Z17.so", "fbe9986c5bfe2fcbcf3fd8dda5c039e76e88665de7595426de76825bd8165777", "put back the output side og6144tcp_fx2_v1"),
+    "Z19": ("libJit_fx2_Z19.so", "ad0978ff51ff52fa6363bc7a13d664d007cd63cb623c95ec894e6feae5875c8b", "apply the encoder side ogfile6144t_fx2_v1 (raster 6144x4096, MP4 size 6144x4096)"),
+    "Z20": ("libJit_fx2_Z20.so", "2489ea03d1c3c19a2b60c572188ed5f1e9c17809bc3d86b916570bc2108ddd39", "put back the encoder side ogfile6144t_fx2_v1"),
+    # 6528x4224 (ran on a PAL FX2 2026-11-28)
+    "T5": ("libJit_fx2_T5.so", "adf336a3982e33ed6d9f0665ac2a165987a04c59943d112d526598e540be4600", "apply the sensor side og6528mn880_fx2_v1 (PAL 0x880: first-stage records 6528x4224, L source width pinned 3548)"),
+    "T6": ("libJit_fx2_T6.so", "a79a562a3fa5cc8dab3d21fe09b047274419a1349afaf120fb29437fd5177080", "put back the sensor side og6528mn880_fx2_v1"),
+    "T16": ("libJit_fx2_T16.so", "650b6b6dda47b766cb9f9b3fdcfda359006b7d4f32d96e1d9f4eb5d78f092831", "apply the output side og6528mcp_fx2_v1 (output size 6528x4224, output unit 34,734,080 B instead of 30,824,400)"),
+    "T17": ("libJit_fx2_T17.so", "a694ede1cdb31e451d33e29e842934e6415d0b0e03d8a325901d720e311ddf8e", "put back the output side og6528mcp_fx2_v1"),
+    "T19": ("libJit_fx2_T19.so", "38c9cb854778cd46efcc1ee3184dbdb81bc71395ac5d07ce355bdf0709d9006d", "apply the encoder side ogfile6528m_fx2_v1 (raster 6528x4224, first-core rows 2112, MP4 size 6528x4224)"),
+    "T20": ("libJit_fx2_T20.so", "6ab7e0afbf45fc86627402d44ba771d8bdb4c4b2776b34b3cb7dd2345d7143c6", "put back the encoder side ogfile6528m_fx2_v1"),
+    # 6528x4288 (ran on a PAL FX2 2026-11-28)
+    "D5": ("libJit_fx2_D5.so", "a566e67bd8fc44f2271264544b80369aedaced1000feb2075d4b528a1b13e1b9", "apply the sensor side og6528gn880_fx2_v1 (PAL 0x880: first-stage records 6528x4288, L source width pinned 3548)"),
+    "D6": ("libJit_fx2_D6.so", "e214eaac55e93687086044bd5940357aecfdadf0757c31e16c09811e1bae2075", "put back the sensor side og6528gn880_fx2_v1"),
+    "D16": ("libJit_fx2_D16.so", "501f4f664622317231561b6757313267fb243a497ef86417ad30427f5cd230f9", "apply the output side og6528gcp_fx2_v1 (output size 6528x4288, output unit 35,258,368 B instead of 30,824,400)"),
+    "D17": ("libJit_fx2_D17.so", "03cd0ad02aa8d77993b6252597b5174c41dbd7c0b6a4269ecaf43ace202a3000", "put back the output side og6528gcp_fx2_v1"),
+    "D19": ("libJit_fx2_D19.so", "6bffbe076b5f021b772b5dc0f3138492d3a15b9b90cd283c547be92c657425fe", "apply the encoder side ogfile6528g_fx2_v1 (raster 6528x4288, first-core rows 2144, MP4 size 6528x4288)"),
+    "D20": ("libJit_fx2_D20.so", "e2d6edd34a9c02aceb65762c04f856ff7099b3af084d261a50fd0ed5d42fe03b", "put back the encoder side ogfile6528g_fx2_v1"),
+    # Kit 1.0 (2026-11-29): the A7 IV's De-Squeeze Display menu (dsqmenu_v7) ported to the FX2 1.01 as dsqmenu_fx2_v1 (modding/FX2_PORT_DSQMENU.md,
+    # F1259): appFw.so's menu tables in main-processor memory (through /proc/self/mem) and a code block that sets the preview lines S16 sets up.
+    # The A7 IV helper's levels 36-38 (readcheck.c unchanged, -DPB_H=helper_pp/expected_pb_dsqmenu_fx2_v1.h, helper_pp/build_pp.sh); U36 is the
+    # read-only check of the same sites (map only). After S16, its put back before S17 (fx2_apply.py --dsq-menu). Emulated; NOT RUN on an FX2.
+    "U37": ("libJit_fx2_U37.so", "e8737c57dc2afc403cdcaf638615011227081d36b2799ffbd896f46ee24058f6", "apply the De-Squeeze Display menu dsqmenu_fx2_v1 (3:2, 2:1, 2.25:1, 2.39:1, 2.55:1, 1.33V, 1.5V, 1.6V, 1.7V in movie and stills, a custom key)"),
+    "U38": ("libJit_fx2_U38.so", "38c82cf261bd55cf7ba2f5da2f0e707f1de758fd5cd768b54c4c0d927ae9affb", "put back the De-Squeeze Display menu dsqmenu_fx2_v1"),
 }
+# --- loader steps: begin (helper_fx2/sdboot/update_runner.py writes this block)
+# The start-up loader, build fx2boot_v1 ("sdboot": helper_fx2/sdboot/, modding/FX2_SDBOOT.md). W1..W18 bring its files to the camera's RAM disk
+# (/tmp_wbshd, nothing on flash), W50..W53 choose what its helper applies (RAM copy), W30 runs the helper once from RAM, W42 reads its status;
+# W40 INSTALLS it on flash (/etc/fx2boot and /etc/ld.so.preload) and W41 removes it. A step in LOADER_FLASH can write the camera's flash:
+# it needs --writes-flash besides --writes-memory. A battery change does not undo a flash step; W41 does.
+LOADER_STEPS = {
+    "W1": ("sdboot/libJit_fx2_W1.so", "1791eac2f614139c0a993faf38345003c6b2bed38d93df1b95cdb7694b828e88", "RAM only: bring fx2boot.sh (9306 bytes) of the start-up loader to the camera's RAM disk"),
+    "W2": ("sdboot/libJit_fx2_W2.so", "fd2cd066fa8106cf85f2827fd68cc3002e1cf2bb7eaee42dd8b59e8b87d876d7", "RAM only: bring fx2cp.so (6136 bytes) of the start-up loader to the camera's RAM disk"),
+    "W3": ("sdboot/libJit_fx2_W3.so", "66c484b9f5736c4aea71fd0e690ebc6f3460a8ba9b9a8469b4ea43cb6e3cf5e2", "RAM only: bring fx2hook.so (7856 bytes) of the start-up loader to the camera's RAM disk"),
+    "W4": ("sdboot/libJit_fx2_W4.so", "6465d1e5d4a7c9a9575939aea506410e6e84ad88bec7e25e5ea66382c8d9d64e", "RAM only: bring libJit_fx2_X21.so (65072 bytes, piece 1 of 2) of the start-up loader to the camera's RAM disk"),
+    "W5": ("sdboot/libJit_fx2_W5.so", "01fb509ccefd7847f60e2e575d9b18abd1ab7a4935386a77562a7d8a1f9db8d9", "RAM only: bring libJit_fx2_X21.so (65072 bytes, piece 2 of 2) of the start-up loader to the camera's RAM disk"),
+    "W6": ("sdboot/libJit_fx2_W6.so", "dc5360657499384a9885faf6678b801f26be9c5af66f940980eb1f58ea7bf963", "RAM only: bring libJit_fx2_X18.so (27280 bytes) of the start-up loader to the camera's RAM disk"),
+    "W7": ("sdboot/libJit_fx2_W7.so", "2ae19c6cd31ca61f6fcedf7a9a00f6ab230968be5eff9ca63e1e8c9c5e2e152e", "RAM only: bring libJit_fx2_X19.so (28392 bytes) of the start-up loader to the camera's RAM disk"),
+    "W8": ("sdboot/libJit_fx2_W8.so", "34e75c36d596c304b880c52b96c7c447fb1412477fc85965581013cbc8dc0c59", "RAM only: bring libJit_fx2_X20.so (28400 bytes) of the start-up loader to the camera's RAM disk"),
+    "W9": ("sdboot/libJit_fx2_W9.so", "caf235f8089590e21dd0a975f5a83737773b2bdae3bb87837254d30abc715131", "RAM only: bring libJit_fx2_X22.so (37632 bytes) of the start-up loader to the camera's RAM disk"),
+    "W10": ("sdboot/libJit_fx2_W10.so", "ef2be095aac7652995fb8a27dc16f7920e578c9aba5f91f5facced051d4e1b4a", "RAM only: bring libJit_fx2_L13.so (19832 bytes) of the start-up loader to the camera's RAM disk"),
+    "W11": ("sdboot/libJit_fx2_W11.so", "1b67128add8e2794cfa9ba3a762a32ffe73d563bd2d5c6c1cb7eecf12302cb28", "RAM only: bring libJit_fx2_H5.so (31680 bytes) of the start-up loader to the camera's RAM disk"),
+    "W12": ("sdboot/libJit_fx2_W12.so", "76260ce812ac04c625a7939bbbf09af1e1096595eb95ea4e549d83d2701803fb", "RAM only: bring libJit_fx2_P5.so (31696 bytes) of the start-up loader to the camera's RAM disk"),
+    "W13": ("sdboot/libJit_fx2_W13.so", "87ecd56e2b8fed94187889a8bd0534ea764a278a96f694405e86ab80beb80cb5", "RAM only: bring libJit_fx2_L5.so (31680 bytes) of the start-up loader to the camera's RAM disk"),
+    "W14": ("sdboot/libJit_fx2_W14.so", "4473136ca1447937b00e098ca85f1092acb09d6b88b146545b5562703a3107fa", "RAM only: bring libJit_fx2_L16.so (16232 bytes) of the start-up loader to the camera's RAM disk"),
+    "W15": ("sdboot/libJit_fx2_W15.so", "4532228cad515c8a6af7f02c26dd2febb0ab7e5a6767e7aea8284626b350f63c", "RAM only: bring libJit_fx2_S16.so (17368 bytes) of the start-up loader to the camera's RAM disk"),
+    "W16": ("sdboot/libJit_fx2_W16.so", "a791d854dc558fa4cda2509d7a2890ed1c25373f62f3e4ec7f30479f61c91433", "RAM only: bring libJit_fx2_K5.so (31680 bytes) of the start-up loader to the camera's RAM disk"),
+    "W17": ("sdboot/libJit_fx2_W17.so", "c335e1834c83619d4930f5dd772146e782b6dc3c4667ccefe71585aafb11e945", "RAM only: bring libJit_fx2_J5.so (31680 bytes) of the start-up loader to the camera's RAM disk"),
+    "W18": ("sdboot/libJit_fx2_W18.so", "5c918c48b513e38885d45a9f5849ef25f6a51f1af3d23b5ba6178ce69a3b9073", "RAM only: bring libJit_fx2_K16.so (16824 bytes) of the start-up loader to the camera's RAM disk"),
+    "W30": ("sdboot/libJit_fx2_W30.so", "2890e7f0f36bd191cf10af25b6ef69382e1cc0287175eda7be42ecd6f61a7f9d", "RAM only: start the start-up loader's helper once, now, from the RAM copy (the chosen plan); no flash is written"),
+    "W40": ("sdboot/libJit_fx2_W40.so", "b81bb55fdce24db15431c9ca07319783edd6d6c61e58bf02f137f0c452cb023d", "FLASH: install the start-up loader (copies its checked files to /etc/fx2boot and writes /etc/ld.so.preload)"),
+    "W41": ("sdboot/libJit_fx2_W41.so", "467c00c9b174c70df6f18e3e5fa601fbfd5e72a624a6574b19a178c85eb234db", "FLASH: uninstall the start-up loader (removes /etc/ld.so.preload first, then /etc/fx2boot and earlier research builds' files)"),
+    "W42": ("sdboot/libJit_fx2_W42.so", "b17b15c0a594976be40e02df49651931c31b7f25175c83b31bdc0486a0faccb0", "read-only: status of the start-up loader (what is installed, the plan, the helper's last report)"),
+    "W50": ("sdboot/libJit_fx2_W50.so", "7df07b84d27a1316b8511beef2bc845717f0367bf5724fab282457c3d255e052", "RAM only: choose the helper's plan: check (read-only: reads the coprocessor and encoder sites from outside the camera application)"),
+    "W51": ("sdboot/libJit_fx2_W51.so", "9535392da6a4a729abe708bfa9845b5aeb681a4c9a6ef71250cda7ff9c98acff", "RAM only: choose the helper's plan: og2560 (the 3840x2560 open gate, 23.98p/24p: L13 H5 L16 X19 S16)"),
+    "W52": ("sdboot/libJit_fx2_W52.so", "2a2a107c4754c62e57e54c367ca3291628d88ccc9d2edb005e2222aedcafdca4", "RAM only: choose the helper's plan: og2560pal (the 3840x2560 open gate on a PAL-set camera, 25p: L13 P5 L16 X19 S16)"),
+    "W53": ("sdboot/libJit_fx2_W53.so", "59b532cb69262b41ed6cd25c60f0074ec1ac02b2a3295328828087afbc74d678", "RAM only: choose the helper's plan: squeeze (the squeezed open gate: X20 L13 L5 S16)"),
+    "W54": ("sdboot/libJit_fx2_W54.so", "2bcd505ecba1148dbca4cfa7922143e15fd45ac42f51e279c9d9cb39498b392e", "RAM only: choose the helper's plan: og57 (5.7K, 5760x3840 at 300 Mbps on the 100M+ settings, 23.98p/24p: L13 K5 K16 X22 S16)"),
+    "W55": ("sdboot/libJit_fx2_W55.so", "0b45043b29d485f3accf2ee8b7dcaf4d085f9bbeca109b8272611ba9b0a3110a", "RAM only: choose the helper's plan: og57pal (5.7K on a PAL-set camera, 25p: L13 J5 K16 X22 S16)"),
+    "W58": ("sdboot/libJit_fx2_W58.so", "ba809b02d9b60f1f26ead86a216791c6acd140343fe58c2ce3b210538ece59fc", "FLASH (one empty file): switch the start-up hook off (/etc/fx2boot/off)"),
+    "W59": ("sdboot/libJit_fx2_W59.so", "513df31447ef35181a467a21a23e499249e7efa3b635aad1635edbb6e02fb7b8", "FLASH: switch the start-up hook on again (removes /etc/fx2boot/off)"),
+}
+LOADER_STAGE = ("W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12", "W13", "W14", "W15", "W16", "W17", "W18")
+LOADER_PLANS = {"check": "W50", "og2560": "W51", "og2560pal": "W52", "squeeze": "W53", "og57": "W54", "og57pal": "W55"}                                    # plan name: the step that chooses it
+LOADER_FLASH = ("W40", "W41", "W58", "W59")
+LOADER_BUILD = "fx2boot_v1"
+# --- loader steps: end
+WRITE_STEPS.update(LOADER_STEPS)
 PINS.update({k: v[:2] for k, v in WRITE_STEPS.items()})
-LEVELS.update({k: {"L": 200, "S": 300, "N": 500, "B": 700, "H": 800, "F": 900, "Q": 1000, "P": 1100, "K": 1200, "J": 1300, "I": 1400, "G": 1500, "M": 1600, "Z": 1700, "A": 1800, "V": 3400}[k[0]] + int(k[1:])
+LEVELS.update({k: {"L": 200, "S": 300, "N": 500, "B": 700, "H": 800, "F": 900, "Q": 1000, "P": 1100, "K": 1200, "J": 1300, "I": 1400, "G": 1500, "M": 1600, "V": 1700, "A": 1800, "X": 1900, "Z": 2100, "T": 2300, "D": 2500, "U": 2600, "Y": 2700, "W": 3500}[k[0]] + int(k[1:])
                for k in WRITE_STEPS})
+# Pull request 19 of the public repo (a contributor's, merged 2026-11-29; folded into the map the same day, libraries byte for byte):
+# Steps that change one instruction of appFw.so's in-memory code (helper_fx2/rdhevc.c, s25hevc.c): XAVC S 4K 4:2:2 10-bit records
+# HEVC (VideoParamComb 2 -> 7) on its native sensor drive, so a PAL FX2 gets 4K 25p HEVC (see hevc25p.md). Each helper checks a
+# SHA-256 of the whole function, the word and its code mapping before it writes, and reads the word back. Battery out undoes it.
+APP_CODE_STEPS = {
+    "rdD": ("libJit_fx2_rdD.so", "ce3d2e38c04657dea0d8673901b62520684bb3a627d1a44c1f316eaf6dc0a88e"),    # record VPC 2 -> 7 (appFw+0x390fa3c)
+    "rdE": ("libJit_fx2_rdE.so", "8d7c06c3d3790b94e2600cb9a6972e7a45ea688f8030342d4c794c722ccbcdc3"),    # put back
+    "s25D": ("libJit_fx2_s25D.so", "be3e0cec51f727c910aa2538483b36e7c30497877ef73f8449993e66540b3dcd"),  # status/remaining VPC 2 -> 7 (appFw+0x390890c)
+    "s25E": ("libJit_fx2_s25E.so", "83cf7e522ba272eafd847a672c3d352c520126194a7751a7153af513b95c849e"),  # put back
+}
+PINS.update(APP_CODE_STEPS)
+LEVELS.update({k: 195 + i for i, k in enumerate(APP_CODE_STEPS)})
 WHICH = "check"
 FULL_HEIGHT_COLUMN = 5          # the register-matrix column of the full-height read-out (ogsq_fx2_v1's S0: mode 0x8c0 column 6 -> 5, as on the A7 IV)
 
@@ -155,7 +244,9 @@ def write_result(data):
             "euid": "see the result", "sections": [ln for ln in lines if ln.startswith("== ")], "problems": len(problems),
             "complete": any(ln.startswith("== done") for ln in lines[-3:]),
             "s3": {"step": WHICH, "what": WRITE_STEPS[WHICH][2], "outcome": outcome, "ok": outcome in ("DONE", "NOTHING TO DO"),
-                   "outcome_line": pick("DONE: ") or pick("NOTHING TO DO") or pick("NOT DONE: ") or pick("!! UNDO INCOMPLETE") or pick("UNDO INCOMPLETE"), "problem_lines": problems}}
+                   "outcome_line": pick("DONE: ") or pick("NOTHING TO DO") or pick("NOT DONE: ") or pick("!! UNDO INCOMPLETE") or pick("UNDO INCOMPLETE"), "problem_lines": problems,
+                   # a loader step's result is its report (what is installed, the helper's log): it is shown whole, printable characters only
+                   "text": [ln for ln in "".join(ch if ch == "\n" or " " <= ch <= "~" else "." for ch in text[:20000]).split("\n")[2:] if ln] if WHICH in LOADER_STEPS else None}}
 
 
 def reference():
@@ -515,7 +606,7 @@ def selftest(lib):
     else:
         check(f.get("ready") and not f.get("identity_differs"), "normal run: the %s helper reports a stock 1.01 camera as READY" % sim.how)
     if sim.how == "emulated":
-        want_sites = [x for x in expected()["cp_sites"] if not (WHICH == "dump" and x.get("check_only"))]     # v5: pal_* in the check only
+        want_sites = [x for x in expected()["cp_sites"] if not (WHICH == "dump" and x.get("check_only")) and WHICH not in APP_CODE_STEPS]     # v5: pal_* in the check only
         check(len(f["coprocessor_sites"]) == len(want_sites) and f["avcam_stock"] == 101 and len(f["libmpr_sites"]) == expected()["lm_sites"] == 6,
               "normal run: every coprocessor site, 6 libmpr (4 rows, 2 MP4 header heights) and 101 av-cam sites are reported")
         check(sum(1 for x in f["coprocessor_sites"] if x["name"].startswith("rawbuf_") and x["state"] == "STOCK") == 4,
@@ -695,6 +786,8 @@ def report(session, facts, which):
     f = facts["s3"]
     if which in WRITE_STEPS:
         lines = ["FX2 1.01 step %s: %s" % (which, f["what"]), "OUTCOME: %s" % f["outcome"], str(f["outcome_line"])] + ["  " + ln for ln in f["problem_lines"]]
+        if f.get("text"):
+            lines += ["the step's report:"] + ["  " + ln for ln in f["text"]]
         session.save_bytes("fx2_report.txt", ("\n".join(lines) + "\n").encode())
         for ln in lines:
             session.say(ln)
@@ -849,9 +942,14 @@ def main():
     ap.add_argument("--clear-result", metavar="SHA256", help="first delete the result file of an earlier run from the RAM disk, only if its SHA-256 is this")
     ap.add_argument("--firmware-shown")
     ap.add_argument("--writes-memory", action="store_true", help="needed for a write step (%s): it changes the running camera's memory" % ", ".join(WRITE_STEPS))
+    ap.add_argument("--writes-flash", action="store_true", help="needed besides --writes-memory for a start-up loader step that can write the camera's flash "
+                    "(%s): a battery change does not undo it, the uninstall step W41 does" % ", ".join(LOADER_FLASH))
     a = ap.parse_args()
     if a.which in WRITE_STEPS and a.go and not (a.dry_run or a.selftest) and not a.writes_memory:
         raise SystemExit("%s is a write step: %s. It needs --writes-memory as well. Use fx2_apply.py. Nothing was sent." % (a.which, WRITE_STEPS[a.which][2]))
+    if a.which in LOADER_FLASH and a.go and not (a.dry_run or a.selftest) and not a.writes_flash:
+        raise SystemExit("%s can write the camera's FLASH: %s. A battery change does not undo that; the uninstall step (W41) does. "
+                         "It needs --writes-flash as well. Use the start-up loader's launchers. Nothing was sent." % (a.which, WRITE_STEPS[a.which][2]))
     lib = use(a.which)
     if a.dry_run or a.selftest:
         if a.selftest:                              # --dry-run and --selftest win over --go (the launchers always pass --go): nothing is sent

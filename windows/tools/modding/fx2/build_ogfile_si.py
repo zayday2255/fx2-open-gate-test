@@ -128,6 +128,29 @@ SIZES_BY_BUILD["fx2_101"] = {
                           "goes_with": "the FX2 kit's real 5760x3840 open-gate state (dmmwb4688_fx2_v1, og57n_fx2_v1 or og57n880_fx2_v1, og57cp_fx2_v3 in "
                                        "coprocessor RAM; ogfile57r300m1_fx2_v4 or _v3 on the main processor), applied as one more level 19 step after it",
                           "after": "ogfile57r300m1_fx2_v4"}}
+# A1 4.00 (ILCE-1, 2026-11-28, modding/A1_PORT_ENCODER.md): the 3840x2560 design only. Tables as build_ogfile.OTHER_BUILDS["a1_400"] (the A7 IV's
+# and A7S III's 689 descriptors and profiles byte for byte); m_vpcSt found by content (the A7 IV's and the A1 II's 14 rows at 0x2e32d8, once).
+# The A1's matcher 0x2213f4 is the A7 IV's whole body (build/avcam_fnport.py), so first_match() is its scan.
+VPCS["a1_400"] = 0x2E32D8
+SIZES_BY_BUILD["a1_400"] = {"ogfilesi2560_a1_v1": {"raster": (3840, 2560), "shape": "ogfile2560_hs_s_a1_v1",
+                                                   "goes_with": "the A1 kit's 3840x2560 open-gate state (its sensor, output size and raw-buffer steps "
+                                                                "in coprocessor RAM; ogfile2560_hs_s_a1_v2 or _v1 on the main processor), applied as "
+                                                                "one more level 19 step after it",
+                                                   "after": "ogfile2560_hs_s_a1_v2"}}
+# A7R V 4.00 (ILCE-7RM5, 2026-11-29, modding/A7R5_PORT_ENCODER.md): the 3840x2560 design only. Tables as build_ogfile.OTHER_BUILDS["a7r5_400"] (the
+# A7 IV's 689 descriptors and profiles byte for byte); m_vpcSt found by content (the A7 IV's 14 rows at 0x2e74e0, once). The A7R V's matcher
+# 0x22311c is the A7 IV's body but one log line number, so first_match() is its scan.
+VPCS["a7r5_400"] = 0x2E74E0
+SIZES_BY_BUILD["a7r5_400"] = {"ogfilesi2560_a7r5_v1": {"raster": (3840, 2560), "shape": "ogfile2560_hs_s_a7r5_v1",
+                                                       "goes_with": "the A7R V kit's 3840x2560 open-gate state (its sensor, output size and raw-buffer steps "
+                                                                    "in coprocessor RAM; ogfile2560_hs_s_a7r5_v2 or _v1 on the main processor), applied as "
+                                                                    "one more level 19 step after it",
+                                                       "after": "ogfile2560_hs_s_a7r5_v2"}}
+if B.RATE30:                                              # --rate30: the A7R V's v2 = v1 + the two 29.97p descriptors (classes 12, 15), after ogfile2560_hs_s_a7r5_v3
+    SIZES_BY_BUILD["a7r5_400"] = {"ogfilesi2560_a7r5_v2": dict(SIZES_BY_BUILD["a7r5_400"]["ogfilesi2560_a7r5_v1"], shape="ogfile2560_hs_s_a7r5_v3",
+                                                               goes_with=SIZES_BY_BUILD["a7r5_400"]["ogfilesi2560_a7r5_v1"]["goes_with"].replace(
+                                                                   "ogfile2560_hs_s_a7r5_v2 or _v1", "ogfile2560_hs_s_a7r5_v3"),
+                                                               after="ogfile2560_hs_s_a7r5_v3")}
 WHY = ("the owner asked for a test script that applies the same open gate (3840x2560 and 5760x3840) to XAVC S-I 4K (2026-11-25); this is its "
        "encoder side")
 
@@ -325,6 +348,22 @@ def main():
             out["while_applied"][3] = ("the MP4 headers say what the kit's encoder step makes them say for AVC 3840-wide formats (%dx%d with "
                                        "ogfile2560_hs_s_a1m2_v2; 3840x2160 with its v1); Sony's XML says 3840x2160" % (W1, H1))
             out["status"] = "built from the A1 II 4.00 files and emulated on its own code (build/run_ogfile_emu_a1m2.py); never run on an A1 II"
+        elif BUILD == "a1_400":                           # the A1's words (2026-11-28)
+            out = {**{"build": BUILD, "camera": "ILCE-1 (A1), firmware 4.00"}, **out}
+            out["level"] = "the stock level bytes are kept (51, Level 5.1), as the A1's ogfile2560_hs_s_a1_v1 / v2 keep XAVC S 4K's"
+            out["memory"]["unit_type"] = ("4 (intra above 8,847,360 pixels; the A1's memory function 0x219338 is the A7 IV's 0x2136c4 whole, emulated in "
+                                          "build/run_ogfile_emu_a1.py)")
+            out["while_applied"][3] = ("the MP4 headers say what the kit's encoder step makes them say for AVC 3840-wide formats (%dx%d with "
+                                       "ogfile2560_hs_s_a1_v2; 3840x2160 with its v1); Sony's XML says 3840x2160" % (W1, H1))
+            out["status"] = "built from the A1 4.00 files and emulated on its own code (build/run_ogfile_emu_a1.py); never run on an A1"
+        elif BUILD == "a7r5_400":                         # the A7R V's words (2026-11-29)
+            out = {**{"build": BUILD, "camera": "ILCE-7RM5 (A7R V), firmware 4.00"}, **out}
+            out["level"] = "the stock level bytes are kept (51, Level 5.1), as the A7R V's ogfile2560_hs_s_a7r5_v1 / v2 keep XAVC S 4K's"
+            out["memory"]["unit_type"] = ("4 (intra above 8,847,360 pixels; the A7R V's memory function 0x21b0b8 is the A7 IV's 0x2136c4 whole, emulated in "
+                                          "build/run_ogfile_emu_a7r5.py)")
+            out["while_applied"][3] = ("the MP4 headers say what the kit's encoder step makes them say for AVC 3840-wide formats (%dx%d with "
+                                       "%s; 3840x2160 with ogfile2560_hs_s_a7r5_v1); Sony's XML says 3840x2160" % (W1, H1, cfg["after"]))
+            out["status"] = "built from the A7R V 4.00 files and emulated on its own code (build/run_ogfile_emu_a7r5.py); never run on an A7R V"
         elif BUILD == "fx2_101":                          # the FX2's words (2026-11-27)
             out = {**{"build": BUILD, "camera": "ILME-FX2 (FX2), firmware 1.01"}, **out}
             if W1 == W0:
