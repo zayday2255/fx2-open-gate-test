@@ -1,4 +1,20 @@
-# FX2 open gate: test kit (firmware 1.01)
+# Sony FX2 Open Gate Loader v4 Quiet
+
+**[Open the loader guide](loader/kit/README.md)** · [macOS instructions](loader/kit/macos/README.md) · [Build and offline tests](loader/README.md)
+
+For Sony ILME-FX2 firmware 1.01 at 23.98p. Hold C1 in STILL to toggle 5.7K open gate. With open gate active, C2 and C3 select the ARRI and RED looks. Playback switches automatically from STILL. Quiet shows one short confirmation per change.
+
+**Experimental.** A previous build stalled on the camera. The Quiet installer completed on one body. Cold boot and repeated playback across both C1 states still need hardware validation. Flash changes persist after battery removal.
+
+Use the [Quiet kit](loader/kit/) as a unit. The older tools below use different plans and launchers. Keep their files separate.
+
+---
+
+## HDMI monitoring
+
+This release leaves HDMI output unchanged. Native 3:2 output has not been verified on the FX2. A virtual monitor restored the aspect ratio of a complete 3:2 picture stretched to 16:9 by scaling its width to 84.375% and leaving its height unchanged. This requires a full image. Scaling cannot restore cropped edges.
+
+## Earlier FX2 research kit
 
 <p><b>New (2026-11-29, kit 1.0): the De-Squeeze Display menu, ported from the A7 IV. Not yet run on an FX2.</b> MENU &gt; Display Option &gt; De-Squeeze Display then offers 3:2, 2:1, 2.25:1, 2.39:1, 2.55:1 and, for an anamorphic lens turned 90°, 1.33V / 1.5V / 1.6V / 1.7V. It works in movie and on stills, and can go on a custom key. Use <code>open_gate_3840x2560_dsq_menu</code>, or add <code>--dsq-menu</code> to any state with the screen step (a box in the desktop window, an option in the app). See "The De-Squeeze Display menu". Every launcher now shows the kit's version when it starts.</p>
 

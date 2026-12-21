@@ -1,0 +1,8 @@
+/kit/windows/camera_private/
+/kit/macos/.venv/
+/kit/windows/.venv/
+/archive-verify/
+/*.zip
+/*.zip.sha256
+/pins.txt
+/kit/windows/tools/camera_tests/CT6_memory_read_check/helper_fx2/sdboot/put/
