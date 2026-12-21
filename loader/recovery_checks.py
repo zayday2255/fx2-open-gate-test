@@ -9,9 +9,9 @@ from zipfile import ZipFile
 import json, subprocess, sys, re
 if not __debug__: raise SystemExit('requires assertions')
 v=Path(__file__).resolve().parent
-sd=v/'archive-verify/Sony-FX2-Open-Gate-Loader-v4-Quiet/windows/tools/camera_tests/CT6_memory_read_check/helper_fx2/sdboot'
+sd=v/'archive-verify/Sony-FX2-Open-Gate-Loader-v4-Quiet-HDMI-Lab/windows/tools/camera_tests/CT6_memory_read_check/helper_fx2/sdboot'
 test=sd/'emu/flow/test_fx2boot_flow.py'
-with ZipFile(v/'Sony-FX2-Open-Gate-Loader-v4-Quiet.zip') as z:
+with ZipFile(v/'Sony-FX2-Open-Gate-Loader-v4-Quiet-HDMI-Lab.zip') as z:
     for p in [test,sd/'fx2boot.sh',sd/'fx2boot_pins.json',test.with_name('stub_step.py'),test.with_name('camera_applets.txt')]:
         assert p.read_bytes()==z.read(p.relative_to(v/'archive-verify').as_posix())
 # Reuse only make(), without rerunning the release's 227 cases.
@@ -32,7 +32,7 @@ def exercise(label,change=None,**kw):
         # No original root target may survive the model's substitutions.
         assert not re.search(r'(?<![A-Za-z0-9_])/(?:etc/|tmp_wbshd|dev/mmcb|version[.]txt|bin/busybox true)',body.replace(str(root),'VIRTUAL'))
         if change:change(root)
-        p=subprocess.run(['dash',str(helper),str(d),'7','fx2boot_playkeys_v4q'],
+        p=subprocess.run(['dash',str(helper),str(d),'7','fx2boot_playkeys_v4h'],
              cwd=root,capture_output=True,text=True,timeout=30)
         assert not p.stderr.strip(),(label,p.stderr)
         log=(root/'tmp/fx2boot.log').read_text()
@@ -82,7 +82,7 @@ r=exercise('reference transition',x31=events)
 assert 'v4 back ready, capture keys 13' in r['log'] and r['st']['enc']=='57'
 seq=steps(r)
 a=seq.index('X39')
-exp='X39 O17 O19 E17 S17 X23 K17 K6 L14 X39 X37 X32 X33 X39 X36 X34 X35 X38 X36 L13 K5 K16 X22 S16 E16 O16 O18 X36'.split()
+exp='X39 O17 O19 V17 E17 S17 X23 K17 K6 L14 X39 X37 X32 X33 X39 X36 X34 X35 X38 X36 L13 K5 K16 X22 S16 E16 V16 O16 O18 X36'.split()
 assert seq[a:]==exp,(seq,a,exp)
 for j,step in enumerate(exp,a):
     fail=step+'@'+str(seq[:j+1].count(step))
@@ -99,4 +99,14 @@ for j,step in enumerate(exp,a):
     expected_cleanup={'X37':['X38'],'X32':['X35','X38'],'X33':['X34','X35','X38']}
     assert actual[j+1:]==expected_cleanup.get(step,[]),(fail,actual[j+1:])
     print('PASS refused',fail,'blocked the next key, remaining steps',actual[j+1:])
+for event in ("V16:refused", "V16:cut"):
+    r=exercise("C1 HDMI apply failure",x31=["c1","stop"],fail=[event])
+    assert not r["st"].get("gate") and r["st"]["enc"]=="stock",r
+    assert "C1 FAILED: GATE OFF" in r["st"]["msg"],r
+    if event.endswith("cut"):
+        assert steps(r)[-7:]==["V17","E17","S17","X23","K17","K6","L14"]
+for events,fail in [(["c1"],"V17@1"),(["c1","c1"],"V17@2")]:
+    r=exercise("HDMI restore failure",x31=events,fail=[fail])
+    assert r["code"] and r["st"]["msg"][-1]=="DO NOT RECORD" and not r["armed"],r
+print("PASS C1 refusal, lost result, startup and C1-off restore failures")
 print('PASS',n,'modeled cases. These checks do not establish physical boot, flash recovery or any hardware outcome.')

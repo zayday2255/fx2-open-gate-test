@@ -1,5 +1,5 @@
 {
- "build": "fx2boot_playkeys_v4q",
+ "build": "fx2boot_playkeys_v4h",
  "readcheck_c_sha256_of_generated_source": "8a94e9c50fde0424858f3bff1d3dcf1c0f017d0e9d5b1f80648b7865375af4dd",
  "stage_order": [
   "W1",
@@ -58,7 +58,9 @@
   "W104",
   "W105",
   "W106",
-  "W107"
+  "W107",
+  "W108",
+  "W109"
  ],
  "plans": {
   "check": "X21",
@@ -88,8 +90,8 @@
  },
  "files": {
   "fx2boot.sh": {
-   "sha256": "3082bba952a20eae65a22eb05c446bb2868ec330c5ec497732c40ee80032de67",
-   "size": 58930
+   "sha256": "e693169de35b22867db4077183244f513eeda70c4d18b1ff536339295e6416f7",
+   "size": 59123
   },
   "fx2boot_coldboot.sh": {
    "sha256": "b77fa8b25817bd1848feb76931cd7e294bd22ae7e3d299342c3adce521d5cdac",
@@ -100,8 +102,8 @@
    "size": 6136
   },
   "fx2hook.so": {
-   "sha256": "969a1a1c302de1f910d8c3df2764d6d167aa10b5cad9f40a93aa78b980d85366",
-   "size": 10632
+   "sha256": "8c23585d99e7920bc3d749b69662b6a139f955536ff8664104c0001099b29b11",
+   "size": 10784
   },
   "libJit_fx2_X21.so": {
    "sha256": "110f77e7c3ed59c365c04c893b7a9d9a43a6de4191a1574c34ec296cbf18e55f",
@@ -306,6 +308,14 @@
   "libJit_fx2_X39.so": {
    "sha256": "1bd41212d00c35611363f555e1710dc7cc208c10886f87a61ed2249e4b43cb4f",
    "size": 12880
+  },
+  "libJit_fx2_V16.so": {
+   "sha256": "936717a8f9d86e1f91869ea2cb784ef147babe218a57cd9e56def83548d8cdb8",
+   "size": 16528
+  },
+  "libJit_fx2_V17.so": {
+   "sha256": "d673d36f4e78f7eb87dee9cda366fa9137ecc1a8043202140db51038b11a607a",
+   "size": 16512
   }
  },
  "steps": {
@@ -441,17 +451,29 @@
    "size": 65072,
    "what": "the kit's read-only check for a process outside the camera application: the same sites, guards and verdict as the check, read from the camera application's memory (GitHub issue #16)"
   },
+  "V16": {
+   "file": "libJit_fx2_V16.so",
+   "sha256": "936717a8f9d86e1f91869ea2cb784ef147babe218a57cd9e56def83548d8cdb8",
+   "size": 16528,
+   "what": "C1 clean HDMI 3:2 apply"
+  },
+  "V17": {
+   "file": "libJit_fx2_V17.so",
+   "sha256": "d673d36f4e78f7eb87dee9cda366fa9137ecc1a8043202140db51038b11a607a",
+   "size": 16512,
+   "what": "C1 clean HDMI 3:2 restore"
+  },
   "W1": {
    "file": "libJit_fx2_W1.so",
-   "sha256": "93aab90e6fc26c8f9246164486c524298adf9854fb5bd26849738a9dac070925",
+   "sha256": "e19f29745d02dba20ff543ce7c6ba15007f6079933c7b297cb0927a9526e69b8",
    "size": 62368,
-   "what": "RAM only: bring fx2boot.sh (58930 bytes, piece 1 of 2) of the start-up loader to the camera's RAM disk"
+   "what": "RAM only: bring fx2boot.sh (59123 bytes, piece 1 of 2) of the start-up loader to the camera's RAM disk"
   },
   "W2": {
    "file": "libJit_fx2_W2.so",
-   "sha256": "07b5b0e80ad3103bb5bd7a5e553e8e94db1ff29c3c32a877d13dcf0d0a8bd4be",
-   "size": 9760,
-   "what": "RAM only: bring fx2boot.sh (58930 bytes, piece 2 of 2) of the start-up loader to the camera's RAM disk"
+   "sha256": "669cffa65fd066c59b3c32f2356f2f347951002d18f408b485c27cd88e291b64",
+   "size": 9960,
+   "what": "RAM only: bring fx2boot.sh (59123 bytes, piece 2 of 2) of the start-up loader to the camera's RAM disk"
   },
   "W3": {
    "file": "libJit_fx2_W3.so",
@@ -467,9 +489,9 @@
   },
   "W5": {
    "file": "libJit_fx2_W5.so",
-   "sha256": "07a1b51090972313031506143ef0ad79fcb32ea7170ffe43debf242f84e21236",
-   "size": 17192,
-   "what": "RAM only: bring fx2hook.so (10632 bytes) of the start-up loader to the camera's RAM disk"
+   "sha256": "8b6ebeafdd9b1d75bb4b351a3a16852fd05c8de8c50ad36b543587b72ed26c51",
+   "size": 17272,
+   "what": "RAM only: bring fx2hook.so (10784 bytes) of the start-up loader to the camera's RAM disk"
   },
   "W6": {
    "file": "libJit_fx2_W6.so",
@@ -783,16 +805,28 @@
    "size": 19400,
    "what": "RAM only: bring libJit_fx2_X39.so (12880 bytes) of the start-up loader to the camera's RAM disk"
   },
+  "W108": {
+   "file": "libJit_fx2_W108.so",
+   "sha256": "8ce95a3847904178145e08eae07702ea7252e0259f50835fea67a4f0688e7ffe",
+   "size": 23048,
+   "what": "RAM only: bring libJit_fx2_V16.so (16528 bytes) of the start-up loader to the camera's RAM disk"
+  },
+  "W109": {
+   "file": "libJit_fx2_W109.so",
+   "sha256": "26955c9503ad56e53b5f7f3567263cb955502f3d3989609d17009f6aa5ae89e2",
+   "size": 23032,
+   "what": "RAM only: bring libJit_fx2_V17.so (16512 bytes) of the start-up loader to the camera's RAM disk"
+  },
   "W30": {
    "file": "libJit_fx2_W30.so",
-   "sha256": "e55027f967bf9b65242b7ae1df94422b87506311fdec3b293f840181cc2823cd",
-   "size": 15768,
+   "sha256": "5b6fd612babb097a570cb26f2640cf4174df6057e116f098bab663fd1b019890",
+   "size": 15920,
    "what": "RAM only: start the start-up loader's helper once, now, from the RAM copy (the chosen plan); no flash is written"
   },
   "W40": {
    "file": "libJit_fx2_W40.so",
-   "sha256": "d65d1ba22a885b6e4f082efe2b3234777db2ebcd8a0b4f60a7993c7553ed8dfb",
-   "size": 17960,
+   "sha256": "1f5091054e4de3df5e500456f866097a95c4a2d6179e8dcae7747ad0f786d1f8",
+   "size": 18112,
    "what": "FLASH: install the start-up loader (copies its checked files to /etc/fx2boot and writes /etc/ld.so.preload)"
   },
   "W41": {
@@ -803,8 +837,8 @@
   },
   "W42": {
    "file": "libJit_fx2_W42.so",
-   "sha256": "1b69312a453e7c5d59ed66eae5cd00ab19f4f72d51d4d87e9e5a367c1361e91b",
-   "size": 29136,
+   "sha256": "9a13b9009a6e99951175478e2ea108537a2a08f8038ddfbe001d79891519a60f",
+   "size": 29288,
    "what": "read-only: status of the start-up loader (what is installed, the plan, the helper's last report)"
   },
   "W50": {

@@ -590,7 +590,7 @@ R.append(run("playkeys: reboot clears a retained RED look", "playkeys", "key act
              want_play=(False, False), want_colour=("stock", "stock"), want_x31=1,
              lc4="log3g10", gam="rwg", x31=["stop"]))
 R.append(run("playkeys: C1 arms recording", "playkeys", "key actions: c1:on", "57", None,
-             want_play=(False, False), want_gate=["L13", "K5", "K16", "S16", "E16"], want_x31=2,
+             want_play=(False, False), want_gate=["L13", "K5", "K16", "S16", "E16", "V16"], want_x31=2,
              want_arms=["arm 1 on - run 7 S", "arm 123 on 1 run 7 S"], x31=["c1"]))
 R.append(run("playkeys: C1 twice restores stock", "playkeys", "key actions: c1:on c1:off", "stock", None,
              want_play=(False, False), want_gate=[], want_x31=3,
@@ -611,13 +611,13 @@ R.append(run("playkeys: playback restore refusal stops after gate put-back", "pl
 
 for keys, colour in [([],("stock","stock")), (["c1"],("stock","stock")), (["c1","c2"],("logc4","awg4")), (["c1","c2","c3"],("log3g10","rwg"))]:
     R.append(run("v4 round trip "+str(keys),"playkeys","key actions:", "57" if keys else "stock",None,
-        want_play=(False,False),want_gate=["L13","K5","K16","S16","E16"] if keys else [],want_colour=colour,
+        want_play=(False,False),want_gate=["L13","K5","K16","S16","E16","V16"] if keys else [],want_colour=colour,
         want_msg=["START READY"] + [{"c1":"GATE ON","c2":"ARRI ON","c3":"RED ON"}[k] for k in keys] +
                  ["PLAYBACK READY", "5.7K READY" if keys else "STOCK READY"],
         want_x31=len(keys)+3,x31=keys+["play","back"],want_log=("v4 play ready","v4 back ready")))
 # In addition to the final state, check exactly which steps ran. A full K19
 # in the browser would otherwise also appear to restore successfully.
-startup = "X36 O17 O19 R17 C17 X23"
+startup = "X36 V17 O17 O19 R17 C17 X23"
 entry = "X39 X37 X32 X33 X39"
 leave = "X36 X34 X35 X38 X36"
 R.append(run("v4 reader is isolated and can run twice", "playkeys", "key actions: none", "stock", None,
@@ -666,7 +666,7 @@ def trial(case):
         def snapshot():
             return {p.relative_to(t): (p.read_bytes() if p.is_file() else None) for p in (t/"etc").rglob("*")}
         before=snapshot()
-        cmd=["dash", str(t/"fx2boot.sh"), str(ram), "usb", "fx2boot_playkeys_v4q", "now"]
+        cmd=["dash", str(t/"fx2boot.sh"), str(ram), "usb", "fx2boot_playkeys_v4h", "now"]
         result=subprocess.run(cmd,capture_output=True,text=True,timeout=60)
         st=json.loads((t/"state.json").read_text())
         log=(t/"tmp/fx2boot.log").read_text()

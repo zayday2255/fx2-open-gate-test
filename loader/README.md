@@ -1,4 +1,4 @@
-# Sony FX2 Open Gate Loader v4 Quiet
+# Sony FX2 Open Gate Loader v4 Quiet HDMI Lab
 
 [Camera controls and limitations](kit/README.md) · [macOS](kit/macos/README.md)
 
@@ -13,7 +13,7 @@ bash kit/macos/setup.command
 source kit/macos/.venv/bin/activate
 bash kit/macos/verify_playkeys.command
 python3 package.py
-unzip -oq Sony-FX2-Open-Gate-Loader-v4-Quiet.zip -d archive-verify
+unzip -oq Sony-FX2-Open-Gate-Loader-v4-Quiet-HDMI-Lab.zip -d archive-verify
 python3 verify_controls.py
 python3 check_titles.py
 python3 check_combined.py
@@ -21,6 +21,16 @@ python3 recovery_checks.py
 ```
 
 The package script checks the pinned binaries and writes a SHA-256 sidecar. Generated headers, private device reports and virtual environments are excluded. The combined and recovery tests simulate camera events. They do not decode movies or establish hardware readiness.
+
+## HDMI regression
+
+Install Unicorn and pyelftools in a test environment with Clang and qemu-system-arm available. Run the following after packaging, using a local copy of the FX2 1.01 coprocessor image. The firmware file is excluded from the repository.
+
+```sh
+python3 check_hdmi.py /path/to/cpapp-b.bin
+```
+
+The harness executes the archive’s actual S16, E16, V16 and restore libraries in Unicorn with modeled DMA, then runs the resulting fit and ratio code in Arm QEMU. It compares the rectangles against the prior display profile and stock geometry. It also tests unknown bytes and lost writes.
 
 ## Rebuilding
 

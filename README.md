@@ -1,18 +1,23 @@
-# Sony FX2 Open Gate Loader v4 Quiet
+# Sony FX2 Open Gate Loader v4 Quiet HDMI Lab
 
 **[Open the loader guide](loader/kit/README.md)** · [macOS instructions](loader/kit/macos/README.md) · [Build and offline tests](loader/README.md)
 
 For Sony ILME-FX2 firmware 1.01 at 23.98p. Hold C1 in STILL to toggle 5.7K open gate. With open gate active, C2 and C3 select the ARRI and RED looks. Playback switches automatically from STILL. Quiet shows one short confirmation per change.
 
-**Experimental.** A previous build stalled on the camera. The Quiet installer completed on one body. Cold boot and repeated playback across both C1 states still need hardware validation. Flash changes persist after battery removal.
-
-Use the [Quiet kit](loader/kit/) as a unit. The older tools below use different plans and launchers. Keep their files separate.
-
----
+**Lab build for offline testing.** This HDMI variant has not run on a camera. Use the [standalone kit](loader/kit/) separately from the legacy launchers below.
 
 ## HDMI monitoring
 
-This release leaves HDMI output unchanged. Native 3:2 output has not been verified on the FX2. A virtual monitor restored the aspect ratio of a complete 3:2 picture stretched to 16:9 by scaling its width to 84.375% and leaving its height unchanged. This requires a full image. Scaling cannot restore cropped edges.
+With C1 on, this variant targets a full 3:2 picture stretched to 16:9 on clean HDMI. The signal timing remains unchanged. The loader restores the original display layout before browsing clips and when C1 is turned off. It reapplies the correction on return to shooting if open gate is still selected.
+
+| Output | Active picture in isolated QEMU | Side bars |
+| --- | --- | --- |
+| 3840 × 2160 | 3240 × 2160 | 300 px each |
+| 1920 × 1080 | 1620 × 1080 | 150 px each |
+
+The tests cover the display calculations. Physical HDMI, live sensor routing and focus overlays remain unverified. See [validation details](STATE.md).
+
+---
 
 ## Earlier FX2 research kit
 

@@ -522,7 +522,7 @@ KW=$R/fx2boot_X31.txt
 # 2026-12-11 (LOCAL, stability): the put-back of each "on" step of a key action. A failed "on" now undoes exactly the steps it applied,
 # newest first (before: give_up put back only the encoder side and the colour, left L13 K5 K16 S16 E16 applied, said STOCK, and ended the
 # key watch; seen on camera 2026-12-11 23:43Z when U37 refused).
-undo_of() { case $1 in L13) echo L14 ;; K5) echo K6 ;; K16) echo K17 ;; X22) echo X23 ;; S16) echo S17 ;; E16) echo E17 ;;
+undo_of() { case $1 in L13) echo L14 ;; K5) echo K6 ;; K16) echo K17 ;; X22) echo X23 ;; S16) echo S17 ;; E16) echo E17 ;; V16) echo V17 ;;
                        R16) echo R17 ;; C16) echo C17 ;; O16) echo O17 ;; O18) echo O19 ;; esac; }
 key_fire() {
     # $1 = c1|c2|c3, $2 = on|off. Returns 0 when every step is done; 2 when an "on" failed and everything it applied is put back (the
@@ -658,6 +658,10 @@ key_mode() {
     rm -f $BUSY
     [ -f $D/libJit_fx2_X31.so ] || { say "X31: $D/libJit_fx2_X31.so is absent"; say "END: plan $PLAN, trigger=keys, no key watcher: nothing applied, the camera is stock"; exit 0; }
     GATE="L13 K5 K16 X22 S16 E16"; GATE_OFF="E17 S17 X23 K17 K6 L14"   # 2026-12-11 (LOCAL): U37 dropped from C1 (user: "just 5.7 open gate"). On camera the cave U37 refused from the loader ("appFw.so is not in this process's list of mappings": readcheck's pb path reads /proc/self/maps, the loader runs it outside the camera app) and its refusal sent the whole gate back to stock.
+    if [ "$PLAN" = playkeys ]; then
+        GATE="$GATE V16"
+        GATE_OFF="V17 $GATE_OFF"
+    fi
     LOOK=; LOOK_OFF=
     [ "$SL" = logc4 ] && { LOOK="R16"; LOOK_OFF="R17"; }
     [ "$SC" = awg4 ] && { LOOK="$LOOK C16"; LOOK_OFF="$LOOK_OFF C17"; }
@@ -865,6 +869,7 @@ PLAY_STAGE=0
 for S in $STEPS; do
     if [ "$PLAN:$S" = playkeys:X23 ]; then
         # X36 has now verified stable STILL. Cleanup calls also use global S.
+        step V17 || finish "HDMI restore failed at startup: do not record"
         red_clear || finish "playback boot could not put back the RED look ($C: $OUT): do not record"
         colour_back || finish "playback boot could not put back the ARRI look ($C: $OUT): do not record"
         S=X23

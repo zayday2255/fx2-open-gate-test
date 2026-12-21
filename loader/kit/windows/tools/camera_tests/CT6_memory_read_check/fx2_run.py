@@ -295,16 +295,16 @@ WRITE_STEPS = {
     "U38": ("libJit_fx2_U38.so", "38c82cf261bd55cf7ba2f5da2f0e707f1de758fd5cd768b54c4c0d927ae9affb", "put back the De-Squeeze Display menu dsqmenu_fx2_v1"),
 }
 # --- loader steps: begin (helper_fx2/sdboot/update_runner.py writes this block)
-# The start-up loader, build fx2boot_playkeys_v4q ("sdboot": helper_fx2/sdboot/, modding/FX2_SDBOOT.md). W1..W29, W80..W107 bring its files to the camera's RAM disk
+# The start-up loader, build fx2boot_playkeys_v4h ("sdboot": helper_fx2/sdboot/, modding/FX2_SDBOOT.md). W1..W29, W80..W107 bring its files to the camera's RAM disk
 # (/tmp_wbshd, nothing on flash), W50..W53 choose what its helper applies (RAM copy), W30 runs the helper once from RAM, W42 reads its status;
 # W40 INSTALLS it on flash (/etc/fx2boot and /etc/ld.so.preload) and W41 removes it. A step in LOADER_FLASH can write the camera's flash:
 # it needs --writes-flash besides --writes-memory. A battery change does not undo a flash step; W41 does.
 LOADER_STEPS = {
-    "W1": ("sdboot/libJit_fx2_W1.so", "93aab90e6fc26c8f9246164486c524298adf9854fb5bd26849738a9dac070925", "RAM only: bring fx2boot.sh (58930 bytes, piece 1 of 2) of the start-up loader to the camera's RAM disk"),
-    "W2": ("sdboot/libJit_fx2_W2.so", "07b5b0e80ad3103bb5bd7a5e553e8e94db1ff29c3c32a877d13dcf0d0a8bd4be", "RAM only: bring fx2boot.sh (58930 bytes, piece 2 of 2) of the start-up loader to the camera's RAM disk"),
+    "W1": ("sdboot/libJit_fx2_W1.so", "e19f29745d02dba20ff543ce7c6ba15007f6079933c7b297cb0927a9526e69b8", "RAM only: bring fx2boot.sh (59123 bytes, piece 1 of 2) of the start-up loader to the camera's RAM disk"),
+    "W2": ("sdboot/libJit_fx2_W2.so", "669cffa65fd066c59b3c32f2356f2f347951002d18f408b485c27cd88e291b64", "RAM only: bring fx2boot.sh (59123 bytes, piece 2 of 2) of the start-up loader to the camera's RAM disk"),
     "W3": ("sdboot/libJit_fx2_W3.so", "4e55353de49c5833a0c29634e95e6a13778d31232ea085c888b2503f90a14fed", "RAM only: bring fx2boot_coldboot.sh (3003 bytes) of the start-up loader to the camera's RAM disk"),
     "W4": ("sdboot/libJit_fx2_W4.so", "1b5ba66669f0bc7381a6420e1dc2c276f17213024debfad0de0a064fab29765b", "RAM only: bring fx2cp.so (6136 bytes) of the start-up loader to the camera's RAM disk"),
-    "W5": ("sdboot/libJit_fx2_W5.so", "07a1b51090972313031506143ef0ad79fcb32ea7170ffe43debf242f84e21236", "RAM only: bring fx2hook.so (10632 bytes) of the start-up loader to the camera's RAM disk"),
+    "W5": ("sdboot/libJit_fx2_W5.so", "8b6ebeafdd9b1d75bb4b351a3a16852fd05c8de8c50ad36b543587b72ed26c51", "RAM only: bring fx2hook.so (10784 bytes) of the start-up loader to the camera's RAM disk"),
     "W6": ("sdboot/libJit_fx2_W6.so", "ddf0af7237e93229d1ebe8edabb72d7896ea50f5a562e3d4f5a96eb8440ffab1", "RAM only: bring libJit_fx2_X21.so (65072 bytes, piece 1 of 2) of the start-up loader to the camera's RAM disk"),
     "W7": ("sdboot/libJit_fx2_W7.so", "4293ac69e8cd87c09a4e9e5498390d91fb3eb1158edffecbb99103f4a0f32d4b", "RAM only: bring libJit_fx2_X21.so (65072 bytes, piece 2 of 2) of the start-up loader to the camera's RAM disk"),
     "W8": ("sdboot/libJit_fx2_W8.so", "0fd4875a1aec127afcf9ff7e9e254a7a6bfbb7893f725b7fb15946d7f28171b6", "RAM only: bring libJit_fx2_X18.so (26864 bytes) of the start-up loader to the camera's RAM disk"),
@@ -357,10 +357,12 @@ LOADER_STEPS = {
     "W105": ("sdboot/libJit_fx2_W105.so", "9d3d068d1a527d732967bef80beafa0b4d346b62cab6df669e32811d3e2061fa", "RAM only: bring libJit_fx2_X37.so (36896 bytes) of the start-up loader to the camera's RAM disk"),
     "W106": ("sdboot/libJit_fx2_W106.so", "4cd67eb548c84d14f7fed8347cf3063a863631f98c8bfc2d80aa15793cb02262", "RAM only: bring libJit_fx2_X38.so (36904 bytes) of the start-up loader to the camera's RAM disk"),
     "W107": ("sdboot/libJit_fx2_W107.so", "ff73daf0ca8695691c5a42bdbe2e23a08fdf1fd282312649f962175763b8d31c", "RAM only: bring libJit_fx2_X39.so (12880 bytes) of the start-up loader to the camera's RAM disk"),
-    "W30": ("sdboot/libJit_fx2_W30.so", "e55027f967bf9b65242b7ae1df94422b87506311fdec3b293f840181cc2823cd", "RAM only: start the start-up loader's helper once, now, from the RAM copy (the chosen plan); no flash is written"),
-    "W40": ("sdboot/libJit_fx2_W40.so", "d65d1ba22a885b6e4f082efe2b3234777db2ebcd8a0b4f60a7993c7553ed8dfb", "FLASH: install the start-up loader (copies its checked files to /etc/fx2boot and writes /etc/ld.so.preload)"),
+    "W108": ("sdboot/libJit_fx2_W108.so", "8ce95a3847904178145e08eae07702ea7252e0259f50835fea67a4f0688e7ffe", "RAM only: bring libJit_fx2_V16.so (16528 bytes) of the start-up loader to the camera's RAM disk"),
+    "W109": ("sdboot/libJit_fx2_W109.so", "26955c9503ad56e53b5f7f3567263cb955502f3d3989609d17009f6aa5ae89e2", "RAM only: bring libJit_fx2_V17.so (16512 bytes) of the start-up loader to the camera's RAM disk"),
+    "W30": ("sdboot/libJit_fx2_W30.so", "5b6fd612babb097a570cb26f2640cf4174df6057e116f098bab663fd1b019890", "RAM only: start the start-up loader's helper once, now, from the RAM copy (the chosen plan); no flash is written"),
+    "W40": ("sdboot/libJit_fx2_W40.so", "1f5091054e4de3df5e500456f866097a95c4a2d6179e8dcae7747ad0f786d1f8", "FLASH: install the start-up loader (copies its checked files to /etc/fx2boot and writes /etc/ld.so.preload)"),
     "W41": ("sdboot/libJit_fx2_W41.so", "dad0fb886afa0389ae0ec5476708cf352e406a9c961af8234d7e379350d3f35e", "FLASH: uninstall the start-up loader (removes /etc/ld.so.preload first, then /etc/fx2boot and earlier research builds' files)"),
-    "W42": ("sdboot/libJit_fx2_W42.so", "1b69312a453e7c5d59ed66eae5cd00ab19f4f72d51d4d87e9e5a367c1361e91b", "read-only: status of the start-up loader (what is installed, the plan, the helper's last report)"),
+    "W42": ("sdboot/libJit_fx2_W42.so", "9a13b9009a6e99951175478e2ea108537a2a08f8038ddfbe001d79891519a60f", "read-only: status of the start-up loader (what is installed, the plan, the helper's last report)"),
     "W50": ("sdboot/libJit_fx2_W50.so", "1d252b0d77c7999e5c02fd08c65bcffaebe116400885867b1368d538f5bdd1c2", "RAM only: choose the helper's plan: check (read-only: reads the coprocessor and encoder sites from outside the camera application)"),
     "W51": ("sdboot/libJit_fx2_W51.so", "ecbcda6732c92a464523d3f1dd6c80a6793210d5b1a9692a93b55e41cb0ddef7", "RAM only: choose the helper's plan: og2560 (the 3840x2560 open gate, 23.98p/24p: L13 H5 L16 X19 S16)"),
     "W52": ("sdboot/libJit_fx2_W52.so", "263e746f50fc7057187e66e7e5b4a6b257fa66dfbf98d3d9bcf8371c13ae9860", "RAM only: choose the helper's plan: og2560pal (the 3840x2560 open gate on a PAL-set camera, 25p: L13 P5 L16 X19 S16)"),
@@ -388,10 +390,10 @@ LOADER_STEPS = {
     "W76": ("sdboot/libJit_fx2_W76.so", "94f236dba6114c9831d9d34214b1a218ee0945af731c9a450f447d955dab3785", "RAM only: choose the helper's plan: play57 (isolated 5.7K playback: X36 mode guard, X22 K19, X32 PL19, X33 PL29; STILL only, never record; playback put-back X34 X35 X23)"),
     "W77": ("sdboot/libJit_fx2_W77.so", "2c2a65bd963779ec73874f50e8200792060f5454adf51308894780c3f800d7a6", "RAM only: choose the helper's plan: playkeys (guarded playback from STILL with four prerequisites, C1 recording gate, C2/C3 looks)"),
 }
-LOADER_STAGE = ("W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12", "W13", "W14", "W15", "W16", "W17", "W18", "W19", "W20", "W21", "W22", "W23", "W24", "W25", "W26", "W27", "W28", "W29", "W80", "W81", "W82", "W83", "W84", "W85", "W86", "W87", "W88", "W89", "W90", "W91", "W92", "W93", "W94", "W95", "W96", "W97", "W98", "W99", "W100", "W101", "W102", "W103", "W104", "W105", "W106", "W107")
+LOADER_STAGE = ("W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12", "W13", "W14", "W15", "W16", "W17", "W18", "W19", "W20", "W21", "W22", "W23", "W24", "W25", "W26", "W27", "W28", "W29", "W80", "W81", "W82", "W83", "W84", "W85", "W86", "W87", "W88", "W89", "W90", "W91", "W92", "W93", "W94", "W95", "W96", "W97", "W98", "W99", "W100", "W101", "W102", "W103", "W104", "W105", "W106", "W107", "W108", "W109")
 LOADER_PLANS = {"check": "W50", "og2560": "W51", "og2560pal": "W52", "squeeze": "W53", "og57": "W54", "og57pal": "W55", "og2560dsq": "W60", "og2560paldsq": "W61", "og57dsq": "W62", "og57paldsq": "W63", "og57evf": "W64", "og57palevf": "W65", "og57evflogc4": "W66", "og57evflc4awg4": "W67", "og69": "W68", "og69lc4awg4": "W69", "menu": "W70", "menulc4awg4": "W71", "menuall": "W72", "og57lc4probe": "W73", "cardsel": "W74", "keysdsq": "W75", "play57": "W76", "playkeys": "W77"}                                    # plan name: the step that chooses it
 LOADER_FLASH = ("W40", "W41", "W58", "W59")
-LOADER_BUILD = "fx2boot_playkeys_v4q"
+LOADER_BUILD = "fx2boot_playkeys_v4h"
 # --- loader steps: end
 WRITE_STEPS.update(LOADER_STEPS)
 PINS.update({k: v[:2] for k, v in WRITE_STEPS.items()})

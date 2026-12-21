@@ -92,8 +92,8 @@ if step == "X31":                         # 2026-12-08 (og69/keytrigger): the ke
 # 2026-12-11 (stability): the gate's sensor side. Each "on" step adds itself to st["gate"], its put-back removes it (NOTHING TO DO when
 # absent), so a test can see what a failed C1 leaves applied. A failure "cut" models a step that wrote its sites and then left a result
 # without "== done" (the shell's OUT=cut).
-GATE_ON = {"L13": "L13", "K5": "K5", "K16": "K16", "S16": "S16", "E16": "E16"}
-GATE_OFF = {"L14": "L13", "K6": "K5", "K17": "K16", "S17": "S16", "E17": "E16"}
+GATE_ON = {"L13": "L13", "K5": "K5", "K16": "K16", "S16": "S16", "E16": "E16", "V16": "V16"}
+GATE_OFF = {"L14": "L13", "K6": "K5", "K17": "K16", "S17": "S16", "E17": "E16", "V17": "V16"}
 if fail.get(step) == "cut":
     if step in GATE_ON:
         st.setdefault("gate", [])

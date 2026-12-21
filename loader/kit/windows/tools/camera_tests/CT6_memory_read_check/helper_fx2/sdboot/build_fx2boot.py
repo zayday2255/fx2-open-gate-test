@@ -35,7 +35,7 @@ ROOT = KIT.parents[2]                              # a7iv_map, or the published 
 ZIG = (os.environ["ZIG_CC"].split() if os.environ.get("ZIG_CC") else
        [str(ROOT / "work/venv_zig/Scripts/python.exe"), "-m", "ziglang", "cc"])
 DEV = ROOT / "work/extracted/fx2_101/0700_part_image/dev"
-BUILD = "fx2boot_playkeys_v4q"
+BUILD = "fx2boot_playkeys_v4h"
 LIMIT = 65520                                      # the largest library the service file-write command takes
 CHUNK = 56000                                      # bytes of a file one carrier step holds
 FLAGS = ["-target", "aarch64-linux-gnu", "-std=gnu11", "-O1", "-Wall", "-Wextra", "-Werror", "-fPIC", "-shared", "-nostdlib", "-ffreestanding",
@@ -109,7 +109,7 @@ PAYLOAD = ("fx2boot.sh", "fx2boot_coldboot.sh", "fx2cp.so", "fx2hook.so", "libJi
            # W95..W98 (the last four of the W80..W98 overflow range)
            "libJit_fx2_O16.so", "libJit_fx2_O17.so", "libJit_fx2_O18.so", "libJit_fx2_O19.so",
            "libJit_fx2_X32.so", "libJit_fx2_X33.so", "libJit_fx2_X34.so", "libJit_fx2_X35.so", "libJit_fx2_X36.so",
-           "libJit_fx2_X37.so", "libJit_fx2_X38.so", "libJit_fx2_X39.so")
+           "libJit_fx2_X37.so", "libJit_fx2_X38.so", "libJit_fx2_X39.so", "libJit_fx2_V16.so", "libJit_fx2_V17.so")
 CTL = (("W30", "MODE_RUN", None, "RAM only: start the start-up loader's helper once, now, from the RAM copy (the chosen plan); no flash is written"),
        ("W40", "MODE_INSTALL", None, "FLASH: install the start-up loader (copies its checked files to /etc/fx2boot and writes /etc/ld.so.preload)"),
        ("W41", "MODE_UNINSTALL", None, "FLASH: uninstall the start-up loader (removes /etc/ld.so.preload first, then /etc/fx2boot and earlier research builds' files)"),
@@ -671,6 +671,13 @@ def main():
     check_freestanding("X21", x21, "libJit.so", needs=("libsencore.so", ["_Z8dmm_freej", "_Z9dmm_allocjPj", "sen_dma_transfer"]))
     pin("X21", "libJit_fx2_X21.so", x21, "the kit's read-only check for a process outside the camera application: the same sites, guards and verdict as the check, read from the camera application's memory (GitHub issue #16)")
     # what the kit's step libraries import from libsencore.so must all be here
+    for level in (16, 17):
+        tag = "V%d" % level
+        name = "libJit_fx2_%s.so" % tag
+        blob = cc(FLAGS + ["-Wl,-soname,libJit.so", "-DLEVEL=%d" % level,
+                           '-DWORDS_H="hdmi_32.h"', gen.name, str(HERE / "fx2cp.so")], HERE / name)
+        check_freestanding(tag, blob, "libJit.so", needs=("libsencore.so", ["_Z8dmm_freej", "_Z9dmm_allocjPj", "sen_dma_transfer"]))
+        pin(tag, name, blob, "C1 clean HDMI 3:2 " + ("apply" if level == 16 else "restore"))
     for step in KIT_STEPS:
         # Standalone kits carry these same pinned files in sdboot only.
         source = KIT / ("libJit_fx2_%s.so" % step)

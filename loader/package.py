@@ -4,11 +4,11 @@ import zipfile,hashlib,sys,json
 if not __debug__: raise RuntimeError("assertions required")
 a=Path(__file__).resolve().parent
 root=a/'kit'
-stem='Sony-FX2-Open-Gate-Loader-v4-Quiet'
+stem='Sony-FX2-Open-Gate-Loader-v4-Quiet-HDMI-Lab'
 out=a/(stem+'.zip')
 sd=Path('windows/tools/camera_tests/CT6_memory_read_check/helper_fx2/sdboot')
 m=json.loads((root/sd/'fx2boot_pins.json').read_text())
-assert m['build']=='fx2boot_playkeys_v4q'
+assert m['build']=='fx2boot_playkeys_v4h'
 allowed=set(m['files']) | {v['file'] for v in m['steps'].values()}
 files={}
 for f in sorted(root.rglob('*')):

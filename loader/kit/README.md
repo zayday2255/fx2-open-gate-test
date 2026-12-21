@@ -1,14 +1,14 @@
-# Sony FX2 Open Gate Loader v4 Quiet
+# Sony FX2 Open Gate Loader v4 Quiet HDMI Lab
 
-Experimental build for the Sony ILME-FX2 with firmware 1.01 at 23.98p. The internal build ID is `fx2boot_playkeys_v4q`. The plan is `playkeys`.
+Experimental build for the Sony ILME-FX2 with firmware 1.01 at 23.98p. The internal build ID is `fx2boot_playkeys_v4h`. The plan is `playkeys`.
 
 **Flash installation can prevent normal startup.** Removing the battery clears RAM changes only. A previous combined build stalled during playback. Keep a recovery plan available.
 
 ## What has been tested
 
-- On one FX2, the owner reported successful playback of 4K and 5.7K clips with the earlier v4 RAM trial. The Quiet installer later reported that it copied the loader to flash and enabled startup. Startup after a cold boot and repeated playback with both C1 states remain unverified on Quiet.
+- On one FX2, the owner reported successful playback of 4K and 5.7K clips with the earlier v4 RAM trial. The earlier Quiet installer later reported that it copied the loader to flash and enabled startup. Startup after a cold boot and repeated playback with both C1 states remain unverified on Quiet.
 - A previous QEMU test used a 4K re-encode of the 5.7K recording. The emulator completed two playback cycles with an emulator-only audio workaround and reported two allocation failures. The workaround is absent from this kit.
-- The Quiet build replaces the two startup messages with **Ready** and removes the intermediate wait message on return to shooting. Routine confirmations last 650 ms and warnings retain 1.5 seconds. Ready confirms the loader step completed. It does not prove that a clip has decoded.
+- The Quiet interface replaces the two startup messages with **Ready** and removes the intermediate wait message on return to shooting. Routine confirmations last 650 ms and warnings retain 1.5 seconds. Ready confirms the loader step completed. It does not prove that a clip has decoded.
 
 On macOS, [set up the environment](macos/setup.command) and run [offline verification](macos/verify_playkeys.command) without connecting a camera.
 
@@ -26,7 +26,11 @@ The [helper](windows/tools/camera_tests/CT6_memory_read_check/helper_fx2/sdboot/
 
 The target is 5760×3840 and 3840×2160 HEVC at 23.98p. True 24.00p, other codecs and other rasters are outside this test. Some synthetic 720p, 1080p and 4096-wide HEVC inputs still get a different profile response from stock. The reader's 7680-wide branch is repurposed during playback.
 
-The virtual receiver, software decoder, display pacing and HDMI scaling run on the development Mac. This loader leaves the HDMI transmitter alone. For an external receiver that already gets the entire 3:2 image stretched to 16:9, fit its width to 84.375% and keep the height. A cropped or missing signal cannot be fixed that way.
+## Clean HDMI experiment
+
+This experimental variant targets the full 3:2 image stretched across a 16:9 signal with HDMI Info. Display off. It changes the movie display layout while C1 is active. It restores the original layout for playback and C1 off. It keeps the existing HD or UHD signal timing. Do not add another horizontal squeeze correction at the monitor.
+
+The [FX30 implementation](https://github.com/ArcaneLantern/fx30-open-gate-test/blob/661849e78bba7a947743e43e021578def5ed5e92/contrib/fx30_hdmi_3x2/README.md) informed the fit-table change. The FX2 also requires its movie ratio selector to use the existing 3:2 calculation. The isolated QEMU test returned 3240 × 2160 centered in UHD and 1620 × 1080 centered in HD. It did not test live sensor routing, HDMI transmission, recording, focus overlays or the status display. The layout routines are shared and may affect other display paths. This is a lab build. It has not been installed on a camera.
 
 ## Staging and recovery
 
