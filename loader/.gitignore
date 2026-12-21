@@ -1,5 +1,5 @@
 /kit/windows/camera_private/
-/kit/macos/.venv/
+/kit/macos/.venv
 /kit/windows/.venv/
 /archive-verify/
 /*.zip

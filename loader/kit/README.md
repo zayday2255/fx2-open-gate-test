@@ -30,7 +30,7 @@ The target is 5760×3840 and 3840×2160 HEVC at 23.98p. True 24.00p, other codec
 
 This experimental variant targets the full 3:2 image stretched across a 16:9 signal with HDMI Info. Display off. It changes the movie display layout while C1 is active. It restores the original layout for playback and C1 off. It keeps the existing HD or UHD signal timing. Do not add another horizontal squeeze correction at the monitor.
 
-The [FX30 implementation](https://github.com/ArcaneLantern/fx30-open-gate-test/blob/661849e78bba7a947743e43e021578def5ed5e92/contrib/fx30_hdmi_3x2/README.md) informed the fit-table change. The FX2 also requires its movie ratio selector to use the existing 3:2 calculation. The isolated QEMU test returned 3240 × 2160 centered in UHD and 1620 × 1080 centered in HD. It did not test live sensor routing, HDMI transmission, recording, focus overlays or the status display. The layout routines are shared and may affect other display paths. This is a lab build. It has not been installed on a camera.
+The [FX30 implementation](https://github.com/ArcaneLantern/fx30-open-gate-test/blob/661849e78bba7a947743e43e021578def5ed5e92/contrib/fx30_hdmi_3x2/README.md) informed the fit-table change. The FX2 also requires its movie ratio selector to use the existing 3:2 calculation. The isolated QEMU test returned 3240 × 2160 centered in UHD and 1620 × 1080 centered in HD. It did not test live sensor routing, HDMI transmission, recording, focus overlays or the status display. The layout routines are shared and may affect other display paths. This is a lab build. The persistent installer completed on one FX2 with startup enabled. Cold boot and the actual HDMI picture remain unverified.
 
 ## Staging and recovery
 

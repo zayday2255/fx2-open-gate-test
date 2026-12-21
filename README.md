@@ -4,7 +4,7 @@
 
 For Sony ILME-FX2 firmware 1.01 at 23.98p. Hold C1 in STILL to toggle 5.7K open gate. With open gate active, C2 and C3 select the ARRI and RED looks. Playback switches automatically from STILL. Quiet shows one short confirmation per change.
 
-**Lab build for offline testing.** This HDMI variant has not run on a camera. Use the [standalone kit](loader/kit/) separately from the legacy launchers below.
+**Installed on one FX2 running firmware 1.01.** The installer confirmed that HDMI Lab replaced Quiet on flash and that startup is enabled. Activation after reboot and physical HDMI framing still need verification. Use the [standalone kit](loader/kit/) separately from the legacy launchers below.
 
 ## HDMI monitoring
 
